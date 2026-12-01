@@ -475,6 +475,80 @@ html:not(.dark) :is(
   }
 }
 
+/* The "there is more under here" cue at the foot of the home hero.
+
+   Hidden by default and only shown where a scroll timeline can fade it out
+   again: a fixed element that cannot dismiss itself would sit over the page
+   for the whole visit. Nothing below it is load-bearing, so dropping it on a
+   browser without scroll timelines costs nothing. */
+.scroll-cue {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-cue {
+    position: fixed;
+    left: 50%;
+    bottom: 1.1rem;
+    /* The implicit `from` of the fade below is this value, so centring has to
+       live on the transform too -- set it only in the keyframe and the cue
+       sits half its width right of centre until the first scroll. */
+    transform: translateX(-50%);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    color: var(--muted-foreground);
+    background: color-mix(in oklch, var(--card) 86%, transparent);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px -2px oklch(0 0 0 / 14%);
+    text-decoration: none;
+    animation: scroll-cue-out linear both;
+    animation-timeline: scroll();
+    /* Gone within a flick of the wheel: it has done its job by then. */
+    animation-range: 0 150px;
+  }
+
+  .scroll-cue:hover {
+    color: var(--foreground);
+  }
+
+  /* The nudge rides the chevron so it can run on its own clock, leaving the
+     wrapper's single animation slot for the scroll-driven fade. */
+  .scroll-cue svg {
+    animation: scroll-cue-nudge 1.9s ease-in-out infinite;
+  }
+}
+
+@keyframes scroll-cue-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    pointer-events: none;
+  }
+}
+
+@keyframes scroll-cue-nudge {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg {
+    animation: none;
+  }
+}
+
 /* Clean, subtle card hover — no chasing colored glow beams */
 .card-lift {
   position: relative;

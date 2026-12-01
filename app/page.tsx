@@ -1092,6 +1092,21 @@ export default function Home({
         </Suspense>
       </div>
 
+      {/* The hero fills a laptop screen, so the boards and charts under it can
+          be missed entirely. Fixed rather than in the flow: an inline cue
+          would add its own height to the very block we just spent a commit
+          shortening. It fades out over the first scroll and is only shown
+          where that fade is supported, so it can never sit there stuck. */}
+      <a href="#boards" className="scroll-cue" aria-label="Skip to the leaderboards and charts">
+        <span className="stat-label text-[0.56rem]">More below</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </a>
+
+      <div id="boards" className="scroll-mt-24" />
+
       <Reveal
         fallback={
           <div>
