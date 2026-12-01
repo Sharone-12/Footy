@@ -182,8 +182,13 @@ def _run(push: bool) -> None:
         for line in sh("npm", "run", "--silent", "fit").splitlines():
             if "held out" in line or "params:" in line or "out of sample" in line:
                 log(line.strip())
-    except SystemExit:
-        log("model fit FAILED, keeping the parameters already in place")
+    except (SystemExit, OSError) as exc:
+        # OSError too, not just SystemExit: a missing `npm` on PATH raises
+        # FileNotFoundError straight out of subprocess.run rather than exiting
+        # non-zero, which escaped this handler and killed the whole run before
+        # the commit below -- six refreshes in a row synced Supabase and then
+        # pushed nothing, so the site moved and the repo sat 3 days stale.
+        log(f"model fit FAILED ({exc}), keeping the parameters already in place")
 
     changed = [
         line[3:] for line in sh("git", "status", "--porcelain", "--", *OUTPUTS).splitlines()
