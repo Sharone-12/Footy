@@ -48,9 +48,9 @@ function AssistIcon() {
 
 function HeadlineSkeleton() {
   return (
-    <div className="grid sm:grid-cols-2 gap-3">
+    <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
       {Array.from({ length: 2 }).map((_, i) => (
-        <Skeleton key={i} className="h-[104px] rounded-2xl" />
+        <Skeleton key={i} className="h-[74px] rounded-2xl" />
       ))}
     </div>
   )
@@ -757,30 +757,30 @@ async function HeadlinePills({
           <Link
             key={s.label}
             href={s.slug ? `/player/${s.slug}${scope}` : "/"}
-            className={`card-lift surface-raised rounded-2xl px-4 py-3.5 sm:px-4 sm:py-4 flex items-center gap-3 transition-all ${
+            className={`card-lift surface-raised rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 transition-all ${
               isBarca ? "barca-stripes text-white" : "bg-card"
             }`}
           >
             <span style={{ color: "var(--pitch)" }} className="shrink-0">{s.icon}</span>
             <span className="flex-1 min-w-0">
-              <span className={`stat-label text-[0.6rem] sm:text-[0.65rem] block ${isBarca ? "!text-white/80" : ""}`}>{s.label}</span>
+              <span className={`stat-label text-[0.55rem] block leading-tight ${isBarca ? "!text-white/80" : ""}`}>{s.label}</span>
               <PlayerTitle name={claim(s.slug)}>
-                <span className={`block text-sm sm:text-[0.95rem] font-semibold truncate leading-snug ${isBarca ? "text-white" : "text-foreground"}`}>
+                <span className={`block text-sm font-semibold truncate leading-tight ${isBarca ? "text-white" : "text-foreground"}`}>
                   {s.name}
                 </span>
               </PlayerTitle>
-              <span className={`flex items-center gap-1.5 text-xs ${isBarca ? "text-white/80" : "text-muted-foreground"}`}>
+              <span className={`flex items-center gap-1.5 text-[0.7rem] leading-tight ${isBarca ? "text-white/80" : "text-muted-foreground"}`}>
                 {s.team_id != null && s.team && (
-                  <TeamCrest teamId={s.team_id} name={s.team} size={14} />
+                  <TeamCrest teamId={s.team_id} name={s.team} size={13} />
                 )}
                 <span className="truncate">{s.team}</span>
               </span>
             </span>
-            <span className="text-right shrink-0">
-              <span className="stat-figure stat-pop shimmer-text block text-3xl">
+            <span className="text-right shrink-0 leading-none">
+              <span className="stat-figure stat-pop shimmer-text block text-2xl sm:text-[1.7rem]">
                 {s.figure}
               </span>
-              <span className={`stat-label text-[0.6rem] block mt-0.5 ${isBarca ? "!text-white/80" : ""}`}>{s.unit}</span>
+              <span className={`stat-label text-[0.55rem] block mt-0.5 ${isBarca ? "!text-white/80" : ""}`}>{s.unit}</span>
             </span>
           </Link>
         )
@@ -1051,14 +1051,15 @@ export default function Home({
   searchParams: Promise<{ season?: string; comp?: string }>
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-3 sm:px-4 py-6 sm:py-14">
-      {/* Both columns stretch to the taller of the two, and each pins its last
-          element to the bottom, so the hero ends on one line and the boards
-          below start level on both sides. */}
-      <div className="relative z-10 mb-8 sm:mb-10 grid gap-6 sm:gap-8 lg:grid-cols-[1fr_22rem] lg:items-stretch animate-fade-in">
+    <div className="mx-auto max-w-6xl px-3 sm:px-4 py-4 sm:py-7">
+      {/* Kept close to the Upcoming card's own height (a 170px body under a
+          56px header) so the row is set by the content, not by one tall
+          column stretching the other. Every size here is deliberately small:
+          this block is a masthead, and the page below it is the point. */}
+      <div className="relative z-10 mb-5 sm:mb-6 grid gap-4 sm:gap-6 lg:grid-cols-[1fr_22rem] lg:items-stretch animate-fade-in">
         <div className="flex flex-col min-w-0">
           <h1
-            className="text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[0.95] mb-3 sm:mb-4"
+            className="text-2xl sm:text-3xl lg:text-4xl tracking-[-0.035em] leading-[0.95] mb-1.5"
             style={{ fontFamily: "var(--font-condensed)" }}
           >
             <span className="font-bold">Every touch.</span>{" "}
@@ -1066,27 +1067,27 @@ export default function Home({
               Every number.
             </span>
           </h1>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-md mb-5 sm:mb-7 leading-relaxed">
-            Per-90 stats and percentile ranks for every player in Europe&apos;s
-            top five leagues and the Champions League.
+          <p className="text-muted-foreground text-[0.8rem] max-w-xl mb-3 leading-snug">
+            Per-90 stats and percentile ranks for Europe&apos;s big five and the
+            Champions League.
           </p>
           <div className="max-w-md w-full">
             <PlayerSearch linkToProfile placeholder="Search for a player..." />
           </div>
-          <div className="mt-4">
+          <div className="mt-2.5">
             <Suspense fallback={null}>
               <CompetitionToggle />
             </Suspense>
           </div>
-          {/* mt-auto takes up the slack, which is what lifts the heading and
-              search and drops the pills onto the Upcoming card's baseline. */}
-          <div className="mt-auto pt-6 sm:pt-8">
+          {/* mt-auto only absorbs what is left over; with the copy this size
+              there is almost nothing left, which is the point. */}
+          <div className="mt-auto pt-3">
             <Suspense fallback={<HeadlineSkeleton />}>
               <HeadlinePills searchParams={searchParams} />
             </Suspense>
           </div>
         </div>
-        <Suspense fallback={<Skeleton className="h-[200px] sm:h-[230px] rounded-2xl" />}>
+        <Suspense fallback={<Skeleton className="h-[226px] rounded-2xl" />}>
           <Upcoming />
         </Suspense>
       </div>
