@@ -55,7 +55,7 @@ function BoardSkeleton() {
   return (
     <div className="grid md:grid-cols-2 gap-5">
       {Array.from({ length: 2 }).map((_, i) => (
-        <Skeleton key={i} className="h-[420px] rounded-2xl" />
+        <Skeleton key={i} className="h-[338px] rounded-2xl" />
       ))}
     </div>
   )
@@ -201,6 +201,9 @@ function Board({
  * total_tackles and total_aerials come back zero for all 2,611 rows, so a
  * "duels won %" panel would be a board of divisions by zero.
  */
+/** Rows in the two headline boards. */
+const BOARD_ROWS = 5
+
 const MINI_METRICS = [
   { key: "big_chances_created", label: "BIG CHANCES CREATED", unit: "created" },
   { key: "dribbles", label: "DRIBBLES COMPLETED", unit: "dribbles" },
@@ -626,8 +629,8 @@ async function loadBoards(season: string, comp: Competition) {
       })
     }
 
-    const topScorers = [...combined].sort((a, b) => (b.goals ?? 0) - (a.goals ?? 0)).slice(0, 12)
-    const topAssisters = [...combined].sort((a, b) => (b.assists ?? 0) - (a.assists ?? 0)).slice(0, 12)
+    const topScorers = [...combined].sort((a, b) => (b.goals ?? 0) - (a.goals ?? 0)).slice(0, BOARD_ROWS)
+    const topAssisters = [...combined].sort((a, b) => (b.assists ?? 0) - (a.assists ?? 0)).slice(0, BOARD_ROWS)
 
     return { topScorers, topAssisters }
   }
@@ -641,7 +644,7 @@ async function loadBoards(season: string, comp: Competition) {
       comp,
     )
       .order("goals", { ascending: false })
-      .limit(12),
+      .limit(BOARD_ROWS),
     scopeLeague(
       supabase
         .from("players")
@@ -650,7 +653,7 @@ async function loadBoards(season: string, comp: Competition) {
       comp,
     )
       .order("assists", { ascending: false })
-      .limit(12),
+      .limit(BOARD_ROWS),
   ])
 
   return {
