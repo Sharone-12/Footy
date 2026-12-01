@@ -218,15 +218,19 @@ export function LeagueRhythm({
                 <span className="text-[0.68rem] font-medium truncate flex-1 min-w-0">
                   {s.league}
                 </span>
-                <span className="stat-figure text-[0.72rem] shrink-0 tabular-nums">{s.total}</span>
+                {/* No season total here. These panels cover the plotted weeks
+                    only, which trims a part-played week off each end, so the
+                    figure would sit a dozen goals under the one the goals-by-
+                    competition strips print -- two totals for one league on
+                    one page. The strips own the totals; these own the shape. */}
               </div>
               <svg
                 viewBox={`0 0 ${W} ${H}`}
                 width="100%"
                 role="img"
-                aria-label={`${s.league}, ${s.total} goals. ${weeks
-                  .map((w, i) => `${w.label} ${s.values[i]}`)
-                  .join(", ")}`}
+                aria-label={`${s.league}, ${s.total} goals between ${weeks[0].label} and ${
+                  weeks[weeks.length - 1].label
+                }. ${weeks.map((w, i) => `${w.label} ${s.values[i]}`).join(", ")}`}
                 style={{ display: "block", overflow: "visible" }}
               >
                 <title>{`${s.league}: ${s.total} goals, busiest week ${peakWeek} with ${peak}`}</title>
@@ -259,10 +263,24 @@ export type ResultShape = {
   goals: number
 }
 
-/** How games finish, as one whole split into three. */
-export function ResultSplit({ shape }: { shape: ResultShape }) {
+/** How games finish, as one whole split into three, then where the goals were. */
+export function ResultSplit({
+  shape,
+  leagues,
+}: {
+  shape: ResultShape
+  leagues: LeagueSplit[]
+}) {
   const { home, draw, away, matches, goals } = shape
   if (!matches) return null
+
+  // Sorted by volume, every bar the same colour: shading them by size would
+  // spend the one free channel restating the length they already carry.
+  // These are every competition in scope, so they sum to the GOALS figure
+  // above them -- dropping the Champions League here would leave the strips
+  // and the headline disagreeing.
+  const byGoals = [...leagues].sort((a, b) => b.goals - a.goals)
+  const mostGoals = byGoals[0]?.goals || 1
 
   const parts = [
     { key: "home", n: home, name: "Home win", bg: "var(--viz-over)", ink: "var(--viz-over-ink)" },
@@ -329,6 +347,41 @@ export function ResultSplit({ shape }: { shape: ResultShape }) {
             </span>
           ))}
         </div>
+
+        {byGoals.length > 1 && (
+          <div className="mt-5 pt-4 border-t border-[var(--border)]">
+            <h4 className="stat-label text-[0.58rem] mb-2.5">GOALS BY COMPETITION</h4>
+            <ul>
+              {byGoals.map((l) => (
+                <li
+                  key={l.league}
+                  className="flex items-center gap-2 py-[5px]"
+                  title={`${l.league}: ${l.goals} goals in ${l.matches} matches (${(l.goals / l.matches).toFixed(2)} per game)`}
+                >
+                  {l.tournamentId > 0 && (
+                    <LeagueCrest tournamentId={l.tournamentId} name={l.league} size={15} />
+                  )}
+                  <span className="text-[0.7rem] w-[4.6rem] sm:w-[5.4rem] shrink-0 truncate text-muted-foreground">
+                    {l.league}
+                  </span>
+                  {/* square at the baseline, 4px round at the data end */}
+                  <span className="flex-1 min-w-0 h-[9px] flex">
+                    <span
+                      className="h-full rounded-r-[4px]"
+                      style={{
+                        width: `${Math.round((l.goals / mostGoals) * 1000) / 10}%`,
+                        background: "var(--pitch)",
+                      }}
+                    />
+                  </span>
+                  <span className="stat-figure text-[0.74rem] w-9 text-right shrink-0 tabular-nums">
+                    {l.goals}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -478,10 +531,12 @@ export function TeamScatter({
 
 export type LeagueSplit = {
   league: string
+  tournamentId: number
   home: number
   draw: number
   away: number
   matches: number
+  goals: number
 }
 
 /**

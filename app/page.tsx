@@ -453,11 +453,20 @@ async function loadMatchShape(season: string, comp: Competition) {
 
     const ls =
       byLeague.get(m.league) ??
-      { league: m.league, home: 0, draw: 0, away: 0, matches: 0 }
+      {
+        league: m.league,
+        tournamentId: LEAGUE_TOURNAMENT_ID[m.league] ?? 0,
+        home: 0,
+        draw: 0,
+        away: 0,
+        matches: 0,
+        goals: 0,
+      }
     if (h > a) ls.home++
     else if (a > h) ls.away++
     else ls.draw++
     ls.matches++
+    ls.goals += h + a
     byLeague.set(m.league, ls)
 
     if (m.home && m.away) {
@@ -983,7 +992,7 @@ async function Content({
           yInvert
           corners={["Complete", "End to end", "Toothless", "Leaky"]}
         />
-        <ResultSplit shape={shape} />
+        <ResultSplit shape={shape} leagues={leagueSplits} />
       </div>
 
       <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
