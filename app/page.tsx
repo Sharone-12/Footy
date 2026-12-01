@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import { Reveal } from "@/components/reveal"
 import { connection } from "next/server"
 import { cacheLife } from "next/cache"
-import { supabase } from "@/lib/supabase"
+import { supabase, fetchAllRows } from "@/lib/supabase"
 import { resolveSeason } from "@/lib/seasons"
 import { resolveCompetition, scopeLeague, scopeQuery, COMPETITION_LABEL, UCL, type Competition } from "@/lib/competition"
 import { CompetitionToggle } from "@/components/competition-toggle"
@@ -49,6 +49,17 @@ function BoardSkeleton() {
     <div className="grid md:grid-cols-2 gap-5">
       {Array.from({ length: 2 }).map((_, i) => (
         <Skeleton key={i} className="h-[420px] rounded-2xl" />
+      ))}
+    </div>
+  )
+}
+
+/** Holds the six side boards' height so the page doesn't jump when they land. */
+function MiniBoardSkeleton() {
+  return (
+    <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <Skeleton key={i} className="h-[158px] rounded-2xl" />
       ))}
     </div>
   )
@@ -151,6 +162,159 @@ function Board({
               style={{ color: i < 3 ? "var(--pitch)" : undefined }}
             >
               {p[statKey]}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * The six side boards under the headline pair.
+ *
+ * Deliberately counting stats, not rates: these are "who has done the most of
+ * this" panels, and a per-90 version of them belongs on /signals, where there
+ * is a minutes floor and shrinkage to keep a 200-minute cameo off the top.
+ *
+ * Columns the feed never fills are not options here -- total_dribbles,
+ * total_tackles and total_aerials come back zero for all 2,611 rows, so a
+ * "duels won %" panel would be a board of divisions by zero.
+ */
+const MINI_METRICS = [
+  { key: "big_chances_created", label: "BIG CHANCES CREATED", unit: "created" },
+  { key: "dribbles", label: "DRIBBLES COMPLETED", unit: "dribbles" },
+  { key: "key_passes", label: "KEY PASSES", unit: "passes" },
+  { key: "shots_on_target", label: "SHOTS ON TARGET", unit: "on target" },
+  { key: "tackles_won", label: "TACKLES WON", unit: "won" },
+  { key: "recoveries", label: "BALL RECOVERIES", unit: "recoveries" },
+] as const
+
+type MetricKey = (typeof MINI_METRICS)[number]["key"]
+type MiniRow = Row & { value: number }
+type MetricRow = Row & Record<MetricKey, number | null>
+
+/**
+ * Top three for each side board.
+ *
+ * One pass over the season rather than a query per metric: six boards would
+ * otherwise be six round trips, and in "all" mode each would need its own
+ * union-of-slugs dance to add a player's league and UCL rows together. Pulling
+ * the season once and reducing in memory is the shape the signals page already
+ * uses, and it makes a seventh board free.
+ */
+async function loadMiniBoards(season: string, comp: Competition) {
+  "use cache"
+  cacheLife("hours")
+
+  const cols = MINI_METRICS.map((m) => m.key).join(", ")
+  const rows = await fetchAllRows<MetricRow>(
+    (from, to) =>
+      scopeLeague(
+        supabase
+          .from("players")
+          .select(`player, slug, team, team_id, league, position, ${cols}`)
+          .eq("season", season)
+          // Keepers out, as on every signals board. Recoveries especially:
+          // unfiltered, that panel is Alisson, Valles and Raya, because a
+          // keeper collecting a loose ball counts the same as a midfielder
+          // winning one back under pressure.
+          .neq("position", "Goalkeeper"),
+        comp,
+      )
+        .order("player_id", { ascending: true })
+        .range(from, to) as unknown as PromiseLike<{ data: MetricRow[] | null }>,
+  )
+
+  // Add a player's competitions together. Sound because every metric here is a
+  // count, so league + UCL really is the season's total -- the same reason
+  // loadBoards can sum goals across the two.
+  const totals = new Map<string, MiniRow & Record<MetricKey, number>>()
+  for (const r of rows) {
+    if (!r.slug) continue
+    const seen = totals.get(r.slug)
+    if (seen) {
+      for (const m of MINI_METRICS) seen[m.key] += Number(r[m.key]) || 0
+      continue
+    }
+    const base = { ...r, value: 0 } as MiniRow & Record<MetricKey, number>
+    for (const m of MINI_METRICS) base[m.key] = Number(r[m.key]) || 0
+    totals.set(r.slug, base)
+  }
+
+  const pool = Array.from(totals.values())
+  return MINI_METRICS.map((m) => ({
+    key: m.key,
+    label: m.label,
+    unit: m.unit,
+    rows: [...pool]
+      .sort((a, b) => b[m.key] - a[m.key])
+      .slice(0, 3)
+      .map((r) => ({ ...r, value: r[m.key] })) as MiniRow[],
+  }))
+}
+
+/** A compact top-three panel. The bar is the row's share of the leader. */
+function MiniBoard({
+  label,
+  unit,
+  rows,
+  scope,
+  claim,
+}: {
+  label: string
+  unit: string
+  rows: MiniRow[]
+  scope: string
+  claim: (slug: string | null | undefined) => string | undefined
+}) {
+  const top = rows[0]?.value || 1
+  return (
+    <section className="surface rounded-2xl bg-card overflow-hidden">
+      <header className="flex items-baseline justify-between gap-2 px-3.5 pt-3.5 pb-2 sm:px-4 sm:pt-4">
+        <h3 className="stat-label text-[0.62rem] sm:text-[0.68rem] leading-tight">{label}</h3>
+        <span className="stat-label text-[0.55rem] opacity-60 shrink-0">{unit}</span>
+      </header>
+      <div className="px-1.5 pb-2 sm:px-2">
+        {rows.map((r, i) => (
+          <Link
+            key={`${r.slug}-${i}`}
+            href={`/player/${r.slug}${scope}`}
+            className="row-item block px-2 py-1.5 rounded-lg"
+          >
+            <span className="flex items-center gap-2">
+              <span className="rank-badge shrink-0 !w-5 !h-5 !text-[0.65rem]" data-rank={i + 1}>
+                {i + 1}
+              </span>
+              <span className="flex-1 min-w-0">
+                <PlayerTitle name={claim(r.slug)}>
+                  <span className="block text-[0.8rem] font-medium leading-tight truncate">
+                    {r.player}
+                  </span>
+                </PlayerTitle>
+              </span>
+              {r.team_id != null && (
+                <TeamCrest teamId={r.team_id} name={r.team} size={13} />
+              )}
+              <span
+                className="stat-figure text-sm w-7 text-right shrink-0"
+                style={{ color: i === 0 ? "var(--pitch)" : undefined }}
+              >
+                {r.value}
+              </span>
+            </span>
+            {/* Share of the leader, so the eye reads the gap before the number. */}
+            <span className="mt-1 ml-7 block h-[3px] rounded-full bg-foreground/[0.07] overflow-hidden">
+              <span
+                className="block h-full rounded-full"
+                style={{
+                  width: `${Math.max(4, Math.round((r.value / top) * 1000) / 10)}%`,
+                  background:
+                    i === 0
+                      ? "var(--pitch)"
+                      : "color-mix(in oklch, var(--pitch) 45%, transparent)",
+                }}
+              />
             </span>
           </Link>
         ))}
@@ -327,7 +491,10 @@ async function Content({
     comp === "all"
       ? `${season} · All (League + UCL)`
       : `${season} · ${COMPETITION_LABEL[comp]}`
-  const { topScorers, topAssisters } = await loadBoards(season, comp)
+  const [{ topScorers, topAssisters }, miniBoards] = await Promise.all([
+    loadBoards(season, comp),
+    loadMiniBoards(season, comp),
+  ])
   const leader = topScorers[0]
   const creator = topAssisters[0]
 
@@ -403,6 +570,22 @@ async function Content({
         <Board title="TOP SCORERS" rows={topScorers} statKey="goals" label={label} scope={scope} claim={claim} />
         <Board title="TOP ASSISTS" rows={topAssisters} statKey="assists" label={label} scope={scope} claim={claim} />
       </div>
+
+      {/* The rest of the game: creation, carrying, shooting and the defensive
+          side, three deep each. The two boards above only ever show the two
+          things that get counted in a highlights package. */}
+      <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 stagger">
+        {miniBoards.map((b) => (
+          <MiniBoard
+            key={b.key}
+            label={b.label}
+            unit={b.unit}
+            rows={b.rows}
+            scope={scope}
+            claim={claim}
+          />
+        ))}
+      </div>
     </>
   )
 }
@@ -450,6 +633,7 @@ export default function Home({
               <HeadlineSkeleton />
             </div>
             <BoardSkeleton />
+            <MiniBoardSkeleton />
           </div>
         }
       >
