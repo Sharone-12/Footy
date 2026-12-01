@@ -14,12 +14,13 @@ import { LeagueCrest, TeamCrest } from "@/components/player-avatar"
 import { UpcomingTicker, type UpcomingMatch } from "@/components/upcoming-ticker"
 import {
   FinishingChart,
-  SeasonRhythm,
+  LeagueRhythm,
   ResultSplit,
   TeamScatter,
   LeagueSplits,
   type FinishingRow,
   type WeekPoint,
+  type LeagueSeries,
   type ScatterPoint,
   type LeagueSplit,
 } from "@/components/home-charts"
@@ -81,15 +82,13 @@ function ChartSkeleton() {
   return (
     <>
       <Skeleton className="mt-4 sm:mt-5 h-[430px] rounded-2xl" />
-      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4">
-        <Skeleton className="h-[270px] rounded-2xl" />
-        <Skeleton className="h-[270px] rounded-2xl" />
-      </div>
-      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4">
-        <Skeleton className="h-[350px] rounded-2xl" />
-        <Skeleton className="h-[350px] rounded-2xl" />
-      </div>
-      <Skeleton className="mt-3 sm:mt-4 h-[350px] rounded-2xl" />
+      <Skeleton className="mt-3 sm:mt-4 h-[210px] rounded-2xl" />
+      {Array.from({ length: 2 }).map((_, i) => (
+        <div key={i} className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4">
+          <Skeleton className="h-[350px] rounded-2xl" />
+          <Skeleton className="h-[350px] rounded-2xl" />
+        </div>
+      ))}
     </>
   )
 }
@@ -340,6 +339,13 @@ async function loadMiniBoards(season: string, comp: Competition) {
 /** The five leagues plus the UCL -- the competitions this site covers. */
 const COVERED_LEAGUES = Object.keys(LEAGUE_TAG)
 
+/**
+ * The five domestic leagues, in a fixed order, Champions League excluded.
+ * The per-league weekly charts are league football only: a club's European
+ * nights belong to a different competition and would double-count the week.
+ */
+const DOMESTIC_LEAGUES = COVERED_LEAGUES.filter((l) => l !== UCL)
+
 type MatchRow = {
   event_id: number
   league: string
@@ -407,6 +413,8 @@ async function loadMatchShape(season: string, comp: Competition) {
   let away = 0
   let goals = 0
   const byWeek = new Map<string, { goals: number; matches: number }>()
+  // league -> week -> goals, for the small multiples
+  const byLeagueWeek = new Map<string, Map<string, number>>()
   const byLeague = new Map<string, LeagueSplit>()
   const teams = new Map<string, Team>()
   // event -> the two sides, so the possession rows below know whose figure is
@@ -431,10 +439,17 @@ async function loadMatchShape(season: string, comp: Competition) {
     else draw++
     goals += h + a
 
-    const slot = byWeek.get(weekStart(m.date)) ?? { goals: 0, matches: 0 }
+    const wk = weekStart(m.date)
+    const slot = byWeek.get(wk) ?? { goals: 0, matches: 0 }
     slot.goals += h + a
     slot.matches += 1
-    byWeek.set(weekStart(m.date), slot)
+    byWeek.set(wk, slot)
+
+    if (m.league !== UCL) {
+      const lw = byLeagueWeek.get(m.league) ?? new Map<string, number>()
+      lw.set(wk, (lw.get(wk) ?? 0) + h + a)
+      byLeagueWeek.set(m.league, lw)
+    }
 
     const ls =
       byLeague.get(m.league) ??
@@ -480,7 +495,9 @@ async function loadMatchShape(season: string, comp: Competition) {
 
   const matches = home + draw + away
   const keys = [...byWeek.keys()].sort()
-  const weeks: WeekPoint[] = []
+  // The key rides along so each league's series can be read off the same
+  // weeks, then is dropped before this leaves the loader.
+  const weeks: (WeekPoint & { key: string })[] = []
 
   if (keys.length) {
     // Walk the calendar, not the map: an international break is a week with no
@@ -490,7 +507,7 @@ async function loadMatchShape(season: string, comp: Competition) {
     for (let t = Date.parse(keys[0]); t <= Date.parse(keys[keys.length - 1]); t += 7 * DAY) {
       const k = new Date(t).toISOString().slice(0, 10)
       const slot = byWeek.get(k)
-      weeks.push({ label: shortDate(k), goals: slot?.goals ?? 0, matches: slot?.matches ?? 0 })
+      weeks.push({ key: k, label: shortDate(k), goals: slot?.goals ?? 0, matches: slot?.matches ?? 0 })
     }
 
     // A week still being played is a cliff at the right-hand edge that reads as
@@ -517,8 +534,20 @@ async function loadMatchShape(season: string, comp: Competition) {
 
   const pool = [...teams.values()].filter((t) => t.played >= TEAM_MIN_MATCHES)
 
+  const leagueWeeks: LeagueSeries[] = DOMESTIC_LEAGUES.map((league) => {
+    const lw = byLeagueWeek.get(league)
+    const values = weeks.map((w) => lw?.get(w.key) ?? 0)
+    return {
+      league,
+      tournamentId: LEAGUE_TOURNAMENT_ID[league] ?? 0,
+      values,
+      total: values.reduce((a, b) => a + b, 0),
+    }
+  }).filter((s) => s.total > 0)
+
   return {
-    weeks,
+    weeks: weeks.map((w) => ({ label: w.label, goals: w.goals, matches: w.matches })),
+    leagueWeeks,
     shape: { home, draw, away, matches, goals },
     leagueSplits: [...byLeague.values()].sort((a, b) => b.home / b.matches - a.home / a.matches),
     quadrant: quadrantPoints(pool),
@@ -830,7 +859,7 @@ async function Content({
   const [
     { topScorers, topAssisters },
     { boards: miniBoards, finishing },
-    { weeks, shape, leagueSplits, quadrant, possession },
+    { weeks, leagueWeeks, shape, leagueSplits, quadrant, possession },
   ] = await Promise.all([
     loadBoards(season, comp),
     loadMiniBoards(season, comp),
@@ -936,12 +965,11 @@ async function Content({
         <FinishingChart rows={finishing} scope={scope} claim={claim} />
       </div>
 
-      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
-        <SeasonRhythm weeks={weeks} />
-        <ResultSplit shape={shape} />
+      <div className="mt-3 sm:mt-4 stagger">
+        <LeagueRhythm weeks={weeks} series={leagueWeeks} />
       </div>
 
-      {/* Team level. Everything above this is players; a league is also 98
+      {/* Team level. Everything above this is players; a league is also 96
           sides with a balance between the two ends of the pitch. */}
       <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
         <TeamScatter
@@ -955,10 +983,10 @@ async function Content({
           yInvert
           corners={["Complete", "End to end", "Toothless", "Leaky"]}
         />
-        <LeagueSplits rows={leagueSplits} />
+        <ResultSplit shape={shape} />
       </div>
 
-      <div className="mt-3 sm:mt-4 stagger">
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
         <TeamScatter
           title="POSSESSION vs SCORING"
           hint={`${possession.length} teams`}
@@ -967,6 +995,7 @@ async function Content({
           yLabel="Goals per game"
           corners={["Direct", "Dominant", "Blunt", "Sterile"]}
         />
+        <LeagueSplits rows={leagueSplits} />
       </div>
     </>
   )
