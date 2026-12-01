@@ -1098,8 +1098,7 @@ export default function Home({
           shortening. It fades out over the first scroll and is only shown
           where that fade is supported, so it can never sit there stuck. */}
       <a href="#boards" className="scroll-cue" aria-label="Skip to the leaderboards and charts">
-        <span className="stat-label text-[0.56rem]">More below</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="m6 9 6 6 6-6" />
         </svg>

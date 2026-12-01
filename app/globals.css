@@ -495,10 +495,14 @@ html:not(.dark) :is(
        sits half its width right of centre until the first scroll. */
     transform: translateX(-50%);
     z-index: 30;
+    /* Just the chevron, so the padding is even and the pill is a circle.
+       The label it replaced lives on in aria-label -- the arrow alone is
+       obvious to look at and says nothing to a screen reader. */
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.3rem 0.7rem;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     border-radius: 999px;
     color: var(--muted-foreground);
     background: color-mix(in oklch, var(--card) 86%, transparent);
