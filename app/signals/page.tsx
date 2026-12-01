@@ -34,8 +34,7 @@ type PlayerRow = {
   goals_p90: number | null
   xg_p90: number | null
   xa_p90: number | null
-  key_passes_p90: number | null
-  big_chances_created_p90: number | null
+  assists_p90: number | null
   touches_p90: number | null
   dispossessed_p90: number | null
   dribbles_p90: number | null
@@ -129,13 +128,12 @@ const SIGNALS: Signal[] = [
   {
     key: "creator_index",
     label: "Creator Index",
-    hint: "Playmaking without assist-luck",
-    formula: "xA + big chances created + ½ key passes",
-    what: "A composite of expected assists, big chances created, and key passes (weighted half, since they include lower-quality chances).",
-    signifies: "Measures the player's chance-creation output regardless of whether teammates finished them.",
-    why: "Assists depend on strikers converting. This isolates how good the player is at manufacturing chances — the part they actually control.",
-    compute: (p) =>
-      n(p.xa_p90) + n(p.big_chances_created_p90) + n(p.key_passes_p90) * 0.5,
+    hint: "Chances created, priced in goals",
+    formula: "(assists + xA) ÷ 2, per 90",
+    what: "The average of what a player's chances were worth (xA) and what they actually returned (assists), per 90 minutes.",
+    signifies: "How much goal threat a player hands to teammates — the chances they manufactured and the ones that were taken.",
+    why: "Both terms are already denominated in goals, so they add without a weighting, which is what went wrong before: the old version summed xA with raw counts of big chances and key passes. Those are different units on wildly different scales — key passes average 1.07 per 90 against xA's 0.10 — so halving the key-pass term didn't tame it and it carried 55% of the score, making this a key-pass board. Worse, xA already prices every one of those passes by its quality, so adding the counts back on top charged the same pass two and three times and rewarded volume of low-value balls. Dropping them loses nothing xA was not already counting. Averaging xA with real assists then restores the outcome xA deliberately ignores: over a season, finishing the chances you created is information, not luck.",
+    compute: (p) => (n(p.assists_p90) + n(p.xa_p90)) / 2,
     fmt: (v) => v.toFixed(2),
     fmtKey: "fixed2",
     higherIsBetter: true,
@@ -290,7 +288,7 @@ async function loadPlayers(season: string, comp: Competition): Promise<PlayerRow
         .from("players")
         .select(
           "player, slug, team, team_id, league, position, minutes, " +
-            "goals_p90, xg_p90, xa_p90, key_passes_p90, big_chances_created_p90, " +
+            "goals_p90, xg_p90, xa_p90, assists_p90, " +
             "touches_p90, dispossessed_p90, dribbles_p90, " +
             "final_third_passes_p90, total_passes_p90, " +
             "tackles_won_p90, aerials_won_p90, interceptions_p90",
