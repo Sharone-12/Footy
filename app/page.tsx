@@ -12,6 +12,13 @@ import { PlayerTitle } from "@/components/player-title"
 import { playerNames } from "@/lib/view-transition"
 import { LeagueCrest, TeamCrest } from "@/components/player-avatar"
 import { UpcomingTicker, type UpcomingMatch } from "@/components/upcoming-ticker"
+import {
+  FinishingChart,
+  SeasonRhythm,
+  ResultSplit,
+  type FinishingRow,
+  type WeekPoint,
+} from "@/components/home-charts"
 import { Skeleton } from "@/components/ui/skeleton"
 import Link from "next/link"
 
@@ -62,6 +69,19 @@ function MiniBoardSkeleton() {
         <Skeleton key={i} className="h-[158px] rounded-2xl" />
       ))}
     </div>
+  )
+}
+
+/** Same, for the three charts below them. */
+function ChartSkeleton() {
+  return (
+    <>
+      <Skeleton className="mt-4 sm:mt-5 h-[430px] rounded-2xl" />
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4">
+        <Skeleton className="h-[270px] rounded-2xl" />
+        <Skeleton className="h-[270px] rounded-2xl" />
+      </div>
+    </>
   )
 }
 
@@ -192,10 +212,25 @@ const MINI_METRICS = [
 
 type MetricKey = (typeof MINI_METRICS)[number]["key"]
 type MiniRow = Row & { value: number }
-type MetricRow = Row & Record<MetricKey, number | null>
 
 /**
- * Top three for each side board.
+ * Columns the finishing chart needs, pulled in the same pass as the boards
+ * above rather than in a query of their own -- it is the same 2,600 rows
+ * reduced by the same slug, so a second scan would buy nothing.
+ */
+const FINISHING_COLS = ["goals", "penalty_goals", "npxg", "shots"] as const
+type FinishKey = (typeof FINISHING_COLS)[number]
+type Summable = MetricKey | FinishKey
+type MetricRow = Omit<Row, "goals" | "assists"> & Record<Summable, number | null>
+type Totals = MiniRow & Record<Summable, number>
+
+/** Shots below this and one lucky week tops the chart. */
+const FINISHING_MIN_SHOTS = 20
+/** Rows per arm of the diverging chart. */
+const FINISHING_PER_ARM = 7
+
+/**
+ * Top three for each side board, plus the finishing chart's two arms.
  *
  * One pass over the season rather than a query per metric: six boards would
  * otherwise be six round trips, and in "all" mode each would need its own
@@ -207,7 +242,7 @@ async function loadMiniBoards(season: string, comp: Competition) {
   "use cache"
   cacheLife("hours")
 
-  const cols = MINI_METRICS.map((m) => m.key).join(", ")
+  const cols = [...MINI_METRICS.map((m) => m.key), ...FINISHING_COLS].join(", ")
   const rows = await fetchAllRows<MetricRow>(
     (from, to) =>
       scopeLeague(
@@ -228,22 +263,28 @@ async function loadMiniBoards(season: string, comp: Competition) {
 
   // Add a player's competitions together. Sound because every metric here is a
   // count, so league + UCL really is the season's total -- the same reason
-  // loadBoards can sum goals across the two.
-  const totals = new Map<string, MiniRow & Record<MetricKey, number>>()
+  // loadBoards can sum goals across the two. npxG is a sum of per-shot
+  // probabilities, so it adds the same way.
+  const SUMMABLE: readonly Summable[] = [
+    ...MINI_METRICS.map((m) => m.key),
+    ...FINISHING_COLS,
+  ]
+  const totals = new Map<string, Totals>()
   for (const r of rows) {
     if (!r.slug) continue
     const seen = totals.get(r.slug)
     if (seen) {
-      for (const m of MINI_METRICS) seen[m.key] += Number(r[m.key]) || 0
+      for (const k of SUMMABLE) seen[k] += Number(r[k]) || 0
       continue
     }
-    const base = { ...r, value: 0 } as MiniRow & Record<MetricKey, number>
-    for (const m of MINI_METRICS) base[m.key] = Number(r[m.key]) || 0
+    const base = { ...r, value: 0 } as unknown as Totals
+    for (const k of SUMMABLE) base[k] = Number(r[k]) || 0
     totals.set(r.slug, base)
   }
 
   const pool = Array.from(totals.values())
-  return MINI_METRICS.map((m) => ({
+
+  const boards = MINI_METRICS.map((m) => ({
     key: m.key,
     label: m.label,
     unit: m.unit,
@@ -252,6 +293,148 @@ async function loadMiniBoards(season: string, comp: Competition) {
       .slice(0, 3)
       .map((r) => ({ ...r, value: r[m.key] })) as MiniRow[],
   }))
+
+  // Penalties out of both sides: a spot kick is worth about the same 0.78 xG
+  // whoever stands over it, so counting them rewards winning penalties and
+  // taking them, neither of which is finishing.
+  const finishers: FinishingRow[] = pool
+    .filter((r) => r.shots >= FINISHING_MIN_SHOTS)
+    .map((r) => {
+      const npGoals = r.goals - r.penalty_goals
+      return {
+        player: r.player,
+        slug: r.slug,
+        team: r.team,
+        team_id: r.team_id,
+        goals: r.goals,
+        npGoals,
+        npxg: r.npxg,
+        shots: r.shots,
+        diff: npGoals - r.npxg,
+      }
+    })
+    .sort((a, b) => b.diff - a.diff)
+
+  // Both arms of one chart, so the middle of the distribution is dropped, not
+  // the ends -- the story is who is furthest from their chances either way.
+  const finishing =
+    finishers.length > FINISHING_PER_ARM * 2
+      ? [...finishers.slice(0, FINISHING_PER_ARM), ...finishers.slice(-FINISHING_PER_ARM)]
+      : finishers
+
+  return { boards, finishing }
+}
+
+/** The five leagues plus the UCL -- the competitions this site covers. */
+const COVERED_LEAGUES = Object.keys(LEAGUE_TAG)
+
+type MatchRow = {
+  league: string
+  date: string
+  home_goals: number | null
+  away_goals: number | null
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+/** The Monday of an ISO date's week, as an ISO date. */
+function weekStart(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
+  return d.toISOString().slice(0, 10)
+}
+
+function shortDate(iso: string): string {
+  return `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`
+}
+
+/**
+ * Every finished match in scope, reduced to the two match-level charts.
+ *
+ * Both come from one query because both need the same rows; splitting them
+ * would read the season twice to compute two reductions of it.
+ */
+async function loadMatchShape(season: string, comp: Competition) {
+  "use cache"
+  cacheLife("hours")
+
+  const rows = await fetchAllRows<MatchRow>(
+    (from, to) =>
+      scopeLeague(
+        supabase
+          .from("matches")
+          .select("league, date, home_goals, away_goals")
+          .eq("season", season)
+          .eq("status", "finished")
+          // Nations League and friendlies share the table and would otherwise
+          // land in the totals: 16 matches at 4.6 goals a game, which is not
+          // this site's subject and drags the per-game figure up.
+          .in("league", COVERED_LEAGUES),
+        comp,
+      )
+        .order("event_id", { ascending: true })
+        .range(from, to) as unknown as PromiseLike<{ data: MatchRow[] | null }>,
+  )
+
+  let home = 0
+  let draw = 0
+  let away = 0
+  let goals = 0
+  const byWeek = new Map<string, { goals: number; matches: number }>()
+
+  for (const m of rows) {
+    const h = Number(m.home_goals)
+    const a = Number(m.away_goals)
+    if (!Number.isFinite(h) || !Number.isFinite(a)) continue
+    if (h > a) home++
+    else if (a > h) away++
+    else draw++
+    goals += h + a
+    const k = weekStart(m.date)
+    const slot = byWeek.get(k) ?? { goals: 0, matches: 0 }
+    slot.goals += h + a
+    slot.matches += 1
+    byWeek.set(k, slot)
+  }
+
+  const matches = home + draw + away
+  const keys = [...byWeek.keys()].sort()
+  const weeks: WeekPoint[] = []
+
+  if (keys.length) {
+    // Walk the calendar, not the map: an international break is a week with no
+    // fixtures at all, and skipping it would draw a continuous line across a
+    // fortnight where no football was played.
+    const DAY = 86_400_000
+    for (let t = Date.parse(keys[0]); t <= Date.parse(keys[keys.length - 1]); t += 7 * DAY) {
+      const k = new Date(t).toISOString().slice(0, 10)
+      const slot = byWeek.get(k)
+      weeks.push({ label: shortDate(k), goals: slot?.goals ?? 0, matches: slot?.matches ?? 0 })
+    }
+
+    // A week still being played is a cliff at the right-hand edge that reads as
+    // a collapse in scoring. Trim part-played weeks off both ends -- never the
+    // middle, where a thin week is a real break and the point of the chart.
+    const counts = weeks.map((w) => w.matches).filter((n) => n > 0).sort((a, b) => a - b)
+    const median = counts[Math.floor(counts.length / 2)] ?? 0
+    const thin = (w: WeekPoint) => w.matches < median * 0.5
+    while (weeks.length > 3 && thin(weeks[weeks.length - 1])) weeks.pop()
+    while (weeks.length > 3 && thin(weeks[0])) weeks.shift()
+
+    // A blank week only means "no football" for a competition that otherwise
+    // plays every week. The Champions League plays in bursts, so carrying its
+    // empty weeks drew a comb -- four zeros between every spike -- and said
+    // the tournament had stopped rather than that it wasn't a matchweek. Past
+    // a third blank, plot the weeks the competition actually played.
+    const blank = weeks.filter((w) => w.matches === 0).length
+    if (blank * 3 > weeks.length) {
+      const played = weeks.filter((w) => w.matches > 0)
+      weeks.length = 0
+      weeks.push(...played)
+    }
+  }
+
+  return { weeks, shape: { home, draw, away, matches, goals } }
 }
 
 /** A compact top-three panel. The bar is the row's share of the leader. */
@@ -491,10 +674,12 @@ async function Content({
     comp === "all"
       ? `${season} · All (League + UCL)`
       : `${season} · ${COMPETITION_LABEL[comp]}`
-  const [{ topScorers, topAssisters }, miniBoards] = await Promise.all([
-    loadBoards(season, comp),
-    loadMiniBoards(season, comp),
-  ])
+  const [{ topScorers, topAssisters }, { boards: miniBoards, finishing }, { weeks, shape }] =
+    await Promise.all([
+      loadBoards(season, comp),
+      loadMiniBoards(season, comp),
+      loadMatchShape(season, comp),
+    ])
   const leader = topScorers[0]
   const creator = topAssisters[0]
 
@@ -586,6 +771,19 @@ async function Content({
           />
         ))}
       </div>
+
+      {/* The charts. Counting boards answer "who has the most"; these answer
+          the three questions a list can't: who is beating their chances, when
+          the goals actually arrive, and how a game in this scope tends to
+          end. */}
+      <div className="mt-4 sm:mt-5 stagger">
+        <FinishingChart rows={finishing} scope={scope} claim={claim} />
+      </div>
+
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
+        <SeasonRhythm weeks={weeks} />
+        <ResultSplit shape={shape} />
+      </div>
     </>
   )
 }
@@ -634,6 +832,7 @@ export default function Home({
             </div>
             <BoardSkeleton />
             <MiniBoardSkeleton />
+            <ChartSkeleton />
           </div>
         }
       >
