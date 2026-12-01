@@ -178,6 +178,16 @@
 
   html {
     @apply font-sans;
+    /* In-page jumps travel rather than teleport. Anchors on this site all
+       point at content further down the same page, and landing there with no
+       movement reads as a reload -- you lose where you came from. */
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
@@ -512,8 +522,10 @@ html:not(.dark) :is(
     text-decoration: none;
     animation: scroll-cue-out linear both;
     animation-timeline: scroll();
-    /* Gone within a flick of the wheel: it has done its job by then. */
-    animation-range: 0 150px;
+    /* Fades across roughly the hero's own height, so it is still there while
+       the smooth scroll is running and gone once the boards are up. At 150px
+       it blinked out almost as soon as the page moved. */
+    animation-range: 0 340px;
   }
 
   .scroll-cue:hover {

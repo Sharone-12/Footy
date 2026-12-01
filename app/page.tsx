@@ -1104,7 +1104,10 @@ export default function Home({
         </svg>
       </a>
 
-      <div id="boards" className="scroll-mt-24" />
+      {/* Sits at the top of the boards, with just enough margin to clear the
+          sticky nav. Anything lower as a target would scroll the leading
+          scorers off the top, which is the one thing the cue should not do. */}
+      <div id="boards" className="scroll-mt-20" />
 
       <Reveal
         fallback={
