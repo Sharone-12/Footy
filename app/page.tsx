@@ -697,6 +697,98 @@ function MiniBoard({
   )
 }
 
+/**
+ * The leading scorer and leading creator, as two pills in the hero.
+ *
+ * Streamed on its own rather than rendered with the boards: it sits in the
+ * hero's left column, which has to paint immediately, so the heading, the
+ * search and the toggle are never held up waiting on a query.
+ *
+ * The query is free. loadBoards is cached, so this is the same call the boards
+ * below make -- and because both read one cache entry they agree on who the
+ * leader is, which is what lets Content burn these two slugs from its own
+ * claimer instead of guessing at them.
+ */
+async function HeadlinePills({
+  searchParams,
+}: {
+  searchParams: Promise<{ season?: string; comp?: string }>
+}) {
+  const sp = await searchParams
+  const season = resolveSeason(sp.season)
+  const comp = resolveCompetition(sp.comp)
+  const scope = scopeQuery(season, comp)
+  const { topScorers, topAssisters } = await loadBoards(season, comp)
+  const leader = topScorers[0]
+  const creator = topAssisters[0]
+
+  // This tree's claimer. Content burns the same two slugs before its boards
+  // claim, so neither name is handed out twice.
+  const claim = playerNames()
+
+  const headline = [
+    {
+      icon: <BallIcon />,
+      label: comp === "all" ? "Leading scorer (All Competitions)" : "Leading scorer",
+      figure: leader?.goals ?? 0,
+      unit: "goals",
+      name: leader?.player,
+      team: leader?.team,
+      team_id: leader?.team_id,
+      slug: leader?.slug,
+    },
+    {
+      icon: <AssistIcon />,
+      label: comp === "all" ? "Most assists (All Competitions)" : "Most assists",
+      figure: creator?.assists ?? 0,
+      unit: "assists",
+      name: creator?.player,
+      team: creator?.team,
+      team_id: creator?.team_id,
+      slug: creator?.slug,
+    },
+  ]
+
+  return (
+    <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3 stagger">
+      {headline.map((s) => {
+        const isBarca = s.team === "FC Barcelona"
+        return (
+          <Link
+            key={s.label}
+            href={s.slug ? `/player/${s.slug}${scope}` : "/"}
+            className={`card-lift surface-raised rounded-2xl px-4 py-3.5 sm:px-4 sm:py-4 flex items-center gap-3 transition-all ${
+              isBarca ? "barca-stripes text-white" : "bg-card"
+            }`}
+          >
+            <span style={{ color: "var(--pitch)" }} className="shrink-0">{s.icon}</span>
+            <span className="flex-1 min-w-0">
+              <span className={`stat-label text-[0.6rem] sm:text-[0.65rem] block ${isBarca ? "!text-white/80" : ""}`}>{s.label}</span>
+              <PlayerTitle name={claim(s.slug)}>
+                <span className={`block text-sm sm:text-[0.95rem] font-semibold truncate leading-snug ${isBarca ? "text-white" : "text-foreground"}`}>
+                  {s.name}
+                </span>
+              </PlayerTitle>
+              <span className={`flex items-center gap-1.5 text-xs ${isBarca ? "text-white/80" : "text-muted-foreground"}`}>
+                {s.team_id != null && s.team && (
+                  <TeamCrest teamId={s.team_id} name={s.team} size={14} />
+                )}
+                <span className="truncate">{s.team}</span>
+              </span>
+            </span>
+            <span className="text-right shrink-0">
+              <span className="stat-figure stat-pop shimmer-text block text-3xl">
+                {s.figure}
+              </span>
+              <span className={`stat-label text-[0.6rem] block mt-0.5 ${isBarca ? "!text-white/80" : ""}`}>{s.unit}</span>
+            </span>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
 /** The week's fixtures. Cached on the date pair, so it is fetched once a day. */
 async function loadUpcoming(from: string, to: string) {
   "use cache"
@@ -877,74 +969,17 @@ async function Content({
   const leader = topScorers[0]
   const creator = topAssisters[0]
 
-  // One claimer for the whole page. The two headline cards are rendered from
-  // this function body and so claim first; the boards below ask afterwards and
-  // skip the two players already spoken for — which is exactly the pair that
-  // would otherwise collide, since the headline is row one of each board.
+  // One claimer per tree. The two pills live in the hero now and claim there,
+  // so their slugs are burned here before the boards ask and row one of each
+  // board skips the player its pill already animates. Two elements wearing one
+  // view-transition-name does not degrade to "no animation for that pair" --
+  // the browser abandons every transition on the page.
   const claim = playerNames()
-
-  const headline = [
-    {
-      icon: <BallIcon />,
-      label: comp === "all" ? "Leading scorer (All Competitions)" : "Leading scorer",
-      figure: leader?.goals ?? 0,
-      unit: "goals",
-      name: leader?.player,
-      team: leader?.team,
-      team_id: leader?.team_id,
-      slug: leader?.slug,
-    },
-    {
-      icon: <AssistIcon />,
-      label: comp === "all" ? "Most assists (All Competitions)" : "Most assists",
-      figure: creator?.assists ?? 0,
-      unit: "assists",
-      name: creator?.player,
-      team: creator?.team,
-      team_id: creator?.team_id,
-      slug: creator?.slug,
-    },
-  ]
+  claim(leader?.slug)
+  claim(creator?.slug)
 
   return (
     <>
-      <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3 mb-5 stagger">
-        {headline.map((s) => {
-          const isBarca = s.team === "FC Barcelona"
-          return (
-            <Link
-              key={s.label}
-              href={s.slug ? `/player/${s.slug}${scope}` : "/"}
-              className={`card-lift surface-raised rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3 sm:gap-4 transition-all ${
-                isBarca ? "barca-stripes text-white" : "bg-card"
-              }`}
-            >
-              <span style={{ color: "var(--pitch)" }} className="shrink-0">{s.icon}</span>
-              <span className="flex-1 min-w-0">
-                <span className={`stat-label text-[0.65rem] sm:text-xs block ${isBarca ? "!text-white/80" : ""}`}>{s.label}</span>
-                <PlayerTitle name={claim(s.slug)}>
-                  <span className={`block text-sm sm:text-base font-semibold truncate leading-snug ${isBarca ? "text-white" : "text-foreground"}`}>
-                    {s.name}
-                  </span>
-                </PlayerTitle>
-                <span className={`flex items-center gap-1.5 text-xs ${isBarca ? "text-white/80" : "text-muted-foreground"}`}>
-                  {s.team_id != null && s.team && (
-                    <TeamCrest teamId={s.team_id} name={s.team} size={14} />
-                  )}
-                  <span className="truncate">{s.team}</span>
-                </span>
-              </span>
-              <span className="text-right shrink-0">
-                <span className="stat-figure stat-pop shimmer-text block text-3xl sm:text-4xl">
-                  {s.figure}
-                </span>
-                <span className={`stat-label text-[0.65rem] sm:text-xs block mt-0.5 ${isBarca ? "!text-white/80" : ""}`}>{s.unit}</span>
-              </span>
-            </Link>
-          )
-        })}
-      </div>
-
       <div className="grid md:grid-cols-2 gap-4 sm:gap-5 stagger">
         <Board title="TOP SCORERS" rows={topScorers} statKey="goals" label={label} scope={scope} claim={claim} />
         <Board title="TOP ASSISTS" rows={topAssisters} statKey="assists" label={label} scope={scope} claim={claim} />
@@ -1017,8 +1052,11 @@ export default function Home({
 }) {
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-4 py-6 sm:py-14">
-      <div className="relative z-10 mb-8 sm:mb-10 grid gap-6 sm:gap-8 lg:grid-cols-[1fr_22rem] lg:items-start animate-fade-in">
-        <div>
+      {/* Both columns stretch to the taller of the two, and each pins its last
+          element to the bottom, so the hero ends on one line and the boards
+          below start level on both sides. */}
+      <div className="relative z-10 mb-8 sm:mb-10 grid gap-6 sm:gap-8 lg:grid-cols-[1fr_22rem] lg:items-stretch animate-fade-in">
+        <div className="flex flex-col min-w-0">
           <h1
             className="text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] leading-[0.95] mb-3 sm:mb-4"
             style={{ fontFamily: "var(--font-condensed)" }}
@@ -1040,6 +1078,13 @@ export default function Home({
               <CompetitionToggle />
             </Suspense>
           </div>
+          {/* mt-auto takes up the slack, which is what lifts the heading and
+              search and drops the pills onto the Upcoming card's baseline. */}
+          <div className="mt-auto pt-6 sm:pt-8">
+            <Suspense fallback={<HeadlineSkeleton />}>
+              <HeadlinePills searchParams={searchParams} />
+            </Suspense>
+          </div>
         </div>
         <Suspense fallback={<Skeleton className="h-[200px] sm:h-[230px] rounded-2xl" />}>
           <Upcoming />
@@ -1049,9 +1094,6 @@ export default function Home({
       <Reveal
         fallback={
           <div>
-            <div className="mb-5">
-              <HeadlineSkeleton />
-            </div>
             <BoardSkeleton />
             <MiniBoardSkeleton />
             <ChartSkeleton />
