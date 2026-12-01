@@ -16,8 +16,12 @@ import {
   FinishingChart,
   SeasonRhythm,
   ResultSplit,
+  TeamScatter,
+  LeagueSplits,
   type FinishingRow,
   type WeekPoint,
+  type ScatterPoint,
+  type LeagueSplit,
 } from "@/components/home-charts"
 import { Skeleton } from "@/components/ui/skeleton"
 import Link from "next/link"
@@ -81,6 +85,11 @@ function ChartSkeleton() {
         <Skeleton className="h-[270px] rounded-2xl" />
         <Skeleton className="h-[270px] rounded-2xl" />
       </div>
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4">
+        <Skeleton className="h-[350px] rounded-2xl" />
+        <Skeleton className="h-[350px] rounded-2xl" />
+      </div>
+      <Skeleton className="mt-3 sm:mt-4 h-[350px] rounded-2xl" />
     </>
   )
 }
@@ -332,11 +341,25 @@ async function loadMiniBoards(season: string, comp: Competition) {
 const COVERED_LEAGUES = Object.keys(LEAGUE_TAG)
 
 type MatchRow = {
+  event_id: number
   league: string
   date: string
+  home: string
+  home_id: number | null
+  away: string
+  away_id: number | null
   home_goals: number | null
   away_goals: number | null
 }
+
+type StatRow = { event_id: number; home: string | null; away: string | null }
+
+/**
+ * A team needs this many matches in scope before it lands on a scatter.
+ * At five, the named extremes were Champions League minnows on a single
+ * group-stage run -- true of those eight games, not of the team.
+ */
+const TEAM_MIN_MATCHES = 8
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -366,7 +389,7 @@ async function loadMatchShape(season: string, comp: Competition) {
       scopeLeague(
         supabase
           .from("matches")
-          .select("league, date, home_goals, away_goals")
+          .select("event_id, league, date, home, home_id, away, away_id, home_goals, away_goals")
           .eq("season", season)
           .eq("status", "finished")
           // Nations League and friendlies share the table and would otherwise
@@ -384,20 +407,75 @@ async function loadMatchShape(season: string, comp: Competition) {
   let away = 0
   let goals = 0
   const byWeek = new Map<string, { goals: number; matches: number }>()
+  const byLeague = new Map<string, LeagueSplit>()
+  const teams = new Map<string, Team>()
+  // event -> the two sides, so the possession rows below know whose figure is
+  // whose. match_stats carries no team, only a home and an away column.
+  const sides = new Map<number, [string, string]>()
+
+  const team = (name: string) => {
+    const seen = teams.get(name)
+    if (seen) return seen
+    const fresh: Team = { name, played: 0, gf: 0, ga: 0, poss: 0, possN: 0 }
+    teams.set(name, fresh)
+    return fresh
+  }
 
   for (const m of rows) {
     const h = Number(m.home_goals)
     const a = Number(m.away_goals)
     if (!Number.isFinite(h) || !Number.isFinite(a)) continue
+
     if (h > a) home++
     else if (a > h) away++
     else draw++
     goals += h + a
-    const k = weekStart(m.date)
-    const slot = byWeek.get(k) ?? { goals: 0, matches: 0 }
+
+    const slot = byWeek.get(weekStart(m.date)) ?? { goals: 0, matches: 0 }
     slot.goals += h + a
     slot.matches += 1
-    byWeek.set(k, slot)
+    byWeek.set(weekStart(m.date), slot)
+
+    const ls =
+      byLeague.get(m.league) ??
+      { league: m.league, home: 0, draw: 0, away: 0, matches: 0 }
+    if (h > a) ls.home++
+    else if (a > h) ls.away++
+    else ls.draw++
+    ls.matches++
+    byLeague.set(m.league, ls)
+
+    if (m.home && m.away) {
+      const H = team(m.home)
+      const A = team(m.away)
+      H.played++; H.gf += h; H.ga += a
+      A.played++; A.gf += a; A.ga += h
+      sides.set(m.event_id, [m.home, m.away])
+    }
+  }
+
+  // Possession lives in match_stats, which has no season or league of its own,
+  // so it is fetched whole and joined on the ids already in scope. One query
+  // for ~2.6k rows, cached with everything else on this page.
+  const possRows = await fetchAllRows<StatRow>(
+    (from, to) =>
+      supabase
+        .from("match_stats")
+        .select("event_id, home, away")
+        .eq("stat", "Ball possession")
+        .order("event_id", { ascending: true })
+        .range(from, to) as unknown as PromiseLike<{ data: StatRow[] | null }>,
+  )
+  for (const r of possRows) {
+    const pair = sides.get(r.event_id)
+    if (!pair) continue
+    const h = parseFloat(String(r.home ?? ""))
+    const a = parseFloat(String(r.away ?? ""))
+    if (!Number.isFinite(h) || !Number.isFinite(a)) continue
+    const H = teams.get(pair[0])
+    const A = teams.get(pair[1])
+    if (H) { H.poss += h; H.possN++ }
+    if (A) { A.poss += a; A.possN++ }
   }
 
   const matches = home + draw + away
@@ -437,7 +515,79 @@ async function loadMatchShape(season: string, comp: Competition) {
     }
   }
 
-  return { weeks, shape: { home, draw, away, matches, goals } }
+  const pool = [...teams.values()].filter((t) => t.played >= TEAM_MIN_MATCHES)
+
+  return {
+    weeks,
+    shape: { home, draw, away, matches, goals },
+    leagueSplits: [...byLeague.values()].sort((a, b) => b.home / b.matches - a.home / a.matches),
+    quadrant: quadrantPoints(pool),
+    possession: possessionPoints(pool),
+  }
+}
+
+type Team = {
+  name: string
+  played: number
+  gf: number
+  ga: number
+  poss: number
+  possN: number
+}
+
+/**
+ * Name only the teams a reader would look for: the extremes of each axis and
+ * the best goal difference. Labelling a hundred dots is unreadable, and the
+ * rest are a shape plus a tooltip.
+ */
+function markExtremes(pool: Team[], picks: ((t: Team) => number)[]): Set<string> {
+  const names = new Set<string>()
+  for (const score of picks) {
+    const best = pool.reduce((a, b) => (score(b) > score(a) ? b : a))
+    names.add(best.name)
+  }
+  return names
+}
+
+function quadrantPoints(pool: Team[]): ScatterPoint[] {
+  if (!pool.length) return []
+  // One pick per corner, so the names on the plot are the four the corner
+  // labels promise. Goal difference was the fourth and never named anyone new
+  // -- the best difference is almost always the best attack already.
+  const named = markExtremes(pool, [
+    (t) => t.gf / t.played, // best attack
+    (t) => -t.ga / t.played, // best defence
+    (t) => t.ga / t.played, // leakiest
+    (t) => -t.gf / t.played, // toothless
+  ])
+  return pool.map((t) => ({
+    name: t.name,
+    x: Math.round((t.gf / t.played) * 100) / 100,
+    y: Math.round((t.ga / t.played) * 100) / 100,
+    mark: named.has(t.name),
+    tip: `${t.name}: ${(t.gf / t.played).toFixed(2)} scored, ${(t.ga / t.played).toFixed(2)} conceded per game (${t.played} matches)`,
+  }))
+}
+
+function possessionPoints(pool: Team[]): ScatterPoint[] {
+  const withPoss = pool.filter((t) => t.possN >= TEAM_MIN_MATCHES)
+  if (!withPoss.length) return []
+  const named = markExtremes(withPoss, [
+    (t) => t.poss / t.possN, // most of the ball
+    (t) => -t.poss / t.possN, // least of the ball
+    (t) => t.gf / t.played, // best attack
+    // Sterile dominance: plenty of the ball, little to show for it. The
+    // previous fourth pick subtracted possession/50 from goals, which on a
+    // 0.8-3.9 goal range is noise -- it just re-picked the best attack.
+    (t) => t.poss / t.possN / 50 - t.gf / t.played,
+  ])
+  return withPoss.map((t) => ({
+    name: t.name,
+    x: Math.round((t.poss / t.possN) * 10) / 10,
+    y: Math.round((t.gf / t.played) * 100) / 100,
+    mark: named.has(t.name),
+    tip: `${t.name}: ${(t.poss / t.possN).toFixed(1)}% possession, ${(t.gf / t.played).toFixed(2)} goals per game (${t.played} matches)`,
+  }))
 }
 
 /** A compact top-three panel. The bar is the row's share of the leader. */
@@ -677,12 +827,15 @@ async function Content({
     comp === "all"
       ? `${season} · All (League + UCL)`
       : `${season} · ${COMPETITION_LABEL[comp]}`
-  const [{ topScorers, topAssisters }, { boards: miniBoards, finishing }, { weeks, shape }] =
-    await Promise.all([
-      loadBoards(season, comp),
-      loadMiniBoards(season, comp),
-      loadMatchShape(season, comp),
-    ])
+  const [
+    { topScorers, topAssisters },
+    { boards: miniBoards, finishing },
+    { weeks, shape, leagueSplits, quadrant, possession },
+  ] = await Promise.all([
+    loadBoards(season, comp),
+    loadMiniBoards(season, comp),
+    loadMatchShape(season, comp),
+  ])
   const leader = topScorers[0]
   const creator = topAssisters[0]
 
@@ -786,6 +939,34 @@ async function Content({
       <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
         <SeasonRhythm weeks={weeks} />
         <ResultSplit shape={shape} />
+      </div>
+
+      {/* Team level. Everything above this is players; a league is also 98
+          sides with a balance between the two ends of the pitch. */}
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3 sm:gap-4 stagger">
+        <TeamScatter
+          title="ATTACK vs DEFENCE"
+          hint={`${quadrant.length} teams`}
+          points={quadrant}
+          xLabel="Goals scored per game"
+          yLabel="Conceded per game"
+          // Less conceded is better, so the good end of y goes up and the
+          // best teams land top-right like they do on every other scatter.
+          yInvert
+          corners={["Complete", "End to end", "Toothless", "Leaky"]}
+        />
+        <LeagueSplits rows={leagueSplits} />
+      </div>
+
+      <div className="mt-3 sm:mt-4 stagger">
+        <TeamScatter
+          title="POSSESSION vs SCORING"
+          hint={`${possession.length} teams`}
+          points={possession}
+          xLabel="Average possession %"
+          yLabel="Goals per game"
+          corners={["Direct", "Dominant", "Blunt", "Sterile"]}
+        />
       </div>
     </>
   )
