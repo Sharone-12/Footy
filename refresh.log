@@ -2044,3 +2044,1236 @@ server closed the connection unexpectedly
   players: 3018 known, 3043 mirrored, 2 to fetch
   teams: 134 known, 134 mirrored, 0 to fetch
   mirrored 1 players, 0 teams (1 with no image at source)
+2026-11-23 00:46 image mirror done
+2026-11-23 00:46 nothing new
+2026-11-23 08:00 refresh started
+2026-11-23 08:02 Premier League 2025/26: 514 players
+2026-11-23 08:02 La Liga 2025/26: 539 players
+2026-11-23 08:02 Serie A 2025/26: 566 players
+2026-11-23 08:02 Ligue 1 2025/26: 502 players
+2026-11-23 08:02 Bundesliga 2025/26: 478 players
+2026-11-23 08:02 Champions League 2025/26: 838 players
+2026-11-23 08:02 saved 2778 players with 10%+ of available minutes
+2026-11-23 08:02 Fetching matches...
+2026-11-23 08:02 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-23 08:02 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-23 08:02 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-23 08:02 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-23 08:02 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-23 08:02 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-23 08:02 saved 1895 results, 0 upcoming
+2026-11-23 08:02 Premier League 2026/27: 460 players
+2026-11-23 08:02 La Liga 2026/27: 486 players
+2026-11-23 08:02 Serie A 2026/27: 480 players
+2026-11-23 08:02 Ligue 1 2026/27: 435 players
+2026-11-23 08:02 Bundesliga 2026/27: 424 players
+2026-11-23 08:02 Champions League 2026/27: 734 players
+2026-11-23 08:02 saved 2576 players with 10%+ of available minutes
+2026-11-23 08:02 Fetching matches...
+2026-11-23 08:02 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-23 08:02 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-23 08:02 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-23 08:02 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-23 08:02 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-23 08:02 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-23 08:02 Spain: 4 matches
+2026-11-23 08:02 Argentina: 2 matches
+2026-11-23 08:02 France: 2 matches
+2026-11-23 08:02 England: 3 matches
+2026-11-23 08:02 Portugal: 4 matches
+2026-11-23 08:02 Brazil: 2 matches
+2026-11-23 08:02 Belgium: 4 matches
+2026-11-23 08:02 Netherlands: 2 matches
+2026-11-23 08:02 Germany: 1 matches
+2026-11-23 08:02 Italy: 0 matches
+2026-11-23 08:02 24 international matches
+2026-11-23 08:02 saved 633 results, 1286 upcoming
+2026-11-23 08:02 fetching team stats for 4 new matches...
+2026-11-23 08:02 syncing to supabase
+  players players_26_27: 2576 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 29466 rows
+  synced 33963 rows, skipped 3 unchanged files
+2026-11-23 08:03 supabase sync done
+2026-11-23 08:03 mirroring images
+2026-11-23 08:03 image mirror done
+2026-11-23 08:03 committed 3 files and pushed
+  players: 3022 known, 3056 mirrored, 2 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 1 players, 0 teams (1 with no image at source)
+2026-11-23 23:00 refresh started
+2026-11-23 23:02 Premier League 2025/26: 514 players
+2026-11-23 23:02 La Liga 2025/26: 539 players
+2026-11-23 23:02 Serie A 2025/26: 566 players
+2026-11-23 23:02 Ligue 1 2025/26: 502 players
+2026-11-23 23:02 Bundesliga 2025/26: 478 players
+2026-11-23 23:02 Champions League 2025/26: 838 players
+2026-11-23 23:02 saved 2778 players with 10%+ of available minutes
+2026-11-23 23:02 Fetching matches...
+2026-11-23 23:02 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-23 23:02 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-23 23:02 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-23 23:02 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-23 23:02 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-23 23:02 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-23 23:02 saved 1895 results, 0 upcoming
+2026-11-23 23:02 Premier League 2026/27: 460 players
+2026-11-23 23:02 La Liga 2026/27: 486 players
+2026-11-23 23:02 Serie A 2026/27: 480 players
+2026-11-23 23:02 Ligue 1 2026/27: 435 players
+2026-11-23 23:02 Bundesliga 2026/27: 424 players
+2026-11-23 23:02 Champions League 2026/27: 734 players
+2026-11-23 23:02 saved 2576 players with 10%+ of available minutes
+2026-11-23 23:02 Fetching matches...
+2026-11-23 23:02 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-23 23:02 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-23 23:02 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-23 23:02 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-23 23:02 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-23 23:02 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-23 23:02 Spain: 4 matches
+2026-11-23 23:02 Argentina: 2 matches
+2026-11-23 23:02 France: 2 matches
+2026-11-23 23:02 England: 3 matches
+2026-11-23 23:02 Portugal: 4 matches
+2026-11-23 23:02 Brazil: 2 matches
+2026-11-23 23:02 Belgium: 4 matches
+2026-11-23 23:02 Netherlands: 2 matches
+2026-11-23 23:02 Germany: 1 matches
+2026-11-23 23:02 Italy: 0 matches
+2026-11-23 23:02 24 international matches
+2026-11-23 23:02 saved 633 results, 1286 upcoming
+2026-11-23 23:02 syncing to supabase
+  players players_26_27: 2576 rows
+  matches matches_26_27: 1921 rows
+  synced 4497 rows, skipped 4 unchanged files
+2026-11-23 23:02 supabase sync done
+2026-11-23 23:02 mirroring images
+2026-11-23 23:02 image mirror done
+2026-11-23 23:02 committed 2 files and pushed
+  players: 3022 known, 3057 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-24 08:00 refresh started
+2026-11-24 08:41 Premier League 2025/26: 514 players
+2026-11-24 08:41 La Liga 2025/26: 539 players
+2026-11-24 08:41 Serie A 2025/26: 566 players
+2026-11-24 08:41 Ligue 1 2025/26: 502 players
+2026-11-24 08:41 Bundesliga 2025/26: 478 players
+2026-11-24 08:41 Champions League 2025/26: 838 players
+2026-11-24 08:41 saved 2778 players with 10%+ of available minutes
+2026-11-24 08:41 Fetching matches...
+2026-11-24 08:41 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-24 08:41 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-24 08:41 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-24 08:41 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-24 08:41 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-24 08:41 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-24 08:41 saved 1895 results, 0 upcoming
+2026-11-24 08:41 Premier League 2026/27: 460 players
+2026-11-24 08:41 La Liga 2026/27: 486 players
+2026-11-24 08:41 Serie A 2026/27: 482 players
+2026-11-24 08:41 Ligue 1 2026/27: 435 players
+2026-11-24 08:41 Bundesliga 2026/27: 424 players
+2026-11-24 08:41 Champions League 2026/27: 734 players
+2026-11-24 08:41 saved 2577 players with 10%+ of available minutes
+2026-11-24 08:41 Fetching matches...
+2026-11-24 08:41 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-24 08:41 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-24 08:41 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-24 08:41 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-24 08:41 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-24 08:41 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-24 08:41 Spain: 4 matches
+2026-11-24 08:41 Argentina: 2 matches
+2026-11-24 08:41 France: 2 matches
+2026-11-24 08:41 England: 3 matches
+2026-11-24 08:41 Portugal: 4 matches
+2026-11-24 08:41 Brazil: 2 matches
+2026-11-24 08:41 Belgium: 4 matches
+2026-11-24 08:41 Netherlands: 2 matches
+2026-11-24 08:41 Germany: 1 matches
+2026-11-24 08:41 Italy: 0 matches
+2026-11-24 08:41 24 international matches
+2026-11-24 08:41 saved 636 results, 1283 upcoming
+2026-11-24 08:41 fetching team stats for 3 new matches...
+2026-11-24 08:41 syncing to supabase
+2026-11-24 08:57 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-24 09:13 supabase sync attempt 2/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-24 09:15 supabase sync attempt 3/3 failed: canceling statement due to statement timeout
+CONTEXT:  while inserting index tuple (287,6) in relation "players"
+
+2026-11-24 09:15 supabase sync FAILED after 3 attempts
+2026-11-24 09:15 mirroring images
+2026-11-24 09:15 image mirror done
+2026-11-24 09:15 committed 3 files and pushed
+  players: 3022 known, 3057 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-24 23:00 refresh started
+2026-11-24 23:02 Premier League 2025/26: 514 players
+2026-11-24 23:02 La Liga 2025/26: 539 players
+2026-11-24 23:02 Serie A 2025/26: 566 players
+2026-11-24 23:02 Ligue 1 2025/26: 502 players
+2026-11-24 23:02 Bundesliga 2025/26: 478 players
+2026-11-24 23:02 Champions League 2025/26: 838 players
+2026-11-24 23:02 saved 2778 players with 10%+ of available minutes
+2026-11-24 23:02 Fetching matches...
+2026-11-24 23:02 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-24 23:02 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-24 23:02 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-24 23:02 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-24 23:02 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-24 23:02 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-24 23:02 saved 1895 results, 0 upcoming
+2026-11-24 23:02 Premier League 2026/27: 460 players
+2026-11-24 23:02 La Liga 2026/27: 486 players
+2026-11-24 23:02 Serie A 2026/27: 482 players
+2026-11-24 23:02 Ligue 1 2026/27: 435 players
+2026-11-24 23:02 Bundesliga 2026/27: 424 players
+2026-11-24 23:02 Champions League 2026/27: 734 players
+2026-11-24 23:02 saved 2577 players with 10%+ of available minutes
+2026-11-24 23:02 Fetching matches...
+2026-11-24 23:02 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-24 23:02 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-24 23:02 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-24 23:02 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-24 23:02 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-24 23:02 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-24 23:02 Spain: 4 matches
+2026-11-24 23:02 Argentina: 2 matches
+2026-11-24 23:02 France: 2 matches
+2026-11-24 23:02 England: 3 matches
+2026-11-24 23:02 Portugal: 4 matches
+2026-11-24 23:02 Brazil: 2 matches
+2026-11-24 23:02 Belgium: 4 matches
+2026-11-24 23:02 Netherlands: 2 matches
+2026-11-24 23:02 Germany: 1 matches
+2026-11-24 23:02 Italy: 0 matches
+2026-11-24 23:02 24 international matches
+2026-11-24 23:02 saved 636 results, 1283 upcoming
+2026-11-24 23:02 syncing to supabase
+  players players_26_27: 2577 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 29605 rows
+  synced 34103 rows, skipped 3 unchanged files
+2026-11-24 23:02 supabase sync done
+2026-11-24 23:02 mirroring images
+2026-11-24 23:03 image mirror done
+2026-11-24 23:03 committed 2 files and pushed
+  players: 3022 known, 3057 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-25 08:13 refresh started
+2026-11-25 09:01 Premier League 2025/26: 514 players
+2026-11-25 09:01 La Liga 2025/26: 539 players
+2026-11-25 09:01 Serie A 2025/26: 566 players
+2026-11-25 09:01 Ligue 1 2025/26: 502 players
+2026-11-25 09:01 Bundesliga 2025/26: 478 players
+2026-11-25 09:01 Champions League 2025/26: 838 players
+2026-11-25 09:01 saved 2778 players with 10%+ of available minutes
+2026-11-25 09:01 Fetching matches...
+2026-11-25 09:01 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-25 09:01 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-25 09:01 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-25 09:01 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-25 09:01 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-25 09:01 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-25 09:01 saved 1895 results, 0 upcoming
+2026-11-25 09:01 Premier League 2026/27: 460 players
+2026-11-25 09:01 La Liga 2026/27: 486 players
+2026-11-25 09:01 Serie A 2026/27: 482 players
+2026-11-25 09:01 Ligue 1 2026/27: 435 players
+2026-11-25 09:01 Bundesliga 2026/27: 424 players
+2026-11-25 09:01 Champions League 2026/27: 742 players
+2026-11-25 09:01 saved 2582 players with 10%+ of available minutes
+2026-11-25 09:01 Fetching matches...
+2026-11-25 09:01 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-25 09:01 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-25 09:01 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-25 09:01 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-25 09:01 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-25 09:01 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-25 09:01 Spain: 4 matches
+2026-11-25 09:01 Argentina: 2 matches
+2026-11-25 09:01 France: 2 matches
+2026-11-25 09:01 England: 3 matches
+2026-11-25 09:01 Portugal: 4 matches
+2026-11-25 09:01 Brazil: 2 matches
+2026-11-25 09:01 Belgium: 4 matches
+2026-11-25 09:01 Netherlands: 2 matches
+2026-11-25 09:01 Germany: 1 matches
+2026-11-25 09:01 Italy: 0 matches
+2026-11-25 09:01 24 international matches
+2026-11-25 09:01 saved 645 results, 1274 upcoming
+2026-11-25 09:01 fetching team stats for 9 new matches...
+2026-11-25 09:01 syncing to supabase
+  players players_26_27: 2582 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 30019 rows
+  synced 34522 rows, skipped 3 unchanged files
+2026-11-25 09:01 supabase sync done
+2026-11-25 09:01 mirroring images
+2026-11-25 09:02 image mirror done
+2026-11-25 09:02 committed 3 files and pushed
+  players: 3026 known, 3057 mirrored, 7 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 6 players, 0 teams (1 with no image at source)
+2026-11-25 23:00 refresh started
+2026-11-25 23:02 Premier League 2025/26: 514 players
+2026-11-25 23:02 La Liga 2025/26: 539 players
+2026-11-25 23:02 Serie A 2025/26: 566 players
+2026-11-25 23:02 Ligue 1 2025/26: 502 players
+2026-11-25 23:02 Bundesliga 2025/26: 478 players
+2026-11-25 23:02 Champions League 2025/26: 838 players
+2026-11-25 23:02 saved 2778 players with 10%+ of available minutes
+2026-11-25 23:02 Fetching matches...
+2026-11-25 23:02 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-25 23:02 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-25 23:02 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-25 23:02 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-25 23:02 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-25 23:02 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-25 23:02 saved 1895 results, 0 upcoming
+2026-11-25 23:02 Premier League 2026/27: 460 players
+2026-11-25 23:02 La Liga 2026/27: 486 players
+2026-11-25 23:02 Serie A 2026/27: 482 players
+2026-11-25 23:02 Ligue 1 2026/27: 435 players
+2026-11-25 23:02 Bundesliga 2026/27: 424 players
+2026-11-25 23:02 Champions League 2026/27: 742 players
+2026-11-25 23:02 saved 2582 players with 10%+ of available minutes
+2026-11-25 23:02 Fetching matches...
+2026-11-25 23:02 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-25 23:02 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-25 23:02 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-25 23:02 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-25 23:02 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-25 23:02 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-25 23:02 Spain: 4 matches
+2026-11-25 23:02 Argentina: 2 matches
+2026-11-25 23:02 France: 2 matches
+2026-11-25 23:02 England: 3 matches
+2026-11-25 23:02 Portugal: 4 matches
+2026-11-25 23:02 Brazil: 2 matches
+2026-11-25 23:02 Belgium: 4 matches
+2026-11-25 23:02 Netherlands: 2 matches
+2026-11-25 23:02 Germany: 1 matches
+2026-11-25 23:02 Italy: 0 matches
+2026-11-25 23:02 24 international matches
+2026-11-25 23:02 saved 645 results, 1274 upcoming
+2026-11-25 23:02 syncing to supabase
+  players players_26_27: 2582 rows
+  synced 2582 rows, skipped 5 unchanged files
+2026-11-25 23:03 supabase sync done
+2026-11-25 23:03 mirroring images
+2026-11-25 23:03 image mirror done
+2026-11-25 23:03 committed 1 files and pushed
+  players: 3026 known, 3063 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-26 08:00 refresh started
+2026-11-26 09:03 Premier League 2025/26: 514 players
+2026-11-26 09:03 La Liga 2025/26: 539 players
+2026-11-26 09:03 Serie A 2025/26: 566 players
+2026-11-26 09:03 Ligue 1 2025/26: 502 players
+2026-11-26 09:03 Bundesliga 2025/26: 478 players
+2026-11-26 09:03 Champions League 2025/26: 838 players
+2026-11-26 09:03 saved 2778 players with 10%+ of available minutes
+2026-11-26 09:03 Fetching matches...
+2026-11-26 09:03 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-26 09:03 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-26 09:03 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-26 09:03 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-26 09:03 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-26 09:03 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-26 09:03 saved 1895 results, 0 upcoming
+2026-11-26 09:03 Premier League 2026/27: 460 players
+2026-11-26 09:03 La Liga 2026/27: 486 players
+2026-11-26 09:03 Serie A 2026/27: 482 players
+2026-11-26 09:03 Ligue 1 2026/27: 435 players
+2026-11-26 09:03 Bundesliga 2026/27: 424 players
+2026-11-26 09:03 Champions League 2026/27: 752 players
+2026-11-26 09:03 saved 2595 players with 10%+ of available minutes
+2026-11-26 09:03 Fetching matches...
+2026-11-26 09:03 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-26 09:03 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-26 09:03 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-26 09:03 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-26 09:03 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-26 09:03 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-26 09:03 Spain: 4 matches
+2026-11-26 09:03 Argentina: 2 matches
+2026-11-26 09:03 France: 2 matches
+2026-11-26 09:03 England: 3 matches
+2026-11-26 09:03 Portugal: 4 matches
+2026-11-26 09:03 Brazil: 2 matches
+2026-11-26 09:03 Belgium: 4 matches
+2026-11-26 09:03 Netherlands: 2 matches
+2026-11-26 09:03 Germany: 1 matches
+2026-11-26 09:03 Italy: 0 matches
+2026-11-26 09:03 24 international matches
+2026-11-26 09:03 saved 654 results, 1265 upcoming
+2026-11-26 09:03 fetching team stats for 9 new matches...
+2026-11-26 09:03 syncing to supabase
+  players players_26_27: 2595 rows
+  matches matches_26_27: 1921 rows
+2026-11-26 09:18 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-26 09:34 supabase sync attempt 2/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-26 09:43 supabase sync attempt 3/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-26 09:43 supabase sync FAILED after 3 attempts
+2026-11-26 09:43 mirroring images
+2026-11-26 09:58 image mirror done
+2026-11-26 09:58 committed 3 files and pushed
+  players: 3032 known, 3063 mirrored, 4 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 3 players, 0 teams (1 with no image at source)
+2026-11-26 23:11 refresh started
+2026-11-26 23:59 Premier League 2025/26: 514 players
+2026-11-26 23:59 La Liga 2025/26: 539 players
+2026-11-26 23:59 Serie A 2025/26: 566 players
+2026-11-26 23:59 Ligue 1 2025/26: 502 players
+2026-11-26 23:59 Bundesliga 2025/26: 478 players
+2026-11-26 23:59 Champions League 2025/26: 838 players
+2026-11-26 23:59 saved 2778 players with 10%+ of available minutes
+2026-11-26 23:59 Fetching matches...
+2026-11-26 23:59 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-26 23:59 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-26 23:59 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-26 23:59 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-26 23:59 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-26 23:59 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-26 23:59 saved 1895 results, 0 upcoming
+2026-11-26 23:59 Premier League 2026/27: 460 players
+2026-11-26 23:59 La Liga 2026/27: 486 players
+2026-11-26 23:59 Serie A 2026/27: 482 players
+2026-11-26 23:59 Ligue 1 2026/27: 435 players
+2026-11-26 23:59 Bundesliga 2026/27: 424 players
+2026-11-26 23:59 Champions League 2026/27: 752 players
+2026-11-26 23:59 saved 2595 players with 10%+ of available minutes
+2026-11-26 23:59 Fetching matches...
+2026-11-26 23:59 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-26 23:59 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-26 23:59 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-26 23:59 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-26 23:59 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-26 23:59 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-26 23:59 Spain: 4 matches
+2026-11-26 23:59 Argentina: 2 matches
+2026-11-26 23:59 France: 2 matches
+2026-11-26 23:59 England: 3 matches
+2026-11-26 23:59 Portugal: 4 matches
+2026-11-26 23:59 Brazil: 2 matches
+2026-11-26 23:59 Belgium: 4 matches
+2026-11-26 23:59 Netherlands: 2 matches
+2026-11-26 23:59 Germany: 1 matches
+2026-11-26 23:59 Italy: 0 matches
+2026-11-26 23:59 24 international matches
+2026-11-26 23:59 saved 654 results, 1265 upcoming
+2026-11-26 23:59 syncing to supabase
+  players players_26_27: 2595 rows
+2026-11-27 00:14 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-27 00:30 supabase sync attempt 2/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2026-11-27 00:33 supabase sync attempt 3/3 failed: canceling statement due to statement timeout
+CONTEXT:  while inserting index tuple (711,22) in relation "match_stats"
+
+2026-11-27 00:33 supabase sync FAILED after 3 attempts
+2026-11-27 00:33 mirroring images
+2026-11-27 00:33 image mirror done
+2026-11-27 00:33 committed 1 files and pushed
+  players: 3032 known, 3066 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-27 08:11 refresh started
+2026-11-27 09:58 Premier League 2025/26: 514 players
+2026-11-27 09:58 La Liga 2025/26: 539 players
+2026-11-27 09:58 Serie A 2025/26: 566 players
+2026-11-27 09:58 Ligue 1 2025/26: 502 players
+2026-11-27 09:58 Bundesliga 2025/26: 478 players
+2026-11-27 09:58 Champions League 2025/26: 838 players
+2026-11-27 09:58 saved 2778 players with 10%+ of available minutes
+2026-11-27 09:58 Fetching matches...
+2026-11-27 09:58 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-27 09:58 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-27 09:58 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-27 09:58 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-27 09:58 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-27 09:58 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-27 09:58 saved 1895 results, 0 upcoming
+2026-11-27 09:58 Premier League 2026/27: 460 players
+2026-11-27 09:58 La Liga 2026/27: 486 players
+2026-11-27 09:58 Serie A 2026/27: 482 players
+2026-11-27 09:58 Ligue 1 2026/27: 435 players
+2026-11-27 09:58 Bundesliga 2026/27: 424 players
+2026-11-27 09:58 Champions League 2026/27: 752 players
+2026-11-27 09:58 saved 2595 players with 10%+ of available minutes
+2026-11-27 09:58 Fetching matches...
+2026-11-27 09:58 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-27 09:58 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-27 09:58 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-27 09:58 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-27 09:58 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-27 09:58 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-27 09:58 Spain: 4 matches
+2026-11-27 09:58 Argentina: 2 matches
+2026-11-27 09:58 France: 2 matches
+2026-11-27 09:58 England: 3 matches
+2026-11-27 09:58 Portugal: 4 matches
+2026-11-27 09:58 Brazil: 2 matches
+2026-11-27 09:58 Belgium: 4 matches
+2026-11-27 09:58 Netherlands: 2 matches
+2026-11-27 09:58 Germany: 1 matches
+2026-11-27 09:58 Italy: 0 matches
+2026-11-27 09:58 24 international matches
+2026-11-27 09:58 saved 654 results, 1265 upcoming
+2026-11-27 09:58 syncing to supabase
+  match_stats match_stats_26_27: 30438 rows
+  synced 30438 rows, skipped 5 unchanged files
+2026-11-27 09:59 supabase sync done
+2026-11-27 09:59 mirroring images
+2026-11-27 09:59 image mirror done
+2026-11-27 09:59 nothing new
+  players: 3032 known, 3066 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-27 23:10 refresh started
+2026-11-27 23:43 Premier League 2025/26: 514 players
+2026-11-27 23:43 La Liga 2025/26: 539 players
+2026-11-27 23:43 Serie A 2025/26: 566 players
+2026-11-27 23:43 Ligue 1 2025/26: 502 players
+2026-11-27 23:43 Bundesliga 2025/26: 478 players
+2026-11-27 23:43 Champions League 2025/26: 838 players
+2026-11-27 23:43 saved 2778 players with 10%+ of available minutes
+2026-11-27 23:43 Fetching matches...
+2026-11-27 23:43 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-27 23:43 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-27 23:43 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-27 23:43 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-27 23:43 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-27 23:43 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-27 23:43 saved 1895 results, 0 upcoming
+2026-11-27 23:43 Premier League 2026/27: 460 players
+2026-11-27 23:43 La Liga 2026/27: 486 players
+2026-11-27 23:43 Serie A 2026/27: 482 players
+2026-11-27 23:43 Ligue 1 2026/27: 435 players
+2026-11-27 23:43 Bundesliga 2026/27: 424 players
+2026-11-27 23:43 Champions League 2026/27: 752 players
+2026-11-27 23:43 saved 2595 players with 10%+ of available minutes
+2026-11-27 23:43 Fetching matches...
+2026-11-27 23:43 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-27 23:43 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-27 23:43 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-27 23:43 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-27 23:43 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-27 23:43 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-27 23:43 Spain: 4 matches
+2026-11-27 23:43 Argentina: 2 matches
+2026-11-27 23:43 France: 2 matches
+2026-11-27 23:43 England: 3 matches
+2026-11-27 23:43 Portugal: 4 matches
+2026-11-27 23:43 Brazil: 2 matches
+2026-11-27 23:43 Belgium: 4 matches
+2026-11-27 23:43 Netherlands: 2 matches
+2026-11-27 23:43 Germany: 1 matches
+2026-11-27 23:43 Italy: 0 matches
+2026-11-27 23:43 24 international matches
+2026-11-27 23:43 saved 654 results, 1265 upcoming
+2026-11-27 23:43 syncing to supabase
+  nothing changed, 6 files already in sync
+2026-11-27 23:43 supabase sync done
+2026-11-27 23:43 mirroring images
+2026-11-27 23:55 image mirror done
+2026-11-27 23:55 nothing new
+  players: 3032 known, 3066 mirrored, 1 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (1 with no image at source)
+2026-11-28 08:00 refresh started
+2026-11-28 11:14 Premier League 2025/26: 514 players
+2026-11-28 11:14 La Liga 2025/26: 539 players
+2026-11-28 11:14 Serie A 2025/26: 566 players
+2026-11-28 11:14 Ligue 1 2025/26: 502 players
+2026-11-28 11:14 Bundesliga 2025/26: 478 players
+2026-11-28 11:14 Champions League 2025/26: 838 players
+2026-11-28 11:14 saved 2778 players with 10%+ of available minutes
+2026-11-28 11:14 Fetching matches...
+2026-11-28 11:14 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-28 11:14 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-28 11:14 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-28 11:14 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-28 11:14 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-28 11:14 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-28 11:14 saved 1895 results, 0 upcoming
+2026-11-28 11:14 Premier League 2026/27: 460 players
+2026-11-28 11:14 La Liga 2026/27: 487 players
+2026-11-28 11:14 Serie A 2026/27: 482 players
+2026-11-28 11:14 Ligue 1 2026/27: 435 players
+2026-11-28 11:14 Bundesliga 2026/27: 424 players
+2026-11-28 11:14 Champions League 2026/27: 752 players
+2026-11-28 11:14 saved 2579 players with 10%+ of available minutes
+2026-11-28 11:14 Fetching matches...
+2026-11-28 11:14 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-28 11:14 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-28 11:14 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-28 11:14 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-28 11:14 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-28 11:14 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-28 11:14 Spain: 4 matches
+2026-11-28 11:14 Argentina: 2 matches
+2026-11-28 11:14 France: 2 matches
+2026-11-28 11:14 England: 3 matches
+2026-11-28 11:14 Portugal: 4 matches
+2026-11-28 11:14 Brazil: 2 matches
+2026-11-28 11:14 Belgium: 4 matches
+2026-11-28 11:14 Netherlands: 2 matches
+2026-11-28 11:14 Germany: 1 matches
+2026-11-28 11:14 Italy: 0 matches
+2026-11-28 11:14 24 international matches
+2026-11-28 11:14 saved 659 results, 1260 upcoming
+2026-11-28 11:14 fetching team stats for 5 new matches...
+2026-11-28 11:14 syncing to supabase
+2026-11-28 12:04 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+  players players_26_27: 2579 rows
+  matches matches_26_27: 1921 rows
+2026-11-28 12:22 supabase sync attempt 2/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+  match_stats match_stats_26_27: 30671 rows
+  synced 30671 rows, skipped 5 unchanged files
+2026-11-28 13:05 supabase sync done
+2026-11-28 13:05 mirroring images
+2026-11-28 13:05 image mirror done
+2026-11-28 13:05 committed 3 files and pushed
+  players: 3025 known, 3066 mirrored, 3 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 2 players, 0 teams (1 with no image at source)
+2026-11-28 23:00 refresh started
+2026-11-28 23:03 Premier League 2025/26: 514 players
+2026-11-28 23:03 La Liga 2025/26: 539 players
+2026-11-28 23:03 Serie A 2025/26: 566 players
+2026-11-28 23:03 Ligue 1 2025/26: 502 players
+2026-11-28 23:03 Bundesliga 2025/26: 478 players
+2026-11-28 23:03 Champions League 2025/26: 838 players
+2026-11-28 23:03 saved 2778 players with 10%+ of available minutes
+2026-11-28 23:03 Fetching matches...
+2026-11-28 23:03 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-28 23:03 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-28 23:03 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-28 23:03 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-28 23:03 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-28 23:03 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-28 23:03 saved 1895 results, 0 upcoming
+2026-11-28 23:03 Premier League 2026/27: 460 players
+2026-11-28 23:03 La Liga 2026/27: 487 players
+2026-11-28 23:03 Serie A 2026/27: 505 players
+2026-11-28 23:03 Ligue 1 2026/27: 435 players
+2026-11-28 23:03 Bundesliga 2026/27: 426 players
+2026-11-28 23:03 Champions League 2026/27: 752 players
+2026-11-28 23:03 saved 2588 players with 10%+ of available minutes
+2026-11-28 23:03 Fetching matches...
+2026-11-28 23:03 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-28 23:03 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-28 23:03 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-28 23:03 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-28 23:03 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-28 23:03 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-28 23:03 Spain: 4 matches
+2026-11-28 23:03 Argentina: 2 matches
+2026-11-28 23:03 France: 2 matches
+2026-11-28 23:03 England: 3 matches
+2026-11-28 23:03 Portugal: 4 matches
+2026-11-28 23:03 Brazil: 2 matches
+2026-11-28 23:03 Belgium: 4 matches
+2026-11-28 23:03 Netherlands: 2 matches
+2026-11-28 23:03 Germany: 1 matches
+2026-11-28 23:03 Italy: 0 matches
+2026-11-28 23:03 24 international matches
+2026-11-28 23:03 saved 668 results, 1251 upcoming
+2026-11-28 23:03 fetching team stats for 9 new matches...
+2026-11-28 23:03 syncing to supabase
+  players players_26_27: 2588 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 31091 rows
+  synced 35600 rows, skipped 3 unchanged files
+2026-11-28 23:03 supabase sync done
+2026-11-28 23:03 mirroring images
+2026-11-28 23:04 image mirror done
+2026-11-28 23:04 fitting the model
+  players: 3030 known, 3068 mirrored, 6 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 5 players, 0 teams (1 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-11-29 08:05 refresh started
+2026-11-29 09:06 Premier League 2025/26: 514 players
+2026-11-29 09:06 La Liga 2025/26: 539 players
+2026-11-29 09:06 Serie A 2025/26: 566 players
+2026-11-29 09:06 Ligue 1 2025/26: 502 players
+2026-11-29 09:06 Bundesliga 2025/26: 478 players
+2026-11-29 09:06 Champions League 2025/26: 838 players
+2026-11-29 09:06 saved 2778 players with 10%+ of available minutes
+2026-11-29 09:06 Fetching matches...
+2026-11-29 09:06 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-29 09:06 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-29 09:06 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-29 09:06 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-29 09:06 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-29 09:06 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-29 09:06 saved 1895 results, 0 upcoming
+2026-11-29 09:06 Premier League 2026/27: 460 players
+2026-11-29 09:06 La Liga 2026/27: 487 players
+2026-11-29 09:06 Serie A 2026/27: 508 players
+2026-11-29 09:06 Ligue 1 2026/27: 436 players
+2026-11-29 09:06 Bundesliga 2026/27: 426 players
+2026-11-29 09:06 Champions League 2026/27: 752 players
+2026-11-29 09:06 saved 2600 players with 10%+ of available minutes
+2026-11-29 09:06 Fetching matches...
+2026-11-29 09:06 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-29 09:06 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-29 09:06 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-29 09:06 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-29 09:06 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-29 09:06 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-29 09:06 Spain: 4 matches
+2026-11-29 09:06 Argentina: 2 matches
+2026-11-29 09:06 France: 2 matches
+2026-11-29 09:06 England: 3 matches
+2026-11-29 09:06 Portugal: 4 matches
+2026-11-29 09:06 Brazil: 2 matches
+2026-11-29 09:06 Belgium: 4 matches
+2026-11-29 09:06 Netherlands: 2 matches
+2026-11-29 09:06 Germany: 1 matches
+2026-11-29 09:06 Italy: 0 matches
+2026-11-29 09:06 24 international matches
+2026-11-29 09:06 saved 679 results, 1240 upcoming
+2026-11-29 09:06 fetching team stats for 11 new matches...
+2026-11-29 09:06 syncing to supabase
+  players players_26_27: 2600 rows
+  matches matches_26_27: 1921 rows
+2026-11-29 10:52 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+  match_stats match_stats_26_27: 31604 rows
+  synced 31604 rows, skipped 5 unchanged files
+2026-11-29 10:53 supabase sync done
+2026-11-29 10:53 mirroring images
+2026-11-29 11:09 image mirror done
+2026-11-29 11:09 fitting the model
+  players: 3035 known, 3073 mirrored, 5 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 3 players, 0 teams (2 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-11-29 23:00 refresh started
+2026-11-29 23:05 Premier League 2025/26: 514 players
+2026-11-29 23:05 La Liga 2025/26: 539 players
+2026-11-29 23:05 Serie A 2025/26: 566 players
+2026-11-29 23:05 Ligue 1 2025/26: 502 players
+2026-11-29 23:05 Bundesliga 2025/26: 478 players
+2026-11-29 23:05 Champions League 2025/26: 838 players
+2026-11-29 23:05 saved 2778 players with 10%+ of available minutes
+2026-11-29 23:05 Fetching matches...
+2026-11-29 23:05 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-29 23:05 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-29 23:05 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-29 23:05 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-29 23:05 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-29 23:05 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-29 23:05 saved 1895 results, 0 upcoming
+2026-11-29 23:05 Premier League 2026/27: 461 players
+2026-11-29 23:05 La Liga 2026/27: 487 players
+2026-11-29 23:05 Serie A 2026/27: 509 players
+2026-11-29 23:05 Ligue 1 2026/27: 436 players
+2026-11-29 23:05 Bundesliga 2026/27: 426 players
+2026-11-29 23:05 Champions League 2026/27: 752 players
+2026-11-29 23:05 saved 2606 players with 10%+ of available minutes
+2026-11-29 23:05 Fetching matches...
+2026-11-29 23:05 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-29 23:05 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-29 23:05 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-29 23:05 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-29 23:05 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-29 23:05 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-29 23:05 Spain: 4 matches
+2026-11-29 23:05 Argentina: 2 matches
+2026-11-29 23:05 France: 2 matches
+2026-11-29 23:05 England: 3 matches
+2026-11-29 23:05 Portugal: 4 matches
+2026-11-29 23:05 Brazil: 2 matches
+2026-11-29 23:05 Belgium: 4 matches
+2026-11-29 23:05 Netherlands: 2 matches
+2026-11-29 23:05 Germany: 1 matches
+2026-11-29 23:05 Italy: 0 matches
+2026-11-29 23:05 24 international matches
+2026-11-29 23:05 saved 690 results, 1229 upcoming
+2026-11-29 23:05 fetching team stats for 11 new matches...
+2026-11-29 23:05 syncing to supabase
+  players players_26_27: 2606 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 32119 rows
+  synced 36646 rows, skipped 3 unchanged files
+2026-11-29 23:05 supabase sync done
+2026-11-29 23:05 mirroring images
+2026-11-29 23:05 image mirror done
+2026-11-29 23:05 fitting the model
+  players: 3035 known, 3076 mirrored, 2 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (2 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-11-30 08:11 refresh started
+2026-11-30 08:11 no network yet, waiting...
+2026-11-30 08:12 network is up
+2026-11-30 09:41 Premier League 2025/26: 514 players
+2026-11-30 09:41 La Liga 2025/26: 539 players
+2026-11-30 09:41 Serie A 2025/26: 566 players
+2026-11-30 09:41 Ligue 1 2025/26: 502 players
+2026-11-30 09:41 Bundesliga 2025/26: 478 players
+2026-11-30 09:41 Champions League 2025/26: 838 players
+2026-11-30 09:41 saved 2778 players with 10%+ of available minutes
+2026-11-30 09:41 Fetching matches...
+2026-11-30 09:41 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-30 09:41 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-30 09:41 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-30 09:41 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-30 09:41 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-30 09:41 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-30 09:41 saved 1895 results, 0 upcoming
+2026-11-30 09:41 Premier League 2026/27: 461 players
+2026-11-30 09:41 La Liga 2026/27: 487 players
+2026-11-30 09:41 Serie A 2026/27: 510 players
+2026-11-30 09:41 Ligue 1 2026/27: 437 players
+2026-11-30 09:41 Bundesliga 2026/27: 427 players
+2026-11-30 09:41 Champions League 2026/27: 752 players
+2026-11-30 09:41 saved 2610 players with 10%+ of available minutes
+2026-11-30 09:41 Fetching matches...
+2026-11-30 09:41 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-30 09:41 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-30 09:41 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-30 09:41 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-30 09:41 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-30 09:41 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-30 09:41 Spain: 4 matches
+2026-11-30 09:41 Argentina: 2 matches
+2026-11-30 09:41 France: 2 matches
+2026-11-30 09:41 England: 3 matches
+2026-11-30 09:41 Portugal: 4 matches
+2026-11-30 09:41 Brazil: 2 matches
+2026-11-30 09:41 Belgium: 4 matches
+2026-11-30 09:41 Netherlands: 2 matches
+2026-11-30 09:41 Germany: 1 matches
+2026-11-30 09:41 Italy: 0 matches
+2026-11-30 09:41 24 international matches
+2026-11-30 09:41 saved 699 results, 1220 upcoming
+2026-11-30 09:41 fetching team stats for 9 new matches...
+2026-11-30 09:41 syncing to supabase
+  players players_26_27: 2610 rows
+  matches matches_26_27: 1921 rows
+2026-11-30 09:57 supabase sync attempt 1/3 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+  match_stats match_stats_26_27: 32538 rows
+  synced 32538 rows, skipped 5 unchanged files
+2026-11-30 09:58 supabase sync done
+2026-11-30 09:58 mirroring images
+2026-11-30 10:43 image mirror done
+2026-11-30 10:43 fitting the model
+  players: 3036 known, 3076 mirrored, 3 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 1 players, 0 teams (2 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-11-30 23:00 refresh started
+2026-11-30 23:05 Premier League 2025/26: 514 players
+2026-11-30 23:05 La Liga 2025/26: 539 players
+2026-11-30 23:05 Serie A 2025/26: 566 players
+2026-11-30 23:05 Ligue 1 2025/26: 502 players
+2026-11-30 23:05 Bundesliga 2025/26: 478 players
+2026-11-30 23:05 Champions League 2025/26: 838 players
+2026-11-30 23:05 saved 2778 players with 10%+ of available minutes
+2026-11-30 23:05 Fetching matches...
+2026-11-30 23:05 Premier League 2025/26: 381 matches (38 rounds)
+2026-11-30 23:05 La Liga 2025/26: 383 matches (38 rounds)
+2026-11-30 23:05 Serie A 2025/26: 385 matches (38 rounds)
+2026-11-30 23:05 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-11-30 23:05 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-11-30 23:05 Champions League 2025/26: 144 matches (8 rounds)
+2026-11-30 23:05 saved 1895 results, 0 upcoming
+2026-11-30 23:05 Premier League 2026/27: 461 players
+2026-11-30 23:05 La Liga 2026/27: 487 players
+2026-11-30 23:05 Serie A 2026/27: 510 players
+2026-11-30 23:05 Ligue 1 2026/27: 437 players
+2026-11-30 23:05 Bundesliga 2026/27: 427 players
+2026-11-30 23:05 Champions League 2026/27: 752 players
+2026-11-30 23:05 saved 2610 players with 10%+ of available minutes
+2026-11-30 23:05 Fetching matches...
+2026-11-30 23:05 Premier League 2026/27: 380 matches (38 rounds)
+2026-11-30 23:05 La Liga 2026/27: 381 matches (38 rounds)
+2026-11-30 23:05 Serie A 2026/27: 380 matches (38 rounds)
+2026-11-30 23:05 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-11-30 23:05 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-11-30 23:05 Champions League 2026/27: 144 matches (8 rounds)
+2026-11-30 23:05 Spain: 4 matches
+2026-11-30 23:05 Argentina: 2 matches
+2026-11-30 23:05 France: 2 matches
+2026-11-30 23:05 England: 3 matches
+2026-11-30 23:05 Portugal: 4 matches
+2026-11-30 23:05 Brazil: 2 matches
+2026-11-30 23:05 Belgium: 4 matches
+2026-11-30 23:05 Netherlands: 2 matches
+2026-11-30 23:05 Germany: 1 matches
+2026-11-30 23:05 Italy: 0 matches
+2026-11-30 23:05 24 international matches
+2026-11-30 23:05 saved 699 results, 1220 upcoming
+2026-11-30 23:05 syncing to supabase
+  players players_26_27: 2610 rows
+  matches matches_26_27: 1921 rows
+  synced 4531 rows, skipped 4 unchanged files
+2026-11-30 23:05 supabase sync done
+2026-11-30 23:05 mirroring images
+2026-11-30 23:06 image mirror done
+2026-11-30 23:06 fitting the model
+  players: 3036 known, 3077 mirrored, 2 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (2 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-12-01 08:11 refresh started
+2026-12-01 09:21 Premier League 2025/26: 514 players
+2026-12-01 09:21 La Liga 2025/26: 539 players
+2026-12-01 09:21 Serie A 2025/26: 566 players
+2026-12-01 09:21 Ligue 1 2025/26: 502 players
+2026-12-01 09:21 Bundesliga 2025/26: 478 players
+2026-12-01 09:21 Champions League 2025/26: 838 players
+2026-12-01 09:21 saved 2778 players with 10%+ of available minutes
+2026-12-01 09:21 Fetching matches...
+2026-12-01 09:21 Premier League 2025/26: 381 matches (38 rounds)
+2026-12-01 09:21 La Liga 2025/26: 383 matches (38 rounds)
+2026-12-01 09:21 Serie A 2025/26: 385 matches (38 rounds)
+2026-12-01 09:21 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-12-01 09:21 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-12-01 09:21 Champions League 2025/26: 144 matches (8 rounds)
+2026-12-01 09:21 saved 1895 results, 0 upcoming
+2026-12-01 09:21 Premier League 2026/27: 460 players
+2026-12-01 09:21 La Liga 2026/27: 483 players
+2026-12-01 09:21 Serie A 2026/27: 510 players
+2026-12-01 09:21 Ligue 1 2026/27: 437 players
+2026-12-01 09:21 Bundesliga 2026/27: 427 players
+2026-12-01 09:21 Champions League 2026/27: 752 players
+2026-12-01 09:21 saved 2611 players with 10%+ of available minutes
+2026-12-01 09:21 Fetching matches...
+2026-12-01 09:21 Premier League 2026/27: 380 matches (38 rounds)
+2026-12-01 09:21 La Liga 2026/27: 381 matches (38 rounds)
+2026-12-01 09:21 Serie A 2026/27: 380 matches (38 rounds)
+2026-12-01 09:21 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-12-01 09:21 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-12-01 09:21 Champions League 2026/27: 144 matches (8 rounds)
+2026-12-01 09:21 Spain: 4 matches
+2026-12-01 09:21 Argentina: 2 matches
+2026-12-01 09:21 France: 2 matches
+2026-12-01 09:21 England: 3 matches
+2026-12-01 09:21 Portugal: 4 matches
+2026-12-01 09:21 Brazil: 2 matches
+2026-12-01 09:21 Belgium: 4 matches
+2026-12-01 09:21 Netherlands: 2 matches
+2026-12-01 09:21 Germany: 1 matches
+2026-12-01 09:21 Italy: 0 matches
+2026-12-01 09:21 24 international matches
+2026-12-01 09:21 saved 702 results, 1217 upcoming
+2026-12-01 09:21 fetching team stats for 3 new matches...
+2026-12-01 09:21 syncing to supabase
+  players players_26_27: 2611 rows
+  matches matches_26_27: 1921 rows
+  match_stats match_stats_26_27: 32676 rows
+  synced 37208 rows, skipped 3 unchanged files
+2026-12-01 09:22 supabase sync done
+2026-12-01 09:22 mirroring images
+2026-12-01 09:37 image mirror done
+2026-12-01 09:37 fitting the model
+  players: 3036 known, 3077 mirrored, 2 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (2 with no image at source)
+Traceback (most recent call last):
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 121, in main
+    _run(push="--no-push" not in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 182, in _run
+    for line in sh("npm", "run", "--silent", "fit").splitlines():
+                ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/AntonyThomasSharone/footyy/refresh.py", line 103, in sh
+    done = subprocess.run(
+        args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'npm'
+2026-12-01 13:17 refresh started
+2026-12-01 13:19 Premier League 2025/26: 514 players
+2026-12-01 13:19 La Liga 2025/26: 539 players
+2026-12-01 13:19 Serie A 2025/26: 566 players
+2026-12-01 13:19 Ligue 1 2025/26: 502 players
+2026-12-01 13:19 Bundesliga 2025/26: 478 players
+2026-12-01 13:19 Champions League 2025/26: 838 players
+2026-12-01 13:19 saved 2778 players with 10%+ of available minutes
+2026-12-01 13:19 Fetching matches...
+2026-12-01 13:19 Premier League 2025/26: 381 matches (38 rounds)
+2026-12-01 13:19 La Liga 2025/26: 383 matches (38 rounds)
+2026-12-01 13:19 Serie A 2025/26: 385 matches (38 rounds)
+2026-12-01 13:19 Ligue 1 2025/26: 307 matches (34 rounds)
+2026-12-01 13:19 Bundesliga 2025/26: 309 matches (34 rounds)
+2026-12-01 13:19 Champions League 2025/26: 144 matches (8 rounds)
+2026-12-01 13:19 saved 1895 results, 0 upcoming
+2026-12-01 13:19 Premier League 2026/27: 460 players
+2026-12-01 13:19 La Liga 2026/27: 483 players
+2026-12-01 13:19 Serie A 2026/27: 510 players
+2026-12-01 13:19 Ligue 1 2026/27: 437 players
+2026-12-01 13:19 Bundesliga 2026/27: 427 players
+2026-12-01 13:19 Champions League 2026/27: 752 players
+2026-12-01 13:19 saved 2611 players with 10%+ of available minutes
+2026-12-01 13:19 Fetching matches...
+2026-12-01 13:19 Premier League 2026/27: 380 matches (38 rounds)
+2026-12-01 13:19 La Liga 2026/27: 381 matches (38 rounds)
+2026-12-01 13:19 Serie A 2026/27: 380 matches (38 rounds)
+2026-12-01 13:19 Ligue 1 2026/27: 306 matches (34 rounds)
+2026-12-01 13:19 Bundesliga 2026/27: 306 matches (34 rounds)
+2026-12-01 13:19 Champions League 2026/27: 144 matches (8 rounds)
+2026-12-01 13:19 Spain: 4 matches
+2026-12-01 13:19 Argentina: 2 matches
+2026-12-01 13:19 France: 2 matches
+2026-12-01 13:19 England: 3 matches
+2026-12-01 13:19 Portugal: 4 matches
+2026-12-01 13:19 Brazil: 2 matches
+2026-12-01 13:19 Belgium: 4 matches
+2026-12-01 13:19 Netherlands: 2 matches
+2026-12-01 13:19 Germany: 1 matches
+2026-12-01 13:19 Italy: 0 matches
+2026-12-01 13:19 24 international matches
+2026-12-01 13:19 saved 702 results, 1217 upcoming
+2026-12-01 13:19 syncing to supabase
+  players players_26_27: 2611 rows
+  synced 2611 rows, skipped 5 unchanged files
+2026-12-01 13:19 supabase sync done
+2026-12-01 13:19 mirroring images
+2026-12-01 13:19 image mirror done
+2026-12-01 13:19 fitting the model
+2026-12-01 13:19 params: {
+2026-12-01 13:19 held out 96 matches since 2026-11-09: live 1.0137 vs new 1.0171 -> rejected, keeping live parameters
+2026-12-01 13:19 out of sample on 500 matches: 1.0300 -> 0.9826
+2026-12-01 13:19 committed 2 files and pushed
+  players: 3036 known, 3077 mirrored, 2 to fetch
+  teams: 134 known, 134 mirrored, 0 to fetch
+  mirrored 0 players, 0 teams (2 with no image at source)
