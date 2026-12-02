@@ -221,10 +221,6 @@ async function PlayerContent({
     },
   ]
 
-  const nameStr = String(player.player ?? "")
-  const isYamal = /yamal/i.test(nameStr) || slug === "lamine-yamal"
-  const isPedri = /\bpedri\b/i.test(nameStr) || slug === "pedri"
-
   // The page takes its accent from the player's club, where we hold one.
   const club = clubColor(player.team as string)
   const chartColors = club ? [club] : undefined
@@ -234,8 +230,6 @@ async function PlayerContent({
       className={`relative mx-auto max-w-6xl px-3 sm:px-4 py-6 sm:py-10 ${club ? "club-accent" : ""}`}
       style={club ? ({ "--club": club } as React.CSSProperties) : undefined}
     >
-      {isYamal && <div className="yamal-bg" aria-hidden />}
-      {isPedri && <div className="pedri-bg" aria-hidden />}
       <div className="relative z-10">
       <div className="mb-8 sm:mb-10 animate-fade-in flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5">
         <ViewTransition name={`player-${player.player_id}`} share="morph" default="none">

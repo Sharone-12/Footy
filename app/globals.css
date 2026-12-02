@@ -943,36 +943,6 @@ html:not(.dark) .ucl-row .text-muted-foreground {
   color: #ffffff;
 }
 
-/* Yamal backdrop — full-viewport photo with a dark overlay so the UI stays
-   legible on top. Pages opt in by rendering <div className="yamal-bg" />. */
-.yamal-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(oklch(0 0 0 / 60%), oklch(0 0 0 / 72%)),
-    url("/yamal.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-/* Pedri backdrop — full-viewport photo with the same dark overlay as the
-   Yamal one, so UI stays legible. */
-.pedri-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(oklch(0 0 0 / 60%), oklch(0 0 0 / 72%)),
-    url("/pedri.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
 /* Live broadcast mark (components/live-signal.tsx): arcs travel outward from
    the core, the outer pair a beat behind the inner so it reads as one wave
    rather than two rings blinking together. */
