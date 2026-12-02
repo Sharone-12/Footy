@@ -3,7 +3,7 @@ import { scopeQuery, type Competition } from "@/lib/competition"
 import { similarPlayers, type Fingerprint, type Match } from "@/lib/dna"
 import { PlayerAvatar } from "@/components/player-avatar"
 import { OrbitPicker } from "@/components/orbit-picker"
-import { clubColor } from "@/lib/club-colors"
+import { LEAGUE_HUE } from "@/lib/teams"
 
 /**
  * The orbit: one player at the centre, their closest stylistic matches around
@@ -61,28 +61,40 @@ function angleFor(i: number, n: number): number {
 /** Unrounded, these ship as left:71.75888827008401% on every portrait. */
 const pct = (v: number) => Math.round(v * 100) / 100
 
+/**
+ * A portrait on the card's own background inside one flat league-coloured
+ * ring.
+ *
+ * Deliberately not the club colour behind the player: every portrait then
+ * carried a different coloured rim at a different apparent thickness, because
+ * these are cut-outs and each one meets the circle's edge somewhere else. One
+ * ring of one width, coloured by competition, is the only mark here -- and it
+ * means the same thing on every face.
+ */
 function Portrait({
   m,
   size,
+  ringWidth = 3,
 }: {
-  m: { player: string; team: string; player_id: number | null; slug: string }
+  m: { player: string; league: string; player_id: number | null; slug: string }
   size: number
+  ringWidth?: number
 }) {
-  const colour = clubColor(m.team) ?? "var(--pitch)"
+  const hue = LEAGUE_HUE[m.league]
+  const ring = hue ? `oklch(${hue})` : "var(--border)"
   return (
     <span
-      className="block rounded-full"
-      style={{ boxShadow: "0 2px 8px -3px oklch(0 0 0 / 30%)", borderRadius: 999 }}
+      className="block"
+      style={{
+        borderRadius: 999,
+        boxShadow: `0 0 0 ${ringWidth}px ${ring}`,
+      }}
     >
       <PlayerAvatar
         playerId={m.player_id ?? m.slug}
         name={m.player}
         size={size}
-        // The colour goes behind the portrait, not around it. Padding a
-        // gradient wrapper drew a thick donut with the avatar's own grey
-        // still showing inside -- a ring, not a disc.
-        bg={`linear-gradient(170deg, color-mix(in oklch, ${colour} 82%, white), ${colour})`}
-        ring="var(--card)"
+        bg="var(--card)"
       />
     </span>
   )
@@ -143,8 +155,6 @@ export function PlayerOrbit({
     .filter((m) => m.role === centre.role && m.similarity >= FLOOR)
     .slice(0, MAX_SATELLITES)
 
-  const centreColour = clubColor(centre.team) ?? "var(--pitch)"
-
   return (
     <section id="orbit" className="surface rounded-2xl bg-card overflow-hidden scroll-mt-20">
       {header}
@@ -204,20 +214,10 @@ export function PlayerOrbit({
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group"
                 title={`${centre.player} — ${centre.team}`}
               >
-                <span
-                  className="block rounded-full transition-transform group-hover:scale-[1.04]"
-                  style={{
-                    borderRadius: 999,
-                    boxShadow: "0 4px 18px -6px oklch(0 0 0 / 40%)",
-                  }}
-                >
-                  <PlayerAvatar
-                    playerId={centre.player_id ?? centre.slug}
-                    name={centre.player}
-                    size={96}
-                    bg={`linear-gradient(170deg, color-mix(in oklch, ${centreColour} 82%, white), ${centreColour})`}
-                    ring="var(--card)"
-                  />
+                <span className="block transition-transform group-hover:scale-[1.04]">
+                  {/* Same ring, a touch thicker: the centre is the one circle
+                      allowed to look different, and only by weight. */}
+                  <Portrait m={centre} size={96} ringWidth={4} />
                 </span>
               </Link>
 
@@ -314,10 +314,10 @@ export function PlayerOrbit({
 
           <p className="px-4 sm:px-5 pb-4 pt-3 text-[0.66rem] text-muted-foreground leading-relaxed">
             Closer in is more alike — the rings run from {RINGS[0]}% at the
-            centre out to {FLOOR}%, ten points apart. Similarity is the cosine
-            between two players&apos; z-scored per-90 profiles this season, so
-            it reads style rather than quality, and only {roleLabel} are
-            compared.
+            centre out to {FLOOR}%, ten points apart, and each portrait&apos;s
+            ring is its competition. Similarity is the cosine between two
+            players&apos; z-scored per-90 profiles this season, so it reads
+            style rather than quality, and only {roleLabel} are compared.
           </p>
         </>
       )}

@@ -120,6 +120,24 @@ export const POWER_COLORS = [
 ]
 
 /** Short league badges. Keep in sync with LEAGUE_SHORT in lib/search.ts. */
+/**
+ * Each competition's identity hue, as bare oklch components.
+ *
+ * The same values the league chips on the home and signals boards carry, so a
+ * competition reads as one colour everywhere on the site. Kept here rather
+ * than copied a third time: those two pages hold their own `LEAGUE_TAG` maps
+ * behind a "keep in sync" comment and can be pointed at this when next
+ * touched.
+ */
+export const LEAGUE_HUE: Record<string, string> = {
+  "Premier League": "0.78 0.13 290",
+  "La Liga": "0.80 0.14 60",
+  "Ligue 1": "0.78 0.13 240",
+  Bundesliga: "0.78 0.14 15",
+  "Serie A": "0.78 0.14 120",
+  "Champions League": "0.78 0.14 230",
+}
+
 export const LEAGUE_ABBR: Record<string, string> = {
   "Premier League": "PL",
   "La Liga": "LL",
