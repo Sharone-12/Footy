@@ -29,6 +29,17 @@ const MAX_SATELLITES = 6
 const R_INNER = 24
 const R_OUTER = 39
 
+/**
+ * How far into the portrait each circle crops.
+ *
+ * The feed's images are 150x150 and opaque -- lossy WebP, no alpha -- framed
+ * head-and-shoulders, so an untouched crop hands every circle a band of that
+ * club's shirt along the bottom and no background colour can be put behind
+ * them. 1.45 clears the shoulders and leaves the head on the plain studio
+ * backdrop, which is the only thing all these photographs share.
+ */
+const PORTRAIT_ZOOM = 1.45
+
 const ROLE_PLURAL: Record<string, string> = {
   Striker: "strikers",
   Winger: "wingers",
@@ -95,6 +106,9 @@ function Portrait({
         name={m.player}
         size={size}
         bg="var(--card)"
+        // One value for every circle on the panel, centre included, so the
+        // crop is identical on all of them.
+        zoom={PORTRAIT_ZOOM}
       />
     </span>
   )

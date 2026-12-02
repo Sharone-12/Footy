@@ -87,19 +87,29 @@ export function PlayerAvatar({
   size = 44,
   ring,
   bg,
+  zoom,
 }: {
   playerId: number | string
   name: string
   size?: number
   ring?: string
   /**
-   * Fill behind the portrait, replacing the default grey. The feed's images
-   * are head-and-shoulders cut-outs with transparent surrounds, so whatever
-   * sits behind them is most of the circle -- a club colour here reads as the
-   * player's disc, where the same colour applied *around* the avatar only
-   * draws a ring and leaves the grey sitting inside it.
+   * Fill behind the portrait, replacing the default grey. Only reaches the
+   * eye where the source carries alpha -- the feed's player portraits are
+   * lossy WebP at 150x150 with no alpha channel, so for those this is the
+   * colour of the letterbox, never of the picture.
    */
   bg?: string
+  /**
+   * Scale the portrait inside its circle, anchored on the face.
+   *
+   * The feed frames these head-and-shoulders, so an untouched square crop
+   * puts a band of that club's shirt across the bottom of every circle. Six
+   * side by side then read as six different two-tone discs. Zooming past the
+   * shoulders leaves just the head on the plain backdrop the photographer
+   * used, which is the one thing these images have in common.
+   */
+  zoom?: number
 }) {
   const { ref, src, exhausted, next } = useFallbackChain([
     playerImage(playerId),
@@ -134,6 +144,13 @@ export function PlayerAvatar({
           referrerPolicy="no-referrer"
           onError={next}
           className="w-full h-full object-cover"
+          style={
+            zoom
+              ? // Anchored above centre: the head sits in the top half of
+                // these frames, so scaling from the middle would crop it.
+                { transform: `scale(${zoom})`, transformOrigin: "50% 26%" }
+              : undefined
+          }
         />
       )}
     </span>
