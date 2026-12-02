@@ -3,6 +3,7 @@ import { scopeQuery, type Competition } from "@/lib/competition"
 import { similarPlayers, type Fingerprint, type Match } from "@/lib/dna"
 import { PlayerAvatar } from "@/components/player-avatar"
 import { OrbitPicker } from "@/components/orbit-picker"
+import { clubColor } from "@/lib/club-colors"
 
 /**
  * The orbit: one player at the centre, their closest stylistic matches around
@@ -16,8 +17,7 @@ import { OrbitPicker } from "@/components/orbit-picker"
  * Matches come from the centre player's own role. Cosine across all
  * outfielders cheerfully pairs a holding midfielder with a centre-back --
  * both defend, both pass, neither shoots -- which is true of the vectors and
- * useless as a comparison. "Statistically similar central midfielders" is the
- * claim this chart can actually support.
+ * useless as a comparison.
  */
 
 /** Rings, outermost last. Under the last one is too loose to be worth drawing. */
@@ -26,8 +26,8 @@ const FLOOR = RINGS[RINGS.length - 1]
 const MAX_SATELLITES = 6
 
 /** Percentages of the box, so the geometry holds at any width unmeasured. */
-const R_INNER = 23
-const R_OUTER = 40
+const R_INNER = 24
+const R_OUTER = 39
 
 const ROLE_PLURAL: Record<string, string> = {
   Striker: "strikers",
@@ -52,9 +52,7 @@ function radiusFor(similarity: number): number {
  * Where the i-th satellite sits, clockwise from the top.
  *
  * Offset by half a step on purpose. Starting flush at the top puts a portrait
- * at dead bottom on any even count, which is exactly where the ring scale is
- * printed -- six matches and the 90/80/70/60/50 column came out underneath a
- * player's face. Half a step keeps both the top and bottom of the dial clear.
+ * at dead bottom on any even count, and leaves both poles of the dial crowded.
  */
 function angleFor(i: number, n: number): number {
   return ((i + 0.5) / n) * 2 * Math.PI - Math.PI / 2
@@ -62,6 +60,33 @@ function angleFor(i: number, n: number): number {
 
 /** Unrounded, these ship as left:71.75888827008401% on every portrait. */
 const pct = (v: number) => Math.round(v * 100) / 100
+
+function Portrait({
+  m,
+  size,
+  ring,
+}: {
+  m: { player: string; team: string; player_id: number | null; slug: string }
+  size: number
+  ring: number
+}) {
+  const colour = clubColor(m.team) ?? "var(--pitch)"
+  return (
+    <span
+      className="block rounded-full"
+      style={{
+        // The club's colour as the disc behind a cut-out portrait. Without it
+        // these are head-and-shoulders PNGs on nothing, which is what made the
+        // first version look like clip art.
+        background: `linear-gradient(160deg, ${colour}, color-mix(in oklch, ${colour} 55%, black))`,
+        padding: ring,
+        boxShadow: "0 2px 8px -2px oklch(0 0 0 / 35%)",
+      }}
+    >
+      <PlayerAvatar playerId={m.player_id ?? m.slug} name={m.player} size={size} />
+    </span>
+  )
+}
 
 export function PlayerOrbit({
   centre,
@@ -76,23 +101,24 @@ export function PlayerOrbit({
 }) {
   const scope = scopeQuery(season, comp)
   const surname = centre ? centre.player.split(" ").slice(-1)[0] : ""
+  const roleLabel = centre ? ROLE_PLURAL[centre.role] ?? "players" : "players"
 
   const header = (
-    <header className="px-4 pt-4 pb-3 sm:px-5 sm:pt-5">
-      <div className="flex items-baseline justify-between gap-3 flex-wrap">
+    <header className="px-4 pt-4 pb-3 sm:px-5 sm:pt-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+      <div className="min-w-0 flex-1">
         <h2
-          className="text-base sm:text-lg font-semibold tracking-tight"
+          className="text-base sm:text-lg font-semibold tracking-tight leading-tight"
           style={{ fontFamily: "var(--font-condensed)" }}
         >
           {centre ? `${surname}'s Orbit` : "Player Orbit"}
         </h2>
-        <span className="stat-label text-[0.6rem] sm:text-xs">
-          {centre && ROLE_PLURAL[centre.role]
-            ? `Statistically similar ${ROLE_PLURAL[centre.role]}`
-            : "Statistically similar players"}
-        </span>
+        <p className="stat-label text-[0.58rem] sm:text-[0.62rem] mt-0.5">
+          {centre ? `Statistically similar ${roleLabel}` : "Statistically similar players"}
+        </p>
       </div>
-      <div className="mt-3 max-w-sm">
+      {/* Beside the title rather than under it: as its own row it pushed the
+          chart a search box further down for no gain. */}
+      <div className="w-full sm:w-[17rem] shrink-0">
         <OrbitPicker />
       </div>
     </header>
@@ -113,6 +139,8 @@ export function PlayerOrbit({
     .filter((m) => m.role === centre.role && m.similarity >= FLOOR)
     .slice(0, MAX_SATELLITES)
 
+  const centreColour = clubColor(centre.team) ?? "var(--pitch)"
+
   return (
     <section id="orbit" className="surface rounded-2xl bg-card overflow-hidden scroll-mt-20">
       {header}
@@ -120,123 +148,170 @@ export function PlayerOrbit({
       {matches.length < 2 ? (
         <p className="px-4 sm:px-5 pb-5 text-sm text-muted-foreground">
           No one else plays close enough to {centre.player} this season to draw
-          an orbit — the nearest {ROLE_PLURAL[centre.role] ?? "player"} comes in
-          under {FLOOR}% alike.
+          an orbit — the nearest {roleLabel.replace(/s$/, "")} comes in under{" "}
+          {FLOOR}% alike.
         </p>
       ) : (
         <>
-          {/* A square box with everything inside placed in percentages, so it
-              scales with the column and needs nothing measured at runtime. */}
-          <div className="relative mx-auto w-full max-w-[34rem] aspect-square">
-            <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden>
-              {RINGS.map((r) => (
-                <circle
-                  key={r}
-                  cx="50"
-                  cy="50"
-                  r={radiusFor(r)}
-                  fill="none"
-                  stroke="var(--chart-grid)"
-                  strokeWidth="0.25"
-                />
-              ))}
+          {/* The dial does not need the whole width, and the ranked list gives
+              the empty half of the card a job: exact figures, in order. */}
+          <div className="px-3 sm:px-5 pb-1 grid gap-4 lg:gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] items-center">
+            <div className="relative w-full max-w-[30rem] mx-auto aspect-square">
+              <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden>
+                <defs>
+                  <radialGradient id="orbit-wash" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="var(--pitch)" stopOpacity="0.09" />
+                    <stop offset="65%" stopColor="var(--pitch)" stopOpacity="0.025" />
+                    <stop offset="100%" stopColor="var(--pitch)" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r={R_OUTER} fill="url(#orbit-wash)" />
+
+                {RINGS.map((r, i) => (
+                  <circle
+                    key={r}
+                    cx="50"
+                    cy="50"
+                    r={radiusFor(r)}
+                    fill="none"
+                    stroke="var(--chart-grid)"
+                    strokeWidth={i === 0 ? 0.35 : 0.22}
+                    // The innermost ring is the 90% mark and the one worth
+                    // seeing; the rest recede so they read as a scale.
+                    opacity={i === 0 ? 0.95 : 0.55}
+                  />
+                ))}
+
+                {matches.map((m, i) => {
+                  const a = angleFor(i, matches.length)
+                  const r = radiusFor(m.similarity)
+                  return (
+                    <line
+                      key={m.slug}
+                      x1={50 + Math.cos(a) * (R_INNER - 9)}
+                      y1={50 + Math.sin(a) * (R_INNER - 9)}
+                      x2={50 + Math.cos(a) * r}
+                      y2={50 + Math.sin(a) * r}
+                      stroke="var(--chart-grid)"
+                      strokeWidth="0.3"
+                      strokeDasharray="1.2 1.8"
+                      opacity="0.8"
+                    />
+                  )
+                })}
+              </svg>
+
+              <Link
+                href={`/player/${centre.slug}${scope}`}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group"
+                title={`${centre.player} — ${centre.team}`}
+              >
+                <span
+                  className="block rounded-full transition-transform group-hover:scale-[1.04]"
+                  style={{
+                    padding: 3,
+                    background: `linear-gradient(160deg, ${centreColour}, color-mix(in oklch, ${centreColour} 50%, black))`,
+                    boxShadow: `0 0 0 5px color-mix(in oklch, var(--card) 100%, transparent), 0 6px 22px -6px oklch(0 0 0 / 45%)`,
+                  }}
+                >
+                  <PlayerAvatar
+                    playerId={centre.player_id ?? centre.slug}
+                    name={centre.player}
+                    size={92}
+                  />
+                </span>
+              </Link>
+
               {matches.map((m, i) => {
                 const a = angleFor(i, matches.length)
                 const r = radiusFor(m.similarity)
+                // Text always on the far side of the portrait from the middle,
+                // so it reads outward and never crosses the rings.
+                const below = Math.sin(a) > 0.1
                 return (
-                  <line
+                  <Link
                     key={m.slug}
-                    x1="50"
-                    y1="50"
-                    x2={50 + Math.cos(a) * r}
-                    y2={50 + Math.sin(a) * r}
-                    stroke="var(--chart-grid)"
-                    strokeWidth="0.25"
-                    strokeDasharray="1.4 1.6"
-                  />
+                    href={`/player/${m.slug}${scope}`}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 group"
+                    style={{
+                      left: `${pct(50 + Math.cos(a) * r)}%`,
+                      top: `${pct(50 + Math.sin(a) * r)}%`,
+                    }}
+                    title={`${m.player} — ${m.team}, ${m.similarity}% similar`}
+                  >
+                    <span
+                      className={`flex items-center gap-1.5 ${below ? "flex-col" : "flex-col-reverse"}`}
+                    >
+                      <span className="transition-transform group-hover:scale-110">
+                        <Portrait m={m} size={44} ring={2} />
+                      </span>
+                      {/* One fixed-size block for every satellite, so the six
+                          labels line up instead of each sitting at its own
+                          height and width. */}
+                      <span className="w-[7.2rem] h-[2.6rem] flex flex-col justify-center text-center leading-tight">
+                        <span className="block text-[0.72rem] font-semibold truncate">
+                          {m.player}
+                        </span>
+                        <span className="block text-[0.6rem] text-muted-foreground truncate">
+                          {m.team}
+                        </span>
+                      </span>
+                    </span>
+                  </Link>
                 )
               })}
-              {/* The scale, sat on the rings it names, down the middle. */}
-              {RINGS.map((r) => (
-                <text
-                  key={`t${r}`}
-                  x="50"
-                  y={50 + radiusFor(r) + 1}
-                  textAnchor="middle"
-                  fontSize="2.4"
-                  fill="var(--muted-foreground)"
-                  opacity="0.5"
-                  style={{ fontVariantNumeric: "tabular-nums" }}
-                >
-                  {r}%
-                </text>
-              ))}
-            </svg>
+            </div>
 
-            <Link
-              href={`/player/${centre.slug}${scope}`}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group"
-              title={`${centre.player} — ${centre.team}`}
-            >
-              <span className="block rounded-full ring-[3px] ring-offset-2 ring-offset-[var(--card)] transition-transform group-hover:scale-105"
-                style={{ ["--tw-ring-color" as string]: "var(--pitch)" }}>
-                <PlayerAvatar
-                  playerId={centre.player_id ?? centre.slug}
-                  name={centre.player}
-                  size={88}
-                />
-              </span>
-            </Link>
-
-            {matches.map((m, i) => {
-              const a = angleFor(i, matches.length)
-              const r = radiusFor(m.similarity)
-              // Label below the portrait on the bottom half and above it on
-              // the top, so it always lands outside the rings rather than
-              // across them.
-              const below = Math.sin(a) > 0.1
-              return (
-                <Link
-                  key={m.slug}
-                  href={`/player/${m.slug}${scope}`}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 group"
-                  style={{
-                    left: `${pct(50 + Math.cos(a) * r)}%`,
-                    top: `${pct(50 + Math.sin(a) * r)}%`,
-                  }}
-                  title={`${m.player} — ${m.team}, ${m.similarity}% similar`}
-                >
-                  <span className={`flex items-center gap-1 ${below ? "flex-col" : "flex-col-reverse"}`}>
-                    <span className="block rounded-full ring-2 ring-[var(--card)] transition-transform group-hover:scale-110">
-                      <PlayerAvatar
-                        playerId={m.player_id ?? m.slug}
-                        name={m.player}
-                        size={44}
-                      />
+            {/* The figures, in order. The dial shows the shape; this says by
+                exactly how much, which the rings alone never could. */}
+            <ol className="space-y-1">
+              {matches.map((m, i) => (
+                <li key={m.slug}>
+                  <Link
+                    href={`/player/${m.slug}${scope}`}
+                    className="row-item flex items-center gap-2.5 px-2 py-1.5 rounded-xl"
+                  >
+                    <span className="rank-badge shrink-0 !w-5 !h-5 !text-[0.62rem]" data-rank={i + 1}>
+                      {i + 1}
                     </span>
-                    <span className="w-[6.8rem] text-center leading-tight">
-                      <span className="block text-[0.72rem] font-semibold truncate">{m.player}</span>
-                      <span
-                        className="block text-[0.7rem] font-semibold tabular-nums"
-                        style={{ color: "var(--pitch)" }}
-                      >
-                        {m.similarity}% similar
+                    <Portrait m={m} size={26} ring={1.5} />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[0.78rem] font-medium truncate leading-tight">
+                        {m.player}
                       </span>
-                      <span className="block text-[0.6rem] text-muted-foreground truncate">
+                      <span className="block text-[0.62rem] text-muted-foreground truncate">
                         {m.team}
                       </span>
+                      <span className="mt-1 block h-[3px] rounded-full bg-foreground/[0.07] overflow-hidden">
+                        <span
+                          className="block h-full rounded-full"
+                          style={{
+                            // Scaled across the drawn range, not from zero: at
+                            // 50-100 every bar would sit past half and the gaps
+                            // between them would vanish.
+                            width: `${pct(((m.similarity - FLOOR) / (100 - FLOOR)) * 100)}%`,
+                            background: "var(--pitch)",
+                          }}
+                        />
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              )
-            })}
+                    <span
+                      className="stat-figure text-[0.82rem] shrink-0 tabular-nums"
+                      style={{ color: "var(--pitch)" }}
+                    >
+                      {m.similarity}%
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <p className="px-4 sm:px-5 pb-4 pt-2 text-[0.68rem] text-muted-foreground leading-relaxed">
-            Closer in is more alike. Similarity is the cosine between two
-            players&apos; z-scored per-90 profiles for this season, so it reads
-            style rather than quality, and only{" "}
-            {ROLE_PLURAL[centre.role] ?? "players in the same position"} are
+          <p className="px-4 sm:px-5 pb-4 pt-3 text-[0.66rem] text-muted-foreground leading-relaxed">
+            Closer in is more alike — the rings run from {RINGS[0]}% at the
+            centre out to {FLOOR}%, ten points apart. Similarity is the cosine
+            between two players&apos; z-scored per-90 profiles this season, so
+            it reads style rather than quality, and only {roleLabel} are
             compared.
           </p>
         </>
