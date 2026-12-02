@@ -64,26 +64,26 @@ const pct = (v: number) => Math.round(v * 100) / 100
 function Portrait({
   m,
   size,
-  ring,
 }: {
   m: { player: string; team: string; player_id: number | null; slug: string }
   size: number
-  ring: number
 }) {
   const colour = clubColor(m.team) ?? "var(--pitch)"
   return (
     <span
       className="block rounded-full"
-      style={{
-        // The club's colour as the disc behind a cut-out portrait. Without it
-        // these are head-and-shoulders PNGs on nothing, which is what made the
-        // first version look like clip art.
-        background: `linear-gradient(160deg, ${colour}, color-mix(in oklch, ${colour} 55%, black))`,
-        padding: ring,
-        boxShadow: "0 2px 8px -2px oklch(0 0 0 / 35%)",
-      }}
+      style={{ boxShadow: "0 2px 8px -3px oklch(0 0 0 / 30%)", borderRadius: 999 }}
     >
-      <PlayerAvatar playerId={m.player_id ?? m.slug} name={m.player} size={size} />
+      <PlayerAvatar
+        playerId={m.player_id ?? m.slug}
+        name={m.player}
+        size={size}
+        // The colour goes behind the portrait, not around it. Padding a
+        // gradient wrapper drew a thick donut with the avatar's own grey
+        // still showing inside -- a ring, not a disc.
+        bg={`linear-gradient(170deg, color-mix(in oklch, ${colour} 82%, white), ${colour})`}
+        ring="var(--card)"
+      />
     </span>
   )
 }
@@ -116,9 +116,13 @@ export function PlayerOrbit({
           {centre ? `Statistically similar ${roleLabel}` : "Statistically similar players"}
         </p>
       </div>
-      {/* Beside the title rather than under it: as its own row it pushed the
-          chart a search box further down for no gain. */}
-      <div className="w-full sm:w-[17rem] shrink-0">
+      {/* Labelled and boxed. Unlabelled in the corner it was a pale outline on
+          a pale card -- the one control on the panel, and the easiest thing
+          here to miss entirely. */}
+      <div className="w-full sm:w-[20rem] shrink-0 rounded-xl p-2 bg-[var(--muted)]/60 border border-[var(--border)]">
+        <span className="stat-label text-[0.55rem] block mb-1 px-1" style={{ color: "var(--pitch)" }}>
+          Centre the orbit on anyone
+        </span>
         <OrbitPicker />
       </div>
     </header>
@@ -157,16 +161,10 @@ export function PlayerOrbit({
               the empty half of the card a job: exact figures, in order. */}
           <div className="px-3 sm:px-5 pb-1 grid gap-4 lg:gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] items-center">
             <div className="relative w-full max-w-[30rem] mx-auto aspect-square">
+              {/* No tinted wash behind the rings. A green radial gradient
+                  under the middle read as a smudge on the card rather than as
+                  depth, and the rings carry the structure on their own. */}
               <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden>
-                <defs>
-                  <radialGradient id="orbit-wash" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="var(--pitch)" stopOpacity="0.09" />
-                    <stop offset="65%" stopColor="var(--pitch)" stopOpacity="0.025" />
-                    <stop offset="100%" stopColor="var(--pitch)" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <circle cx="50" cy="50" r={R_OUTER} fill="url(#orbit-wash)" />
-
                 {RINGS.map((r, i) => (
                   <circle
                     key={r}
@@ -209,15 +207,16 @@ export function PlayerOrbit({
                 <span
                   className="block rounded-full transition-transform group-hover:scale-[1.04]"
                   style={{
-                    padding: 3,
-                    background: `linear-gradient(160deg, ${centreColour}, color-mix(in oklch, ${centreColour} 50%, black))`,
-                    boxShadow: `0 0 0 5px color-mix(in oklch, var(--card) 100%, transparent), 0 6px 22px -6px oklch(0 0 0 / 45%)`,
+                    borderRadius: 999,
+                    boxShadow: "0 4px 18px -6px oklch(0 0 0 / 40%)",
                   }}
                 >
                   <PlayerAvatar
                     playerId={centre.player_id ?? centre.slug}
                     name={centre.player}
-                    size={92}
+                    size={96}
+                    bg={`linear-gradient(170deg, color-mix(in oklch, ${centreColour} 82%, white), ${centreColour})`}
+                    ring="var(--card)"
                   />
                 </span>
               </Link>
@@ -243,14 +242,20 @@ export function PlayerOrbit({
                       className={`flex items-center gap-1.5 ${below ? "flex-col" : "flex-col-reverse"}`}
                     >
                       <span className="transition-transform group-hover:scale-110">
-                        <Portrait m={m} size={44} ring={2} />
+                        <Portrait m={m} size={46} />
                       </span>
                       {/* One fixed-size block for every satellite, so the six
                           labels line up instead of each sitting at its own
                           height and width. */}
-                      <span className="w-[7.2rem] h-[2.6rem] flex flex-col justify-center text-center leading-tight">
-                        <span className="block text-[0.72rem] font-semibold truncate">
+                      <span className="w-[7.4rem] h-[3.1rem] flex flex-col justify-center text-center leading-tight">
+                        <span className="block text-[0.73rem] font-semibold truncate">
                           {m.player}
+                        </span>
+                        <span
+                          className="block text-[0.72rem] font-bold tabular-nums"
+                          style={{ color: "var(--pitch)" }}
+                        >
+                          {m.similarity}% similar
                         </span>
                         <span className="block text-[0.6rem] text-muted-foreground truncate">
                           {m.team}
@@ -274,7 +279,7 @@ export function PlayerOrbit({
                     <span className="rank-badge shrink-0 !w-5 !h-5 !text-[0.62rem]" data-rank={i + 1}>
                       {i + 1}
                     </span>
-                    <Portrait m={m} size={26} ring={1.5} />
+                    <Portrait m={m} size={26} />
                     <span className="flex-1 min-w-0">
                       <span className="block text-[0.78rem] font-medium truncate leading-tight">
                         {m.player}

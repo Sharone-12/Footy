@@ -17,7 +17,7 @@ export function OrbitPicker() {
 
   return (
     <PlayerSearch
-      placeholder="Search a player to centre the orbit..."
+      placeholder="Search any player..."
       onSelect={(p) => {
         const next = new URLSearchParams(params.toString())
         next.set("orbit", p.slug)

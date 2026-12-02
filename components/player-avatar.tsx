@@ -86,11 +86,20 @@ export function PlayerAvatar({
   name,
   size = 44,
   ring,
+  bg,
 }: {
   playerId: number | string
   name: string
   size?: number
   ring?: string
+  /**
+   * Fill behind the portrait, replacing the default grey. The feed's images
+   * are head-and-shoulders cut-outs with transparent surrounds, so whatever
+   * sits behind them is most of the circle -- a club colour here reads as the
+   * player's disc, where the same colour applied *around* the avatar only
+   * draws a ring and leaves the grey sitting inside it.
+   */
+  bg?: string
 }) {
   const { ref, src, exhausted, next } = useFallbackChain([
     playerImage(playerId),
@@ -105,6 +114,8 @@ export function PlayerAvatar({
         height: size,
         fontSize: Math.round(size * 0.34),
         boxShadow: ring ? `0 0 0 2px ${ring}` : undefined,
+        // Inline, so it beats the bg-secondary/60 class above it.
+        background: bg,
       }}
     >
       {exhausted ? (
