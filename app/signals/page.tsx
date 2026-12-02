@@ -20,6 +20,9 @@ import { LEAGUE_TOURNAMENT_ID } from "@/lib/teams"
 import { confidence, confidenceK, rankPlayers, ROLE_PROFILES, type Row } from "@/lib/rank"
 import { loadFingerprints } from "@/components/player-dna"
 import { PlayerOrbit } from "@/components/player-orbit"
+
+/** Who the orbit opens on before anyone searches. */
+const DEFAULT_ORBIT = "lamine-yamal"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Reveal } from "@/components/reveal"
 import { SignalInfo } from "@/components/signal-info"
@@ -486,15 +489,20 @@ async function Content({
     loadFingerprints(season, dnaComp),
   ])
 
-  // No ?orbit= yet, so open on the leading scorer. Most minutes was the first
-  // try and it opened on a squad centre-back nobody searches for -- the point
-  // of a default is that the reader recognises it before they touch anything.
+  // No ?orbit= yet, so open on Yamal. The leading scorer was the rule before
+  // and it is not a stable one -- it hands the chart to whoever happens to be
+  // top that week. Falling back to it still, for a season or a cohort he is
+  // missing from.
   const topByGoals = [...totals]
     .filter((t) => dna.pool.some((p) => p.slug === t.slug))
     .sort((a, b) => (Number(b.goals) || 0) - (Number(a.goals) || 0))[0]
   const orbitCentre =
     dna.pool.find((p) => p.slug === sp.orbit) ??
-    (sp.orbit ? null : dna.pool.find((p) => p.slug === topByGoals?.slug) ?? null)
+    (sp.orbit
+      ? null
+      : dna.pool.find((p) => p.slug === DEFAULT_ORBIT) ??
+        dna.pool.find((p) => p.slug === topByGoals?.slug) ??
+        null)
   // A floor, not the whole defence against noise: it keeps out players with
   // almost no season, and the shrinkage below handles everyone above it.
   const maxMin = Math.max(0, ...all.map((p) => Number(p.minutes) || 0))
@@ -566,6 +574,13 @@ async function Content({
         />
       </div>
 
+      {/* Straight after the scatter: both are "find me players like this one",
+          the plot by two metrics you pick and the orbit by the whole profile
+          at once. They belong next to each other rather than with the boards. */}
+      <div className="mb-10 stagger">
+        <PlayerOrbit centre={orbitCentre} pool={dna.pool} season={season} comp={comp} />
+      </div>
+
       <div className="grid lg:grid-cols-2 gap-5 stagger">
         {boards.map((b) => (
           <SignalBoard
@@ -579,10 +594,6 @@ async function Content({
             claim={claim}
           />
         ))}
-      </div>
-
-      <div className="mt-10 stagger">
-        <PlayerOrbit centre={orbitCentre} pool={dna.pool} season={season} comp={comp} />
       </div>
 
       {movers && movers.up.length > 0 && (
