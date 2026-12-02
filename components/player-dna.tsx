@@ -27,7 +27,7 @@ export async function loadFingerprints(season: string, comp: "league" | "ucl") {
       supabase
         .from("players")
         .select(
-          "slug, player, team, team_id, league, role, position, minutes, " +
+          "slug, player, team, team_id, player_id, league, role, position, minutes, " +
             DNA_KEYS.map((k) => k.key).join(", "),
         )
         .eq("season", season)

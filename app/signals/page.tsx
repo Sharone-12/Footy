@@ -18,6 +18,8 @@ import { PlayerTitle } from "@/components/player-title"
 import { playerNames } from "@/lib/view-transition"
 import { LEAGUE_TOURNAMENT_ID } from "@/lib/teams"
 import { confidence, confidenceK, rankPlayers, ROLE_PROFILES, type Row } from "@/lib/rank"
+import { loadFingerprints } from "@/components/player-dna"
+import { PlayerOrbit } from "@/components/player-orbit"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Reveal } from "@/components/reveal"
 import { SignalInfo } from "@/components/signal-info"
@@ -466,7 +468,7 @@ function MoverBoard({
 async function Content({
   searchParams,
 }: {
-  searchParams: Promise<{ season?: string; comp?: string }>
+  searchParams: Promise<{ season?: string; comp?: string; orbit?: string }>
 }) {
   const sp = await searchParams
   const season = resolveSeason(sp.season)
@@ -474,10 +476,25 @@ async function Content({
   const scope = scopeQuery(season, comp)
   const label = `${season} · ${COMPETITION_LABEL[comp]}`
 
-  const [all, totals] = await Promise.all([
+  // A fingerprint is only meaningful against one pool, so "all" borrows the
+  // league cohort -- the bigger of the two, and the one a season is played in.
+  const dnaComp = comp === "ucl" ? "ucl" : "league"
+
+  const [all, totals, dna] = await Promise.all([
     loadPlayers(season, comp),
     loadTotals(season),
+    loadFingerprints(season, dnaComp),
   ])
+
+  // No ?orbit= yet, so open on the leading scorer. Most minutes was the first
+  // try and it opened on a squad centre-back nobody searches for -- the point
+  // of a default is that the reader recognises it before they touch anything.
+  const topByGoals = [...totals]
+    .filter((t) => dna.pool.some((p) => p.slug === t.slug))
+    .sort((a, b) => (Number(b.goals) || 0) - (Number(a.goals) || 0))[0]
+  const orbitCentre =
+    dna.pool.find((p) => p.slug === sp.orbit) ??
+    (sp.orbit ? null : dna.pool.find((p) => p.slug === topByGoals?.slug) ?? null)
   // A floor, not the whole defence against noise: it keeps out players with
   // almost no season, and the shrinkage below handles everyone above it.
   const maxMin = Math.max(0, ...all.map((p) => Number(p.minutes) || 0))
@@ -564,6 +581,10 @@ async function Content({
         ))}
       </div>
 
+      <div className="mt-10 stagger">
+        <PlayerOrbit centre={orbitCentre} pool={dna.pool} season={season} comp={comp} />
+      </div>
+
       {movers && movers.up.length > 0 && (
         <div className="mt-10">
           <h2
@@ -599,7 +620,7 @@ function BoardsSkeleton() {
 export default function SignalsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ season?: string; comp?: string }>
+  searchParams: Promise<{ season?: string; comp?: string; orbit?: string }>
 }) {
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-4 py-6 sm:py-14">

@@ -118,6 +118,8 @@ export type Fingerprint = {
   player: string
   team: string
   team_id: number | null
+  /** Carried for the portrait on the orbit; null where the feed has no id. */
+  player_id: number | null
   league: string
   role: string
   minutes: number
@@ -148,6 +150,7 @@ export function fingerprint(row: DnaRow, scale: { mean: number[]; sd: number[] }
     player: String(row.player ?? ""),
     team: String(row.team ?? ""),
     team_id: row.team_id == null ? null : Number(row.team_id),
+    player_id: row.player_id == null ? null : Number(row.player_id),
     league: String(row.league ?? ""),
     role: String(row.role ?? row.position ?? ""),
     minutes: num(row.minutes),
