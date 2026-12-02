@@ -18,7 +18,7 @@ import { PlayerTitle } from "@/components/player-title"
 import { playerNames } from "@/lib/view-transition"
 import { LEAGUE_TOURNAMENT_ID } from "@/lib/teams"
 import { confidence, confidenceK, rankPlayers, ROLE_PROFILES, type Row } from "@/lib/rank"
-import { loadFingerprints } from "@/components/player-dna"
+import { loadFingerprints, fingerprintFloor } from "@/components/player-dna"
 import { PlayerOrbit } from "@/components/player-orbit"
 
 /** Who the orbit opens on before anyone searches. */
@@ -503,6 +503,29 @@ async function Content({
       : dna.pool.find((p) => p.slug === DEFAULT_ORBIT) ??
         dna.pool.find((p) => p.slug === topByGoals?.slug) ??
         null)
+
+  // The search offers every player on the site, but the fingerprint pool only
+  // holds those past its minutes floor -- roughly a quarter of outfielders are
+  // short of it. Picking one used to leave a blank panel with ?orbit= still in
+  // the URL and no way back: Frenkie de Jong on 298 minutes missed by two.
+  // Name them and say which, rather than showing nothing.
+  const orbitMissing = (() => {
+    if (!sp.orbit || orbitCentre) return null
+    const row = [...totals]
+      .filter((t) => t.slug === sp.orbit)
+      .sort((a, b) => (Number(b.minutes) || 0) - (Number(a.minutes) || 0))[0]
+    return {
+      slug: sp.orbit,
+      player: row ? String(row.player) : null,
+      minutes: row ? Number(row.minutes) || 0 : null,
+      role: row ? String(row.role ?? "") : null,
+    }
+  })()
+
+  // The same rule loadFingerprints filters on, not the lowest minutes that
+  // happen to be in the pool -- those differ by eighty and only one of them
+  // is the bar a player actually had to clear.
+  const orbitFloor = Math.round(fingerprintFloor(dna.pool.map((p) => p.minutes)))
   // A floor, not the whole defence against noise: it keeps out players with
   // almost no season, and the shrinkage below handles everyone above it.
   const maxMin = Math.max(0, ...all.map((p) => Number(p.minutes) || 0))
@@ -578,7 +601,14 @@ async function Content({
           the plot by two metrics you pick and the orbit by the whole profile
           at once. They belong next to each other rather than with the boards. */}
       <div className="mb-10 stagger">
-        <PlayerOrbit centre={orbitCentre} pool={dna.pool} season={season} comp={comp} />
+        <PlayerOrbit
+          centre={orbitCentre}
+          pool={dna.pool}
+          season={season}
+          comp={comp}
+          missing={orbitMissing}
+          floor={orbitFloor}
+        />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5 stagger">

@@ -13,6 +13,21 @@ import {
 } from "@/lib/dna"
 
 /**
+ * The minutes a player needs before their per-90 profile is used.
+ *
+ * Exported so a caller can tell someone *why* they are not in the pool. The
+ * orbit was quoting the lowest minutes it could see in the finished pool,
+ * which is whoever happens to sit just above the bar -- it told Frenkie de
+ * Jong he needed 379 when the rule is 300 and he had 298.
+ *
+ * Safe to pass the already-filtered pool: the busiest player is always in it,
+ * so the same number comes back either way.
+ */
+export function fingerprintFloor(minutes: number[]): number {
+  return Math.max(300, Math.max(0, ...minutes) * 0.3)
+}
+
+/**
  * Every outfielder's style fingerprint for one season and competition.
  *
  * Cached: it is the same ~1,200 vectors for every player page, and the page
@@ -41,8 +56,8 @@ export async function loadFingerprints(season: string, comp: "league" | "ucl") {
   )
   // Same floor the signal boards use: a per-90 rate from a cameo is noise, and
   // noise makes a confident-looking match.
-  const most = Math.max(0, ...outfield.map((r) => Number(r.minutes) || 0))
-  const pool = outfield.filter((r) => (Number(r.minutes) || 0) >= Math.max(300, most * 0.3))
+  const floor = fingerprintFloor(outfield.map((r) => Number(r.minutes) || 0))
+  const pool = outfield.filter((r) => (Number(r.minutes) || 0) >= floor)
   const scale = cohortScale(pool)
   return { scale, pool: pool.map((r) => fingerprint(r, scale)) }
 }

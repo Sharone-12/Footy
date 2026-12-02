@@ -100,16 +100,29 @@ function Portrait({
   )
 }
 
+export type OrbitMiss = {
+  slug: string
+  player: string | null
+  minutes: number | null
+  role: string | null
+}
+
 export function PlayerOrbit({
   centre,
   pool,
   season,
   comp,
+  missing = null,
+  floor = 0,
 }: {
   centre: Fingerprint | null
   pool: Fingerprint[]
   season: string
   comp: Competition
+  /** Set when ?orbit= named someone the cohort does not hold. */
+  missing?: OrbitMiss | null
+  /** Lowest minutes in the cohort -- the bar a player has to clear. */
+  floor?: number
 }) {
   const scope = scopeQuery(season, comp)
   const surname = centre ? centre.player.split(" ").slice(-1)[0] : ""
@@ -141,12 +154,30 @@ export function PlayerOrbit({
   )
 
   if (!centre) {
+    const named = missing?.player ?? missing?.slug.replace(/-/g, " ")
     return (
       <section id="orbit" className="surface rounded-2xl bg-card overflow-hidden scroll-mt-20">
         {header}
-        <p className="px-4 sm:px-5 pb-5 text-sm text-muted-foreground">
-          Search above for any outfielder with enough minutes this season.
-        </p>
+        <div className="px-4 sm:px-5 pb-5 text-sm text-muted-foreground">
+          {missing ? (
+            <p>
+              <span className="text-foreground font-medium">{named}</span>{" "}
+              {missing.role === "Goalkeeper"
+                ? "keeps goal, and the orbit only compares outfielders."
+                : missing.minutes != null
+                  ? `has played ${missing.minutes} minutes this season. The orbit needs ${floor} before a per-90 profile is worth trusting, so there is no shape to match on yet.`
+                  : "is not in this season's numbers."}{" "}
+              {/* Without this the panel was a dead end: ?orbit= stays in the
+                  URL, so every render came back empty. */}
+              <Link href={`/signals${scope}#orbit`} className="underline underline-offset-2 hover:text-foreground">
+                Back to the default
+              </Link>
+              , or search again above.
+            </p>
+          ) : (
+            <p>Search above for any outfielder with enough minutes this season.</p>
+          )}
+        </div>
       </section>
     )
   }
