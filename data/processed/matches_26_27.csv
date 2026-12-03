@@ -120,14 +120,14 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363675,Premier League,2026/27,12,2026-11-29,Sunderland,41,Tottenham Hotspur,33,finished,0.0,2.0,2026-11-29T14:05:00Z
 16363664,Premier League,2026/27,12,2026-11-29,Arsenal,42,Manchester City,17,finished,2.0,2.0,2026-11-29T16:30:00Z
 16363682,Premier League,2026/27,13,2026-12-01,Coventry City,11,Ipswich Town,32,finished,2.0,0.0,2026-12-01T20:00:00Z
-16363680,Premier League,2026/27,13,2026-12-02,Chelsea,38,Crystal Palace,7,upcoming,,,2026-12-02T19:30:00Z
-16363685,Premier League,2026/27,13,2026-12-02,Hull City,96,Nottingham Forest,14,upcoming,,,2026-12-02T19:30:00Z
-16363687,Premier League,2026/27,13,2026-12-02,Liverpool FC,44,Sunderland,41,upcoming,,,2026-12-02T19:30:00Z
-16363689,Premier League,2026/27,13,2026-12-02,Manchester City,17,Leeds United,34,upcoming,,,2026-12-02T19:30:00Z
-16363676,Premier League,2026/27,13,2026-12-02,Aston Villa,40,Everton,48,upcoming,,,2026-12-02T20:15:00Z
-16363678,Premier League,2026/27,13,2026-12-02,Bournemouth,60,Brighton & Hove Albion,30,upcoming,,,2026-12-02T20:15:00Z
-16363679,Premier League,2026/27,13,2026-12-02,Brentford,50,Arsenal,42,upcoming,,,2026-12-02T20:15:00Z
-16363691,Premier League,2026/27,13,2026-12-02,Newcastle United,39,Manchester United,35,upcoming,,,2026-12-02T20:15:00Z
+16363680,Premier League,2026/27,13,2026-12-02,Chelsea,38,Crystal Palace,7,finished,2.0,1.0,2026-12-02T19:30:00Z
+16363685,Premier League,2026/27,13,2026-12-02,Hull City,96,Nottingham Forest,14,finished,1.0,1.0,2026-12-02T19:30:00Z
+16363687,Premier League,2026/27,13,2026-12-02,Liverpool FC,44,Sunderland,41,finished,2.0,1.0,2026-12-02T19:30:00Z
+16363689,Premier League,2026/27,13,2026-12-02,Manchester City,17,Leeds United,34,finished,2.0,0.0,2026-12-02T19:30:00Z
+16363676,Premier League,2026/27,13,2026-12-02,Aston Villa,40,Everton,48,finished,2.0,1.0,2026-12-02T20:15:00Z
+16363678,Premier League,2026/27,13,2026-12-02,Bournemouth,60,Brighton & Hove Albion,30,finished,0.0,0.0,2026-12-02T20:15:00Z
+16363679,Premier League,2026/27,13,2026-12-02,Brentford,50,Arsenal,42,finished,1.0,1.0,2026-12-02T20:15:00Z
+16363691,Premier League,2026/27,13,2026-12-02,Newcastle United,39,Manchester United,35,finished,2.0,1.0,2026-12-02T20:15:00Z
 16363693,Premier League,2026/27,13,2026-12-03,Tottenham Hotspur,33,Fulham,43,upcoming,,,2026-12-03T20:00:00Z
 16363701,Premier League,2026/27,14,2026-12-05,Chelsea,38,Liverpool FC,44,upcoming,,,2026-12-05T12:30:00Z
 16363695,Premier League,2026/27,14,2026-12-05,Aston Villa,40,Crystal Palace,7,upcoming,,,2026-12-05T15:00:00Z
@@ -600,8 +600,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462513,La Liga,2026/27,22,2027-01-31,Real Betis,2816,Elche,2846,upcoming,,,2027-01-31T19:00:00Z
 16462534,La Liga,2026/27,22,2027-01-31,Sevilla,2833,Athletic Club,2825,upcoming,,,2027-01-31T19:00:00Z
 16462537,La Liga,2026/27,22,2027-01-31,Villarreal,2819,Real Racing Club,2835,upcoming,,,2027-01-31T19:00:00Z
-16462564,La Liga,2026/27,23,2026-12-02,Real Sociedad,2824,Real Madrid,2829,upcoming,,,2026-12-02T18:00:00Z
-16462558,La Liga,2026/27,23,2026-12-02,FC Barcelona,2817,Atlético Madrid,2836,upcoming,,,2026-12-02T20:30:00Z
+16462564,La Liga,2026/27,23,2026-12-02,Real Sociedad,2824,Real Madrid,2829,finished,0.0,4.0,2026-12-02T18:00:00Z
+16462558,La Liga,2026/27,23,2026-12-02,FC Barcelona,2817,Atlético Madrid,2836,finished,2.0,1.0,2026-12-02T20:30:00Z
 16462543,La Liga,2026/27,23,2027-02-07,Athletic Club,2825,Osasuna,2820,upcoming,,,2027-02-07T19:00:00Z
 16462540,La Liga,2026/27,23,2027-02-07,Deportivo Alavés,2885,Celta Vigo,2821,upcoming,,,2027-02-07T19:00:00Z
 16462549,La Liga,2026/27,23,2027-02-07,Deportivo de A Coruña,2832,Málaga CF,2830,upcoming,,,2027-02-07T19:00:00Z
