@@ -128,7 +128,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363678,Premier League,2026/27,13,2026-12-02,Bournemouth,60,Brighton & Hove Albion,30,finished,0.0,0.0,2026-12-02T20:15:00Z
 16363679,Premier League,2026/27,13,2026-12-02,Brentford,50,Arsenal,42,finished,1.0,1.0,2026-12-02T20:15:00Z
 16363691,Premier League,2026/27,13,2026-12-02,Newcastle United,39,Manchester United,35,finished,2.0,1.0,2026-12-02T20:15:00Z
-16363693,Premier League,2026/27,13,2026-12-03,Tottenham Hotspur,33,Fulham,43,upcoming,,,2026-12-03T20:00:00Z
+16363693,Premier League,2026/27,13,2026-12-03,Tottenham Hotspur,33,Fulham,43,finished,1.0,1.0,2026-12-03T20:00:00Z
 16363701,Premier League,2026/27,14,2026-12-05,Chelsea,38,Liverpool FC,44,upcoming,,,2026-12-05T12:30:00Z
 16363695,Premier League,2026/27,14,2026-12-05,Aston Villa,40,Crystal Palace,7,upcoming,,,2026-12-05T15:00:00Z
 16363698,Premier League,2026/27,14,2026-12-05,Bournemouth,60,Hull City,96,upcoming,,,2026-12-05T15:00:00Z
