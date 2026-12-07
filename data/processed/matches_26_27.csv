@@ -138,7 +138,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363700,Premier League,2026/27,14,2026-12-05,Brentford,50,Manchester City,17,finished,1.0,1.0,2026-12-05T20:00:00Z
 16363702,Premier League,2026/27,14,2026-12-06,Everton,48,Fulham,43,finished,2.0,2.0,2026-12-06T14:00:00Z
 16363706,Premier League,2026/27,14,2026-12-06,Newcastle United,39,Sunderland,41,finished,0.0,1.0,2026-12-06T14:00:00Z
-16363708,Premier League,2026/27,14,2026-12-06,Tottenham Hotspur,33,Arsenal,42,upcoming,,,2026-12-06T16:30:00Z
+16363708,Premier League,2026/27,14,2026-12-06,Tottenham Hotspur,33,Arsenal,42,finished,1.0,1.0,2026-12-06T16:30:00Z
 16363714,Premier League,2026/27,15,2026-12-12,Fulham,43,Brentford,50,upcoming,,,2026-12-12T15:00:00Z
 16363716,Premier League,2026/27,15,2026-12-12,Ipswich Town,32,Newcastle United,39,upcoming,,,2026-12-12T15:00:00Z
 16363717,Premier League,2026/27,15,2026-12-12,Liverpool FC,44,Leeds United,34,upcoming,,,2026-12-12T15:00:00Z
@@ -527,8 +527,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462494,La Liga,2026/27,15,2026-12-05,FC Barcelona,2817,Celta Vigo,2821,finished,4.0,1.0,2026-12-05T20:00:00Z
 16462501,La Liga,2026/27,15,2026-12-06,Osasuna,2820,Elche,2846,finished,2.0,0.0,2026-12-06T13:00:00Z
 16462488,La Liga,2026/27,15,2026-12-06,Athletic Club,2825,Real Madrid,2829,finished,1.0,1.0,2026-12-06T15:15:00Z
-16462498,La Liga,2026/27,15,2026-12-06,Getafe,2859,Valencia,2828,upcoming,,,2026-12-06T17:30:00Z
-16462491,La Liga,2026/27,15,2026-12-06,Atlético Madrid,2836,Real Betis,2816,upcoming,,,2026-12-06T20:00:00Z
+16462498,La Liga,2026/27,15,2026-12-06,Getafe,2859,Valencia,2828,finished,0.0,3.0,2026-12-06T17:30:00Z
+16462491,La Liga,2026/27,15,2026-12-06,Atlético Madrid,2836,Real Betis,2816,finished,5.0,6.0,2026-12-06T20:00:00Z
 16462511,La Liga,2026/27,15,2026-12-07,Sevilla,2833,Málaga CF,2830,upcoming,,,2026-12-07T20:00:00Z
 16462526,La Liga,2026/27,16,2026-12-11,Elche,2846,Sevilla,2833,upcoming,,,2026-12-11T20:00:00Z
 16462532,La Liga,2026/27,16,2026-12-12,Levante UD,2849,Deportivo Alavés,2885,upcoming,,,2026-12-12T13:00:00Z
@@ -896,8 +896,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285115,Serie A,2026/27,14,2026-12-05,SSC Napoli,2714,Lecce,2689,finished,0.0,1.0,2026-12-05T19:45:00Z
 16285110,Serie A,2026/27,14,2026-12-06,Genoa,2713,Torino,2696,finished,2.0,2.0,2026-12-06T11:30:00Z
 16285116,Serie A,2026/27,14,2026-12-06,Lazio,2699,Atalanta,2686,finished,2.0,2.0,2026-12-06T14:00:00Z
-16285113,Serie A,2026/27,14,2026-12-06,Juventus,2687,Udinese,2695,upcoming,,,2026-12-06T17:00:00Z
-16285112,Serie A,2026/27,14,2026-12-06,AC Milan,2692,Parma,2690,upcoming,,,2026-12-06T19:45:00Z
+16285113,Serie A,2026/27,14,2026-12-06,Juventus,2687,Udinese,2695,finished,4.0,0.0,2026-12-06T17:00:00Z
+16285112,Serie A,2026/27,14,2026-12-06,AC Milan,2692,Parma,2690,finished,1.0,0.0,2026-12-06T19:45:00Z
 16285114,Serie A,2026/27,14,2026-12-07,Venezia,2688,Sassuolo,2793,upcoming,,,2026-12-07T17:30:00Z
 16285107,Serie A,2026/27,14,2026-12-07,Fiorentina,2693,Cagliari,2719,upcoming,,,2026-12-07T19:45:00Z
 16285124,Serie A,2026/27,15,2026-12-11,Udinese,2695,Frosinone,2801,upcoming,,,2026-12-11T19:45:00Z
@@ -1255,8 +1255,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16311029,Ligue 1,2026/27,13,2026-12-05,RC Lens,1648,Le Havre,1662,finished,0.0,1.0,2026-12-05T19:45:00Z
 16311035,Ligue 1,2026/27,13,2026-12-05,RC Strasbourg,1659,Lorient,1656,finished,0.0,2.0,2026-12-05T19:45:00Z
 16311037,Ligue 1,2026/27,13,2026-12-06,Troyes,1652,Olympique Lyonnais,1649,finished,1.0,2.0,2026-12-06T14:00:00Z
-16311034,Ligue 1,2026/27,13,2026-12-06,Stade Rennais,1658,Stade Brestois,1715,upcoming,,,2026-12-06T16:15:00Z
-16311031,Ligue 1,2026/27,13,2026-12-06,Olympique de Marseille,1641,OGC Nice,1661,upcoming,,,2026-12-06T19:45:00Z
+16311034,Ligue 1,2026/27,13,2026-12-06,Stade Rennais,1658,Stade Brestois,1715,finished,4.0,3.0,2026-12-06T16:15:00Z
+16311031,Ligue 1,2026/27,13,2026-12-06,Olympique de Marseille,1641,OGC Nice,1661,finished,1.0,0.0,2026-12-06T19:45:00Z
 16311039,Ligue 1,2026/27,14,2026-12-11,AJ Auxerre,1646,Toulouse,1681,upcoming,,,2026-12-11T19:45:00Z
 16311045,Ligue 1,2026/27,14,2026-12-12,Paris Saint-Germain,1644,Paris FC,6070,upcoming,,,2026-12-12T16:15:00Z
 16311038,Ligue 1,2026/27,14,2026-12-12,Angers,1684,RC Strasbourg,1659,upcoming,,,2026-12-12T19:45:00Z
@@ -1553,7 +1553,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16434119,Bundesliga,2026/27,12,2026-12-05,SC Freiburg,2538,TSG Hoffenheim,2569,finished,1.0,1.0,2026-12-05T14:30:00Z
 16434121,Bundesliga,2026/27,12,2026-12-05,Eintracht Frankfurt,2674,SV Werder Bremen,2534,finished,2.0,1.0,2026-12-05T17:30:00Z
 16434126,Bundesliga,2026/27,12,2026-12-06,FC Schalke 04,2530,Borussia Dortmund,2673,finished,0.0,1.0,2026-12-06T14:30:00Z
-16434123,Bundesliga,2026/27,12,2026-12-06,SV 07 Elversberg,2598,VfB Stuttgart,2677,upcoming,,,2026-12-06T16:30:00Z
+16434123,Bundesliga,2026/27,12,2026-12-06,SV 07 Elversberg,2598,VfB Stuttgart,2677,finished,5.0,2.0,2026-12-06T16:30:00Z
 16434128,Bundesliga,2026/27,13,2026-12-11,Hamburger SV,2676,FC Schalke 04,2530,upcoming,,,2026-12-11T19:30:00Z
 16434130,Bundesliga,2026/27,13,2026-12-12,1. FC Köln,2671,RB Leipzig,36360,upcoming,,,2026-12-12T14:30:00Z
 16434127,Bundesliga,2026/27,13,2026-12-12,Borussia Dortmund,2673,FC Augsburg,2600,upcoming,,,2026-12-12T14:30:00Z
@@ -1897,26 +1897,34 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16938923,Champions League,2026/27,8,2027-01-27,Villarreal,2819,Manchester United,35,upcoming,,,2027-01-27T20:00:00Z
 16939038,Champions League,2026/27,8,2027-01-27,ŠK Slovan Bratislava,2404,Inter,2697,upcoming,,,2027-01-27T20:00:00Z
 15534041,UEFA Nations League,2026/27,0,2026-11-12,Türkiye,4700,Belgium,4717,finished,1.0,2.0,2026-11-12T17:00:00Z
-15534086,UEFA Nations League,2026/27,0,2026-11-12,Czechia,4714,Spain,4698,finished,0.0,2.0,2026-11-12T19:45:00Z
-15534030,UEFA Nations League,2026/27,0,2026-11-12,Italy,4707,France,4481,finished,3.0,1.0,2026-11-12T19:45:00Z
 15534088,UEFA Nations League,2026/27,0,2026-11-12,England,4713,Croatia,4715,finished,2.0,1.0,2026-11-12T19:45:00Z
+15534030,UEFA Nations League,2026/27,0,2026-11-12,Italy,4707,France,4481,finished,3.0,1.0,2026-11-12T19:45:00Z
+15534086,UEFA Nations League,2026/27,0,2026-11-12,Czechia,4714,Spain,4698,finished,0.0,2.0,2026-11-12T19:45:00Z
 15534059,UEFA Nations League,2026/27,0,2026-11-13,Serbia,6355,Germany,4711,finished,1.0,3.0,2026-11-13T19:45:00Z
 15534069,UEFA Nations League,2026/27,0,2026-11-13,Netherlands,4705,Greece,4710,finished,7.0,0.0,2026-11-13T19:45:00Z
 17497151,International Friendly Games,2026/27,0,2026-11-13,Argentina,4819,Uruguay,4725,finished,1.0,2.0,2026-11-13T23:00:00Z
 17485338,International Friendly Games,2026/27,0,2026-11-14,Japan,4770,Brazil,4748,finished,3.0,2.0,2026-11-14T10:15:00Z
 15534093,UEFA Nations League,2026/27,0,2026-11-14,Portugal,4704,Denmark,4476,finished,1.0,4.0,2026-11-14T19:45:00Z
-15534029,UEFA Nations League,2026/27,0,2026-11-15,France,4481,Türkiye,4700,finished,2.0,1.0,2026-11-15T19:45:00Z
 15534036,UEFA Nations League,2026/27,0,2026-11-15,Belgium,4717,Italy,4707,finished,4.0,1.0,2026-11-15T19:45:00Z
 15534083,UEFA Nations League,2026/27,0,2026-11-15,Spain,4698,England,4713,finished,2.0,3.0,2026-11-15T19:45:00Z
+15534029,UEFA Nations League,2026/27,0,2026-11-15,France,4481,Türkiye,4700,finished,2.0,1.0,2026-11-15T19:45:00Z
 15534056,UEFA Nations League,2026/27,0,2026-11-16,Germany,4711,Netherlands,4705,finished,5.0,0.0,2026-11-16T19:45:00Z
 17551098,International Friendly Games,2026/27,0,2026-11-17,Singapore,4738,Brazil,4748,finished,0.0,7.0,2026-11-17T10:00:00Z
 15534098,UEFA Nations League,2026/27,0,2026-11-17,Wales,4702,Portugal,4704,finished,2.0,3.0,2026-11-17T19:45:00Z
 17485286,International Friendly Games,2026/27,0,2026-11-17,Argentina,4819,Costa Rica,4756,finished,7.0,0.0,2026-11-17T23:00:00Z
-17598090,UEFA Nations League,2026/27,0,2027-03-25,Spain,4698,France,4481,upcoming,,,2027-03-25T19:45:00Z
 17598103,UEFA Nations League,2026/27,0,2027-03-25,Belgium,4717,Germany,4711,upcoming,,,2027-03-25T19:45:00Z
+17598090,UEFA Nations League,2026/27,0,2027-03-25,Spain,4698,France,4481,upcoming,,,2027-03-25T19:45:00Z
+17710386,"EURO, Qualification",2026/27,0,2027-03-26,Andorra,4818,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
+17710370,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Bosnia & Herzegovina,4479,upcoming,,,2027-03-26T19:45:00Z
+17710371,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Albania,4690,upcoming,,,2027-03-26T19:45:00Z
+17710372,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Finland,4712,upcoming,,,2027-03-26T19:45:00Z
+17710373,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Andorra,4818,upcoming,,,2027-03-26T19:45:00Z
+17710374,"EURO, Qualification",2026/27,0,2027-03-26,Bosnia & Herzegovina,4479,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
+17710378,"EURO, Qualification",2026/27,0,2027-03-26,Finland,4712,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
+17710382,"EURO, Qualification",2026/27,0,2027-03-26,Albania,4690,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
 17598083,UEFA Nations League,2026/27,0,2027-03-27,Norway,4475,England,4713,upcoming,,,2027-03-27T17:00:00Z
 17598096,UEFA Nations League,2026/27,0,2027-03-27,Netherlands,4705,Portugal,4704,upcoming,,,2027-03-27T19:45:00Z
-17598084,UEFA Nations League,2026/27,0,2027-03-28,England,4713,Norway,4475,upcoming,,,2027-03-28T16:00:00Z
 17598091,UEFA Nations League,2026/27,0,2027-03-28,France,4481,Spain,4698,upcoming,,,2027-03-28T16:00:00Z
 17598097,UEFA Nations League,2026/27,0,2027-03-28,Portugal,4704,Netherlands,4705,upcoming,,,2027-03-28T16:00:00Z
 17598104,UEFA Nations League,2026/27,0,2027-03-28,Germany,4711,Belgium,4717,upcoming,,,2027-03-28T16:00:00Z
+17598084,UEFA Nations League,2026/27,0,2027-03-28,England,4713,Norway,4475,upcoming,,,2027-03-28T16:00:00Z
