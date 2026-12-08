@@ -529,7 +529,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462488,La Liga,2026/27,15,2026-12-06,Athletic Club,2825,Real Madrid,2829,finished,1.0,1.0,2026-12-06T15:15:00Z
 16462498,La Liga,2026/27,15,2026-12-06,Getafe,2859,Valencia,2828,finished,0.0,3.0,2026-12-06T17:30:00Z
 16462491,La Liga,2026/27,15,2026-12-06,Atlético Madrid,2836,Real Betis,2816,finished,5.0,6.0,2026-12-06T20:00:00Z
-16462511,La Liga,2026/27,15,2026-12-07,Sevilla,2833,Málaga CF,2830,upcoming,,,2026-12-07T20:00:00Z
+16462511,La Liga,2026/27,15,2026-12-07,Sevilla,2833,Málaga CF,2830,finished,6.0,1.0,2026-12-07T20:00:00Z
 16462526,La Liga,2026/27,16,2026-12-11,Elche,2846,Sevilla,2833,upcoming,,,2026-12-11T20:00:00Z
 16462532,La Liga,2026/27,16,2026-12-12,Levante UD,2849,Deportivo Alavés,2885,upcoming,,,2026-12-12T13:00:00Z
 16462544,La Liga,2026/27,16,2026-12-12,Villarreal,2819,Rayo Vallecano,2818,upcoming,,,2026-12-12T15:15:00Z
@@ -899,7 +899,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285113,Serie A,2026/27,14,2026-12-06,Juventus,2687,Udinese,2695,finished,4.0,0.0,2026-12-06T17:00:00Z
 16285112,Serie A,2026/27,14,2026-12-06,AC Milan,2692,Parma,2690,finished,1.0,0.0,2026-12-06T19:45:00Z
 16285114,Serie A,2026/27,14,2026-12-07,Venezia,2688,Sassuolo,2793,finished,2.0,1.0,2026-12-07T17:30:00Z
-16285107,Serie A,2026/27,14,2026-12-07,Fiorentina,2693,Cagliari,2719,upcoming,,,2026-12-07T19:45:00Z
+16285107,Serie A,2026/27,14,2026-12-07,Fiorentina,2693,Cagliari,2719,finished,3.0,1.0,2026-12-07T19:45:00Z
 16285124,Serie A,2026/27,15,2026-12-11,Udinese,2695,Frosinone,2801,upcoming,,,2026-12-11T19:45:00Z
 16285117,Serie A,2026/27,15,2026-12-12,Cagliari,2719,Venezia,2688,upcoming,,,2026-12-12T14:00:00Z
 16285121,Serie A,2026/27,15,2026-12-12,Lecce,2689,Sassuolo,2793,upcoming,,,2026-12-12T17:00:00Z
