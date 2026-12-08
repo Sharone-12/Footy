@@ -21312,6 +21312,55 @@ event_id,stat,home,away
 16285112,Big saves,0,1
 16285112,High claims,0,1
 16285112,Goal kicks,6,12
+16285114,Ball possession,65%,35%
+16285114,Expected goals,3.54,0.76
+16285114,Big chances,5,1
+16285114,Total shots,30,10
+16285114,Goalkeeper saves,0,5
+16285114,Corner kicks,8,3
+16285114,Fouls,15,10
+16285114,Passes,569,303
+16285114,Tackles,9,10
+16285114,Free kicks,10,15
+16285114,Yellow cards,5,2
+16285114,Red cards,0,1
+16285114,Average rating,7.60,6.79
+16285114,Total shots,30,10
+16285114,Shots on target,8,3
+16285114,Expected goals,3.54,0.76
+16285114,Expected goals on target,1.86,0.54
+16285114,Shots off target,10,4
+16285114,Blocked shots,12,3
+16285114,Shots inside box,20,6
+16285114,Shots outside box,10,4
+16285114,Big chances scored,2,1
+16285114,Big chances missed,3,0
+16285114,Through balls,1,0
+16285114,Touches in penalty area,45,15
+16285114,Fouled in final third,1,2
+16285114,Offsides,1,4
+16285114,Accurate passes,506,232
+16285114,Throw-ins,15,11
+16285114,Final third entries,73,36
+16285114,Final third phase,199/232 (86%),45/81 (56%)
+16285114,Long balls,15/34 (44%),20/57 (35%)
+16285114,Crosses,12/35 (34%),4/14 (29%)
+16285114,Duels,51%,49%
+16285114,Dispossessed,7,5
+16285114,Ground duels,23/52 (44%),29/52 (56%)
+16285114,Aerial duels,16/24 (67%),8/24 (33%)
+16285114,Dribbles,4/7 (57%),4/8 (50%)
+16285114,Tackles won,67%,50%
+16285114,Total tackles,9,10
+16285114,Interceptions,1,7
+16285114,Recoveries,45,47
+16285114,Clearances,22,34
+16285114,Total saves,0,5
+16285114,Goals prevented,-0.46,-0.14
+16285114,Big saves,0,1
+16285114,High claims,1,2
+16285114,Punches,0,1
+16285114,Goal kicks,8,11
 16310922,Ball possession,67%,33%
 16310922,Distance covered,100.3 km,105.3 km
 16310922,Expected goals,1.86,0.18

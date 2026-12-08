@@ -553,11 +553,11 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462594,La Liga,2026/27,18,2027-01-02,Rayo Vallecano,2818,Atlético Madrid,2836,upcoming,,,2027-01-02T13:00:00Z
 16462585,La Liga,2026/27,18,2027-01-02,Levante UD,2849,Valencia,2828,upcoming,,,2027-01-02T15:15:00Z
 16462600,La Liga,2026/27,18,2027-01-02,Real Sociedad,2824,Osasuna,2820,upcoming,,,2027-01-02T17:30:00Z
+16462582,La Liga,2026/27,18,2027-01-02,Espanyol,2814,FC Barcelona,2817,upcoming,,,2027-01-02T20:00:00Z
 16462603,La Liga,2026/27,18,2027-01-03,Villarreal,2819,Sevilla,2833,upcoming,,,2027-01-03T13:00:00Z
 16462597,La Liga,2026/27,18,2027-01-03,Real Madrid,2829,Getafe,2859,upcoming,,,2027-01-03T15:15:00Z
 16462588,La Liga,2026/27,18,2027-01-03,Málaga CF,2830,Elche,2846,upcoming,,,2027-01-03T17:30:00Z
 16462591,La Liga,2026/27,18,2027-01-03,Real Racing Club,2835,Athletic Club,2825,upcoming,,,2027-01-03T17:30:00Z
-16462582,La Liga,2026/27,18,2027-01-03,Espanyol,2814,FC Barcelona,2817,upcoming,,,2027-01-03T19:00:00Z
 16462579,La Liga,2026/27,18,2027-01-03,Celta Vigo,2821,Deportivo de A Coruña,2832,upcoming,,,2027-01-03T20:00:00Z
 16462576,La Liga,2026/27,18,2027-01-04,Real Betis,2816,Deportivo Alavés,2885,upcoming,,,2027-01-04T20:00:00Z
 16462609,La Liga,2026/27,19,2027-01-10,Athletic Club,2825,Villarreal,2819,upcoming,,,2027-01-10T19:00:00Z
@@ -898,7 +898,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285116,Serie A,2026/27,14,2026-12-06,Lazio,2699,Atalanta,2686,finished,2.0,2.0,2026-12-06T14:00:00Z
 16285113,Serie A,2026/27,14,2026-12-06,Juventus,2687,Udinese,2695,finished,4.0,0.0,2026-12-06T17:00:00Z
 16285112,Serie A,2026/27,14,2026-12-06,AC Milan,2692,Parma,2690,finished,1.0,0.0,2026-12-06T19:45:00Z
-16285114,Serie A,2026/27,14,2026-12-07,Venezia,2688,Sassuolo,2793,upcoming,,,2026-12-07T17:30:00Z
+16285114,Serie A,2026/27,14,2026-12-07,Venezia,2688,Sassuolo,2793,finished,2.0,1.0,2026-12-07T17:30:00Z
 16285107,Serie A,2026/27,14,2026-12-07,Fiorentina,2693,Cagliari,2719,upcoming,,,2026-12-07T19:45:00Z
 16285124,Serie A,2026/27,15,2026-12-11,Udinese,2695,Frosinone,2801,upcoming,,,2026-12-11T19:45:00Z
 16285117,Serie A,2026/27,15,2026-12-12,Cagliari,2719,Venezia,2688,upcoming,,,2026-12-12T14:00:00Z
@@ -1915,16 +1915,16 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 17598103,UEFA Nations League,2026/27,0,2027-03-25,Belgium,4717,Germany,4711,upcoming,,,2027-03-25T19:45:00Z
 17598090,UEFA Nations League,2026/27,0,2027-03-25,Spain,4698,France,4481,upcoming,,,2027-03-25T19:45:00Z
 17710386,"EURO, Qualification",2026/27,0,2027-03-26,Andorra,4818,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
-17710370,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Bosnia & Herzegovina,4479,upcoming,,,2027-03-26T19:45:00Z
-17710371,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Albania,4690,upcoming,,,2027-03-26T19:45:00Z
-17710372,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Finland,4712,upcoming,,,2027-03-26T19:45:00Z
-17710373,"EURO, Qualification",2026/27,0,2027-03-26,Italy,4707,Andorra,4818,upcoming,,,2027-03-26T19:45:00Z
-17710374,"EURO, Qualification",2026/27,0,2027-03-26,Bosnia & Herzegovina,4479,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
-17710378,"EURO, Qualification",2026/27,0,2027-03-26,Finland,4712,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
-17710382,"EURO, Qualification",2026/27,0,2027-03-26,Albania,4690,Italy,4707,upcoming,,,2027-03-26T19:45:00Z
 17598083,UEFA Nations League,2026/27,0,2027-03-27,Norway,4475,England,4713,upcoming,,,2027-03-27T17:00:00Z
 17598096,UEFA Nations League,2026/27,0,2027-03-27,Netherlands,4705,Portugal,4704,upcoming,,,2027-03-27T19:45:00Z
 17598091,UEFA Nations League,2026/27,0,2027-03-28,France,4481,Spain,4698,upcoming,,,2027-03-28T16:00:00Z
 17598097,UEFA Nations League,2026/27,0,2027-03-28,Portugal,4704,Netherlands,4705,upcoming,,,2027-03-28T16:00:00Z
 17598104,UEFA Nations League,2026/27,0,2027-03-28,Germany,4711,Belgium,4717,upcoming,,,2027-03-28T16:00:00Z
 17598084,UEFA Nations League,2026/27,0,2027-03-28,England,4713,Norway,4475,upcoming,,,2027-03-28T16:00:00Z
+17710372,"EURO, Qualification",2026/27,0,2027-03-29,Italy,4707,Finland,4712,upcoming,,,2027-03-29T18:45:00Z
+17710374,"EURO, Qualification",2026/27,0,2027-06-11,Bosnia & Herzegovina,4479,Italy,4707,upcoming,,,2027-06-11T18:45:00Z
+17710371,"EURO, Qualification",2026/27,0,2027-06-14,Italy,4707,Albania,4690,upcoming,,,2027-06-14T18:45:00Z
+17710378,"EURO, Qualification",2026/27,0,2027-09-23,Finland,4712,Italy,4707,upcoming,,,2027-09-23T18:45:00Z
+17710370,"EURO, Qualification",2026/27,0,2027-09-30,Italy,4707,Bosnia & Herzegovina,4479,upcoming,,,2027-09-30T18:45:00Z
+17710382,"EURO, Qualification",2026/27,0,2027-10-03,Albania,4690,Italy,4707,upcoming,,,2027-10-03T18:45:00Z
+17710373,"EURO, Qualification",2026/27,0,2027-11-13,Italy,4707,Andorra,4818,upcoming,,,2027-11-13T19:45:00Z
