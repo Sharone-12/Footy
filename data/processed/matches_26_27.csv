@@ -908,7 +908,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285120,Serie A,2026/27,15,2026-12-13,Inter,2697,Torino,2696,finished,3.0,3.0,2026-12-13T14:00:00Z
 16285123,Serie A,2026/27,15,2026-12-13,Parma,2690,Fiorentina,2693,finished,1.0,0.0,2026-12-13T17:00:00Z
 16285126,Serie A,2026/27,15,2026-12-13,SSC Napoli,2714,AC Milan,2692,finished,1.0,1.0,2026-12-13T19:45:00Z
-16285118,Serie A,2026/27,15,2026-12-14,Atalanta,2686,Genoa,2713,upcoming,,,2026-12-14T17:30:00Z
+16285118,Serie A,2026/27,15,2026-12-14,Atalanta,2686,Genoa,2713,finished,3.0,0.0,2026-12-14T17:30:00Z
 16285122,Serie A,2026/27,15,2026-12-14,Juventus,2687,Monza,2729,upcoming,,,2026-12-14T19:45:00Z
 16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,upcoming,,,2026-12-18T17:30:00Z
 16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,upcoming,,,2026-12-18T19:45:00Z
