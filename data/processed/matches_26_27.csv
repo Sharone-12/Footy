@@ -148,7 +148,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363720,Premier League,2026/27,15,2026-12-13,Sunderland,41,Nottingham Forest,14,finished,2.0,2.0,2026-12-13T14:00:00Z
 16363712,Premier League,2026/27,15,2026-12-13,Coventry City,11,Aston Villa,40,finished,0.0,6.0,2026-12-13T16:30:00Z
 16363713,Premier League,2026/27,15,2026-12-13,Crystal Palace,7,Manchester United,35,finished,2.0,1.0,2026-12-13T19:00:00Z
-17371068,Premier League,2026/27,15,2026-12-14,Hull City,96,Tottenham Hotspur,33,upcoming,,,2026-12-14T20:00:00Z
+17371068,Premier League,2026/27,15,2026-12-14,Hull City,96,Tottenham Hotspur,33,finished,2.0,0.0,2026-12-14T20:00:00Z
 16363723,Premier League,2026/27,16,2026-12-19,Brentford,50,Newcastle United,39,upcoming,,,2026-12-19T12:30:00Z
 16363722,Premier League,2026/27,16,2026-12-19,Bournemouth,60,Coventry City,11,upcoming,,,2026-12-19T15:00:00Z
 16363727,Premier League,2026/27,16,2026-12-19,Leeds United,34,Fulham,43,upcoming,,,2026-12-19T15:00:00Z
@@ -539,7 +539,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462523,La Liga,2026/27,16,2026-12-13,Deportivo de A Coruña,2832,Athletic Club,2825,finished,1.0,1.0,2026-12-13T15:15:00Z
 16462541,La Liga,2026/27,16,2026-12-13,Real Sociedad,2824,Getafe,2859,finished,2.0,0.0,2026-12-13T17:30:00Z
 16462538,La Liga,2026/27,16,2026-12-13,Real Madrid,2829,Osasuna,2820,finished,5.0,0.0,2026-12-13T20:00:00Z
-16462529,La Liga,2026/27,16,2026-12-14,Espanyol,2814,Celta Vigo,2821,upcoming,,,2026-12-14T20:00:00Z
+16462529,La Liga,2026/27,16,2026-12-14,Espanyol,2814,Celta Vigo,2821,finished,1.0,1.0,2026-12-14T20:00:00Z
 16462570,La Liga,2026/27,17,2026-12-19,Sevilla,2833,Real Racing Club,2835,upcoming,,,2026-12-19T13:00:00Z
 16462573,La Liga,2026/27,17,2026-12-19,Valencia,2828,Espanyol,2814,upcoming,,,2026-12-19T15:15:00Z
 16462565,La Liga,2026/27,17,2026-12-19,Osasuna,2820,Villarreal,2819,upcoming,,,2026-12-19T17:30:00Z
@@ -909,7 +909,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285123,Serie A,2026/27,15,2026-12-13,Parma,2690,Fiorentina,2693,finished,1.0,0.0,2026-12-13T17:00:00Z
 16285126,Serie A,2026/27,15,2026-12-13,SSC Napoli,2714,AC Milan,2692,finished,1.0,1.0,2026-12-13T19:45:00Z
 16285118,Serie A,2026/27,15,2026-12-14,Atalanta,2686,Genoa,2713,finished,3.0,0.0,2026-12-14T17:30:00Z
-16285122,Serie A,2026/27,15,2026-12-14,Juventus,2687,Monza,2729,upcoming,,,2026-12-14T19:45:00Z
+16285122,Serie A,2026/27,15,2026-12-14,Juventus,2687,Monza,2729,finished,1.0,2.0,2026-12-14T19:45:00Z
 16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,upcoming,,,2026-12-18T17:30:00Z
 16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,upcoming,,,2026-12-18T19:45:00Z
 16285133,Serie A,2026/27,16,2026-12-19,Sassuolo,2793,Parma,2690,upcoming,,,2026-12-19T14:00:00Z
