@@ -560,16 +560,16 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462591,La Liga,2026/27,18,2027-01-03,Real Racing Club,2835,Athletic Club,2825,upcoming,,,2027-01-03T17:30:00Z
 16462579,La Liga,2026/27,18,2027-01-03,Celta Vigo,2821,Deportivo de A Coruña,2832,upcoming,,,2027-01-03T20:00:00Z
 16462576,La Liga,2026/27,18,2027-01-04,Real Betis,2816,Deportivo Alavés,2885,upcoming,,,2027-01-04T20:00:00Z
-16462609,La Liga,2026/27,19,2027-01-10,Athletic Club,2825,Villarreal,2819,upcoming,,,2027-01-10T19:00:00Z
-16462612,La Liga,2026/27,19,2027-01-10,Atlético Madrid,2836,Real Racing Club,2835,upcoming,,,2027-01-10T19:00:00Z
-16462606,La Liga,2026/27,19,2027-01-10,Deportivo Alavés,2885,Real Sociedad,2824,upcoming,,,2027-01-10T19:00:00Z
-16462615,La Liga,2026/27,19,2027-01-10,Deportivo de A Coruña,2832,Rayo Vallecano,2818,upcoming,,,2027-01-10T19:00:00Z
+16462612,La Liga,2026/27,19,2027-01-09,Atlético Madrid,2836,Real Racing Club,2835,upcoming,,,2027-01-09T13:00:00Z
+16462615,La Liga,2026/27,19,2027-01-09,Deportivo de A Coruña,2832,Rayo Vallecano,2818,upcoming,,,2027-01-09T15:15:00Z
+16462634,La Liga,2026/27,19,2027-01-09,Valencia,2828,Málaga CF,2830,upcoming,,,2027-01-09T17:30:00Z
+16462627,La Liga,2026/27,19,2027-01-09,Real Madrid,2829,Levante UD,2849,upcoming,,,2027-01-09T20:00:00Z
+16462606,La Liga,2026/27,19,2027-01-10,Deportivo Alavés,2885,Real Sociedad,2824,upcoming,,,2027-01-10T13:00:00Z
+16462621,La Liga,2026/27,19,2027-01-10,Espanyol,2814,Real Betis,2816,upcoming,,,2027-01-10T15:15:00Z
+16462609,La Liga,2026/27,19,2027-01-10,Athletic Club,2825,Villarreal,2819,upcoming,,,2027-01-10T17:30:00Z
 16462618,La Liga,2026/27,19,2027-01-10,Elche,2846,Getafe,2859,upcoming,,,2027-01-10T19:00:00Z
-16462621,La Liga,2026/27,19,2027-01-10,Espanyol,2814,Real Betis,2816,upcoming,,,2027-01-10T19:00:00Z
-16462624,La Liga,2026/27,19,2027-01-10,Osasuna,2820,FC Barcelona,2817,upcoming,,,2027-01-10T19:00:00Z
-16462627,La Liga,2026/27,19,2027-01-10,Real Madrid,2829,Levante UD,2849,upcoming,,,2027-01-10T19:00:00Z
-16462631,La Liga,2026/27,19,2027-01-10,Sevilla,2833,Celta Vigo,2821,upcoming,,,2027-01-10T19:00:00Z
-16462634,La Liga,2026/27,19,2027-01-10,Valencia,2828,Málaga CF,2830,upcoming,,,2027-01-10T19:00:00Z
+16462624,La Liga,2026/27,19,2027-01-10,Osasuna,2820,FC Barcelona,2817,upcoming,,,2027-01-10T20:00:00Z
+16462631,La Liga,2026/27,19,2027-01-11,Sevilla,2833,Celta Vigo,2821,upcoming,,,2027-01-11T20:00:00Z
 16462637,La Liga,2026/27,20,2027-01-17,Atlético Madrid,2836,Real Sociedad,2824,upcoming,,,2027-01-17T19:00:00Z
 16462643,La Liga,2026/27,20,2027-01-17,Celta Vigo,2821,Valencia,2828,upcoming,,,2027-01-17T19:00:00Z
 16462646,La Liga,2026/27,20,2027-01-17,FC Barcelona,2817,Elche,2846,upcoming,,,2027-01-17T19:00:00Z
@@ -950,12 +950,12 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285159,Serie A,2026/27,19,2027-01-10,Inter,2697,Juventus,2687,upcoming,,,2027-01-10T19:45:00Z
 16285157,Serie A,2026/27,19,2027-01-11,Cagliari,2719,Sassuolo,2793,upcoming,,,2027-01-11T17:30:00Z
 16285167,Serie A,2026/27,19,2027-01-11,Udinese,2695,SSC Napoli,2714,upcoming,,,2027-01-11T19:45:00Z
+16285229,Serie A,2026/27,20,2027-01-15,Parma,2690,Inter,2697,upcoming,,,2027-01-15T17:30:00Z
 16285170,Serie A,2026/27,20,2027-01-16,Cagliari,2719,Como,2704,upcoming,,,2027-01-16T14:00:00Z
 16285171,Serie A,2026/27,20,2027-01-16,Lazio,2699,Bologna,2685,upcoming,,,2027-01-16T17:00:00Z
 16285174,Serie A,2026/27,20,2027-01-16,SSC Napoli,2714,Fiorentina,2693,upcoming,,,2027-01-16T19:45:00Z
 16285172,Serie A,2026/27,20,2027-01-17,Lecce,2689,Udinese,2695,upcoming,,,2027-01-17T11:30:00Z
 16285168,Serie A,2026/27,20,2027-01-17,Atalanta,2686,AS Roma,2702,upcoming,,,2027-01-17T13:00:00Z
-16285229,Serie A,2026/27,20,2027-01-17,Parma,2690,Inter,2697,upcoming,,,2027-01-17T13:00:00Z
 16285175,Serie A,2026/27,20,2027-01-17,Sassuolo,2793,Monza,2729,upcoming,,,2027-01-17T14:00:00Z
 16285173,Serie A,2026/27,20,2027-01-17,AC Milan,2692,Torino,2696,upcoming,,,2027-01-17T17:00:00Z
 16285169,Serie A,2026/27,20,2027-01-17,Juventus,2687,Genoa,2713,upcoming,,,2027-01-17T19:45:00Z
