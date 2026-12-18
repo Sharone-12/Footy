@@ -644,5 +644,24 @@
       "shrink": 0.55,
       "rho": -0.175
     }
+  },
+  {
+    "at": "2026-12-18T06:39:14.924Z",
+    "from": "2026-11-23",
+    "n": 160,
+    "incumbent": 1.0530921841191598,
+    "candidate": 1.0568968787797177,
+    "accepted": false,
+    "params": {
+      "homeAdv": 0.37,
+      "xgWeight": 0.8688,
+      "gpCoef": 0,
+      "sotCoef": 0.21,
+      "bcCoef": 0.05,
+      "sibCoef": 0.25,
+      "possCoef": 0.0301,
+      "shrink": 0.55,
+      "rho": -0.175
+    }
   }
 ]
