@@ -911,7 +911,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285118,Serie A,2026/27,15,2026-12-14,Atalanta,2686,Genoa,2713,finished,3.0,0.0,2026-12-14T17:30:00Z
 16285122,Serie A,2026/27,15,2026-12-14,Juventus,2687,Monza,2729,finished,1.0,2.0,2026-12-14T19:45:00Z
 16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,finished,2.0,6.0,2026-12-18T17:30:00Z
-16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,upcoming,,,2026-12-18T19:45:00Z
+16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,finished,1.0,5.0,2026-12-18T19:45:00Z
 16285133,Serie A,2026/27,16,2026-12-19,Sassuolo,2793,Parma,2690,upcoming,,,2026-12-19T14:00:00Z
 16285132,Serie A,2026/27,16,2026-12-19,AC Milan,2692,Como,2704,upcoming,,,2026-12-19T17:00:00Z
 16285134,Serie A,2026/27,16,2026-12-19,AS Roma,2702,Juventus,2687,upcoming,,,2026-12-19T19:45:00Z
@@ -1563,7 +1563,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16434169,Bundesliga,2026/27,13,2026-12-13,1. FSV Mainz 05,2556,SC Freiburg,2538,finished,1.0,4.0,2026-12-13T14:30:00Z
 16434125,Bundesliga,2026/27,13,2026-12-13,TSG Hoffenheim,2569,FC Bayern München,2672,finished,3.0,1.0,2026-12-13T16:30:00Z
 16434131,Bundesliga,2026/27,13,2026-12-13,SV Werder Bremen,2534,Bayer 04 Leverkusen,2681,finished,0.0,3.0,2026-12-13T18:30:00Z
-16434133,Bundesliga,2026/27,14,2026-12-18,FC Bayern München,2672,SV Werder Bremen,2534,upcoming,,,2026-12-18T19:30:00Z
+16434133,Bundesliga,2026/27,14,2026-12-18,FC Bayern München,2672,SV Werder Bremen,2534,finished,2.0,0.0,2026-12-18T19:30:00Z
 16434139,Bundesliga,2026/27,14,2026-12-19,1. FSV Mainz 05,2556,1. FC Köln,2671,upcoming,,,2026-12-19T14:30:00Z
 16434135,Bundesliga,2026/27,14,2026-12-19,Bayer 04 Leverkusen,2681,Eintracht Frankfurt,2674,upcoming,,,2026-12-19T14:30:00Z
 16434138,Bundesliga,2026/27,14,2026-12-19,FC Augsburg,2600,SC Paderborn 07,2561,upcoming,,,2026-12-19T14:30:00Z
