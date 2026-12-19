@@ -560,6 +560,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462591,La Liga,2026/27,18,2027-01-03,Real Racing Club,2835,Athletic Club,2825,upcoming,,,2027-01-03T17:30:00Z
 16462579,La Liga,2026/27,18,2027-01-03,Celta Vigo,2821,Deportivo de A Coruña,2832,upcoming,,,2027-01-03T20:00:00Z
 16462576,La Liga,2026/27,18,2027-01-04,Real Betis,2816,Deportivo Alavés,2885,upcoming,,,2027-01-04T20:00:00Z
+16462618,La Liga,2026/27,19,2027-01-08,Elche,2846,Getafe,2859,upcoming,,,2027-01-08T20:00:00Z
 16462612,La Liga,2026/27,19,2027-01-09,Atlético Madrid,2836,Real Racing Club,2835,upcoming,,,2027-01-09T13:00:00Z
 16462615,La Liga,2026/27,19,2027-01-09,Deportivo de A Coruña,2832,Rayo Vallecano,2818,upcoming,,,2027-01-09T15:15:00Z
 16462634,La Liga,2026/27,19,2027-01-09,Valencia,2828,Málaga CF,2830,upcoming,,,2027-01-09T17:30:00Z
@@ -567,7 +568,6 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462606,La Liga,2026/27,19,2027-01-10,Deportivo Alavés,2885,Real Sociedad,2824,upcoming,,,2027-01-10T13:00:00Z
 16462621,La Liga,2026/27,19,2027-01-10,Espanyol,2814,Real Betis,2816,upcoming,,,2027-01-10T15:15:00Z
 16462609,La Liga,2026/27,19,2027-01-10,Athletic Club,2825,Villarreal,2819,upcoming,,,2027-01-10T17:30:00Z
-16462618,La Liga,2026/27,19,2027-01-10,Elche,2846,Getafe,2859,upcoming,,,2027-01-10T19:00:00Z
 16462624,La Liga,2026/27,19,2027-01-10,Osasuna,2820,FC Barcelona,2817,upcoming,,,2027-01-10T20:00:00Z
 16462631,La Liga,2026/27,19,2027-01-11,Sevilla,2833,Celta Vigo,2821,upcoming,,,2027-01-11T20:00:00Z
 16462637,La Liga,2026/27,20,2027-01-17,Atlético Madrid,2836,Real Sociedad,2824,upcoming,,,2027-01-17T19:00:00Z
@@ -910,7 +910,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285126,Serie A,2026/27,15,2026-12-13,SSC Napoli,2714,AC Milan,2692,finished,1.0,1.0,2026-12-13T19:45:00Z
 16285118,Serie A,2026/27,15,2026-12-14,Atalanta,2686,Genoa,2713,finished,3.0,0.0,2026-12-14T17:30:00Z
 16285122,Serie A,2026/27,15,2026-12-14,Juventus,2687,Monza,2729,finished,1.0,2.0,2026-12-14T19:45:00Z
-16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,upcoming,,,2026-12-18T17:30:00Z
+16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,finished,2.0,6.0,2026-12-18T17:30:00Z
 16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,upcoming,,,2026-12-18T19:45:00Z
 16285133,Serie A,2026/27,16,2026-12-19,Sassuolo,2793,Parma,2690,upcoming,,,2026-12-19T14:00:00Z
 16285132,Serie A,2026/27,16,2026-12-19,AC Milan,2692,Como,2704,upcoming,,,2026-12-19T17:00:00Z
@@ -951,21 +951,21 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285157,Serie A,2026/27,19,2027-01-11,Cagliari,2719,Sassuolo,2793,upcoming,,,2027-01-11T17:30:00Z
 16285167,Serie A,2026/27,19,2027-01-11,Udinese,2695,SSC Napoli,2714,upcoming,,,2027-01-11T19:45:00Z
 16285229,Serie A,2026/27,20,2027-01-15,Parma,2690,Inter,2697,upcoming,,,2027-01-15T17:30:00Z
+16285168,Serie A,2026/27,20,2027-01-15,Atalanta,2686,AS Roma,2702,upcoming,,,2027-01-15T19:45:00Z
 16285170,Serie A,2026/27,20,2027-01-16,Cagliari,2719,Como,2704,upcoming,,,2027-01-16T14:00:00Z
 16285171,Serie A,2026/27,20,2027-01-16,Lazio,2699,Bologna,2685,upcoming,,,2027-01-16T17:00:00Z
 16285174,Serie A,2026/27,20,2027-01-16,SSC Napoli,2714,Fiorentina,2693,upcoming,,,2027-01-16T19:45:00Z
 16285172,Serie A,2026/27,20,2027-01-17,Lecce,2689,Udinese,2695,upcoming,,,2027-01-17T11:30:00Z
-16285168,Serie A,2026/27,20,2027-01-17,Atalanta,2686,AS Roma,2702,upcoming,,,2027-01-17T13:00:00Z
 16285175,Serie A,2026/27,20,2027-01-17,Sassuolo,2793,Monza,2729,upcoming,,,2027-01-17T14:00:00Z
 16285173,Serie A,2026/27,20,2027-01-17,AC Milan,2692,Torino,2696,upcoming,,,2027-01-17T17:00:00Z
 16285169,Serie A,2026/27,20,2027-01-17,Juventus,2687,Genoa,2713,upcoming,,,2027-01-17T19:45:00Z
 16285176,Serie A,2026/27,20,2027-01-18,Venezia,2688,Frosinone,2801,upcoming,,,2027-01-18T19:45:00Z
+16285178,Serie A,2026/27,21,2027-01-22,Bologna,2685,Atalanta,2686,upcoming,,,2027-01-22T19:45:00Z
 16285177,Serie A,2026/27,21,2027-01-23,Genoa,2713,Parma,2690,upcoming,,,2027-01-23T14:00:00Z
 16285183,Serie A,2026/27,21,2027-01-23,Lecce,2689,Torino,2696,upcoming,,,2027-01-23T14:00:00Z
 16285180,Serie A,2026/27,21,2027-01-23,Inter,2697,Venezia,2688,upcoming,,,2027-01-23T17:00:00Z
 16285186,Serie A,2026/27,21,2027-01-23,AS Roma,2702,Udinese,2695,upcoming,,,2027-01-23T19:45:00Z
 16285179,Serie A,2026/27,21,2027-01-24,Fiorentina,2693,Sassuolo,2793,upcoming,,,2027-01-24T11:30:00Z
-16285178,Serie A,2026/27,21,2027-01-24,Bologna,2685,Atalanta,2686,upcoming,,,2027-01-24T13:00:00Z
 16285182,Serie A,2026/27,21,2027-01-24,Como,2704,SSC Napoli,2714,upcoming,,,2027-01-24T14:00:00Z
 16285184,Serie A,2026/27,21,2027-01-24,Frosinone,2801,AC Milan,2692,upcoming,,,2027-01-24T17:00:00Z
 16285181,Serie A,2026/27,21,2027-01-24,Juventus,2687,Cagliari,2719,upcoming,,,2027-01-24T19:45:00Z
@@ -1608,33 +1608,33 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16434175,Bundesliga,2026/27,18,2027-01-24,Eintracht Frankfurt,2674,1. FC Union Berlin,2547,upcoming,,,2027-01-24T14:30:00Z
 16434173,Bundesliga,2026/27,18,2027-01-24,Bayer 04 Leverkusen,2681,SV 07 Elversberg,2598,upcoming,,,2027-01-24T16:30:00Z
 16434171,Bundesliga,2026/27,18,2027-01-24,TSG Hoffenheim,2569,1. FC Köln,2671,upcoming,,,2027-01-24T18:30:00Z
-16434187,Bundesliga,2026/27,19,2027-01-30,1. FC Köln,2671,VfB Stuttgart,2677,upcoming,,,2027-01-30T10:00:00Z
-16434185,Bundesliga,2026/27,19,2027-01-30,1. FC Union Berlin,2547,Bayer 04 Leverkusen,2681,upcoming,,,2027-01-30T10:00:00Z
-16434186,Bundesliga,2026/27,19,2027-01-30,1. FSV Mainz 05,2556,Hamburger SV,2676,upcoming,,,2027-01-30T10:00:00Z
-16434179,Bundesliga,2026/27,19,2027-01-30,Borussia Dortmund,2673,TSG Hoffenheim,2569,upcoming,,,2027-01-30T10:00:00Z
-16434183,Bundesliga,2026/27,19,2027-01-30,FC Augsburg,2600,Eintracht Frankfurt,2674,upcoming,,,2027-01-30T10:00:00Z
-16434184,Bundesliga,2026/27,19,2027-01-30,FC Bayern München,2672,FC Schalke 04,2530,upcoming,,,2027-01-30T10:00:00Z
-16434181,Bundesliga,2026/27,19,2027-01-30,RB Leipzig,36360,SV Werder Bremen,2534,upcoming,,,2027-01-30T10:00:00Z
-16434180,Bundesliga,2026/27,19,2027-01-30,SC Freiburg,2538,SC Paderborn 07,2561,upcoming,,,2027-01-30T10:00:00Z
-16434188,Bundesliga,2026/27,19,2027-01-30,SV 07 Elversberg,2598,Borussia M'gladbach,2527,upcoming,,,2027-01-30T10:00:00Z
-16434191,Bundesliga,2026/27,20,2027-02-06,Bayer 04 Leverkusen,2681,FC Augsburg,2600,upcoming,,,2027-02-06T10:00:00Z
-16434193,Bundesliga,2026/27,20,2027-02-06,Borussia M'gladbach,2527,SC Freiburg,2538,upcoming,,,2027-02-06T10:00:00Z
-16434228,Bundesliga,2026/27,20,2027-02-06,Eintracht Frankfurt,2674,1. FSV Mainz 05,2556,upcoming,,,2027-02-06T10:00:00Z
-16434190,Bundesliga,2026/27,20,2027-02-06,FC Bayern München,2672,SV 07 Elversberg,2598,upcoming,,,2027-02-06T10:00:00Z
-16434198,Bundesliga,2026/27,20,2027-02-06,FC Schalke 04,2530,1. FC Union Berlin,2547,upcoming,,,2027-02-06T10:00:00Z
-16434194,Bundesliga,2026/27,20,2027-02-06,Hamburger SV,2676,RB Leipzig,36360,upcoming,,,2027-02-06T10:00:00Z
-16434195,Bundesliga,2026/27,20,2027-02-06,SC Paderborn 07,2561,Borussia Dortmund,2673,upcoming,,,2027-02-06T10:00:00Z
-16434196,Bundesliga,2026/27,20,2027-02-06,SV Werder Bremen,2534,1. FC Köln,2671,upcoming,,,2027-02-06T10:00:00Z
-16434192,Bundesliga,2026/27,20,2027-02-06,VfB Stuttgart,2677,TSG Hoffenheim,2569,upcoming,,,2027-02-06T10:00:00Z
-16434200,Bundesliga,2026/27,21,2027-02-13,1. FC Köln,2671,Hamburger SV,2676,upcoming,,,2027-02-13T10:00:00Z
-16434204,Bundesliga,2026/27,21,2027-02-13,1. FC Union Berlin,2547,FC Bayern München,2672,upcoming,,,2027-02-13T10:00:00Z
-16434220,Bundesliga,2026/27,21,2027-02-13,1. FSV Mainz 05,2556,Borussia M'gladbach,2527,upcoming,,,2027-02-13T10:00:00Z
-16434197,Bundesliga,2026/27,21,2027-02-13,Borussia Dortmund,2673,VfB Stuttgart,2677,upcoming,,,2027-02-13T10:00:00Z
-16434199,Bundesliga,2026/27,21,2027-02-13,FC Augsburg,2600,SV Werder Bremen,2534,upcoming,,,2027-02-13T10:00:00Z
-16434205,Bundesliga,2026/27,21,2027-02-13,RB Leipzig,36360,Bayer 04 Leverkusen,2681,upcoming,,,2027-02-13T10:00:00Z
-16434201,Bundesliga,2026/27,21,2027-02-13,SC Freiburg,2538,Eintracht Frankfurt,2674,upcoming,,,2027-02-13T10:00:00Z
-16434203,Bundesliga,2026/27,21,2027-02-13,SV 07 Elversberg,2598,FC Schalke 04,2530,upcoming,,,2027-02-13T10:00:00Z
-16434202,Bundesliga,2026/27,21,2027-02-13,TSG Hoffenheim,2569,SC Paderborn 07,2561,upcoming,,,2027-02-13T10:00:00Z
+16434183,Bundesliga,2026/27,19,2027-01-29,FC Augsburg,2600,Eintracht Frankfurt,2674,upcoming,,,2027-01-29T19:30:00Z
+16434186,Bundesliga,2026/27,19,2027-01-30,1. FSV Mainz 05,2556,Hamburger SV,2676,upcoming,,,2027-01-30T14:30:00Z
+16434181,Bundesliga,2026/27,19,2027-01-30,RB Leipzig,36360,SV Werder Bremen,2534,upcoming,,,2027-01-30T14:30:00Z
+16434180,Bundesliga,2026/27,19,2027-01-30,SC Freiburg,2538,SC Paderborn 07,2561,upcoming,,,2027-01-30T14:30:00Z
+16434188,Bundesliga,2026/27,19,2027-01-30,SV 07 Elversberg,2598,Borussia M'gladbach,2527,upcoming,,,2027-01-30T14:30:00Z
+16434184,Bundesliga,2026/27,19,2027-01-30,FC Bayern München,2672,FC Schalke 04,2530,upcoming,,,2027-01-30T17:30:00Z
+16434185,Bundesliga,2026/27,19,2027-01-31,1. FC Union Berlin,2547,Bayer 04 Leverkusen,2681,upcoming,,,2027-01-31T14:30:00Z
+16434179,Bundesliga,2026/27,19,2027-01-31,Borussia Dortmund,2673,TSG Hoffenheim,2569,upcoming,,,2027-01-31T16:30:00Z
+16434187,Bundesliga,2026/27,19,2027-01-31,1. FC Köln,2671,VfB Stuttgart,2677,upcoming,,,2027-01-31T18:30:00Z
+16434196,Bundesliga,2026/27,20,2027-02-05,SV Werder Bremen,2534,1. FC Köln,2671,upcoming,,,2027-02-05T19:30:00Z
+16434191,Bundesliga,2026/27,20,2027-02-06,Bayer 04 Leverkusen,2681,FC Augsburg,2600,upcoming,,,2027-02-06T14:30:00Z
+16434193,Bundesliga,2026/27,20,2027-02-06,Borussia M'gladbach,2527,SC Freiburg,2538,upcoming,,,2027-02-06T14:30:00Z
+16434228,Bundesliga,2026/27,20,2027-02-06,Eintracht Frankfurt,2674,1. FSV Mainz 05,2556,upcoming,,,2027-02-06T14:30:00Z
+16434198,Bundesliga,2026/27,20,2027-02-06,FC Schalke 04,2530,1. FC Union Berlin,2547,upcoming,,,2027-02-06T14:30:00Z
+16434192,Bundesliga,2026/27,20,2027-02-06,VfB Stuttgart,2677,TSG Hoffenheim,2569,upcoming,,,2027-02-06T14:30:00Z
+16434194,Bundesliga,2026/27,20,2027-02-06,Hamburger SV,2676,RB Leipzig,36360,upcoming,,,2027-02-06T17:30:00Z
+16434190,Bundesliga,2026/27,20,2027-02-07,FC Bayern München,2672,SV 07 Elversberg,2598,upcoming,,,2027-02-07T14:30:00Z
+16434195,Bundesliga,2026/27,20,2027-02-07,SC Paderborn 07,2561,Borussia Dortmund,2673,upcoming,,,2027-02-07T16:30:00Z
+16434203,Bundesliga,2026/27,21,2027-02-12,SV 07 Elversberg,2598,FC Schalke 04,2530,upcoming,,,2027-02-12T19:30:00Z
+16434204,Bundesliga,2026/27,21,2027-02-13,1. FC Union Berlin,2547,FC Bayern München,2672,upcoming,,,2027-02-13T14:30:00Z
+16434220,Bundesliga,2026/27,21,2027-02-13,1. FSV Mainz 05,2556,Borussia M'gladbach,2527,upcoming,,,2027-02-13T14:30:00Z
+16434197,Bundesliga,2026/27,21,2027-02-13,Borussia Dortmund,2673,VfB Stuttgart,2677,upcoming,,,2027-02-13T14:30:00Z
+16434205,Bundesliga,2026/27,21,2027-02-13,RB Leipzig,36360,Bayer 04 Leverkusen,2681,upcoming,,,2027-02-13T14:30:00Z
+16434202,Bundesliga,2026/27,21,2027-02-13,TSG Hoffenheim,2569,SC Paderborn 07,2561,upcoming,,,2027-02-13T14:30:00Z
+16434200,Bundesliga,2026/27,21,2027-02-13,1. FC Köln,2671,Hamburger SV,2676,upcoming,,,2027-02-13T17:30:00Z
+16434199,Bundesliga,2026/27,21,2027-02-14,FC Augsburg,2600,SV Werder Bremen,2534,upcoming,,,2027-02-14T14:30:00Z
+16434201,Bundesliga,2026/27,21,2027-02-14,SC Freiburg,2538,Eintracht Frankfurt,2674,upcoming,,,2027-02-14T16:30:00Z
 16434212,Bundesliga,2026/27,22,2027-02-20,Bayer 04 Leverkusen,2681,1. FSV Mainz 05,2556,upcoming,,,2027-02-20T10:00:00Z
 16434211,Bundesliga,2026/27,22,2027-02-20,Borussia M'gladbach,2527,1. FC Köln,2671,upcoming,,,2027-02-20T10:00:00Z
 16434230,Bundesliga,2026/27,22,2027-02-20,Eintracht Frankfurt,2674,RB Leipzig,36360,upcoming,,,2027-02-20T10:00:00Z
