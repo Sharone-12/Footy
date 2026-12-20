@@ -153,7 +153,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363722,Premier League,2026/27,16,2026-12-19,Bournemouth,60,Coventry City,11,finished,1.0,1.0,2026-12-19T15:00:00Z
 16363727,Premier League,2026/27,16,2026-12-19,Leeds United,34,Fulham,43,finished,3.0,0.0,2026-12-19T15:00:00Z
 16363729,Premier League,2026/27,16,2026-12-19,Manchester City,17,Hull City,96,finished,2.0,1.0,2026-12-19T15:00:00Z
-16363728,Premier League,2026/27,16,2026-12-19,Liverpool FC,44,Tottenham Hotspur,33,upcoming,,,2026-12-19T17:30:00Z
+16363728,Premier League,2026/27,16,2026-12-19,Liverpool FC,44,Tottenham Hotspur,33,finished,2.0,1.0,2026-12-19T17:30:00Z
 16363724,Premier League,2026/27,16,2026-12-20,Brighton & Hove Albion,30,Ipswich Town,32,upcoming,,,2026-12-20T14:00:00Z
 16363730,Premier League,2026/27,16,2026-12-20,Nottingham Forest,14,Everton,48,upcoming,,,2026-12-20T14:00:00Z
 16363731,Premier League,2026/27,16,2026-12-20,Sunderland,41,Crystal Palace,7,upcoming,,,2026-12-20T14:00:00Z
@@ -542,8 +542,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16462529,La Liga,2026/27,16,2026-12-14,Espanyol,2814,Celta Vigo,2821,finished,1.0,1.0,2026-12-14T20:00:00Z
 16462570,La Liga,2026/27,17,2026-12-19,Sevilla,2833,Real Racing Club,2835,finished,4.0,0.0,2026-12-19T13:00:00Z
 16462573,La Liga,2026/27,17,2026-12-19,Valencia,2828,Espanyol,2814,finished,0.0,2.0,2026-12-19T15:15:00Z
-16462565,La Liga,2026/27,17,2026-12-19,Osasuna,2820,Villarreal,2819,upcoming,,,2026-12-19T17:30:00Z
-16462559,La Liga,2026/27,17,2026-12-19,FC Barcelona,2817,Real Sociedad,2824,upcoming,,,2026-12-19T20:00:00Z
+16462565,La Liga,2026/27,17,2026-12-19,Osasuna,2820,Villarreal,2819,finished,1.0,3.0,2026-12-19T17:30:00Z
+16462559,La Liga,2026/27,17,2026-12-19,FC Barcelona,2817,Real Sociedad,2824,finished,3.0,0.0,2026-12-19T20:00:00Z
 16462568,La Liga,2026/27,17,2026-12-20,Rayo Vallecano,2818,Málaga CF,2830,upcoming,,,2026-12-20T13:00:00Z
 16462553,La Liga,2026/27,17,2026-12-20,Celta Vigo,2821,Atlético Madrid,2836,upcoming,,,2026-12-20T15:15:00Z
 16462547,La Liga,2026/27,17,2026-12-20,Deportivo Alavés,2885,Elche,2846,upcoming,,,2026-12-20T17:30:00Z
@@ -913,8 +913,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16285129,Serie A,2026/27,16,2026-12-18,Frosinone,2801,Lazio,2699,finished,2.0,6.0,2026-12-18T17:30:00Z
 16285135,Serie A,2026/27,16,2026-12-18,Lecce,2689,Inter,2697,finished,1.0,5.0,2026-12-18T19:45:00Z
 16285133,Serie A,2026/27,16,2026-12-19,Sassuolo,2793,Parma,2690,finished,4.0,1.0,2026-12-19T14:00:00Z
-16285132,Serie A,2026/27,16,2026-12-19,AC Milan,2692,Como,2704,upcoming,,,2026-12-19T17:00:00Z
-16285134,Serie A,2026/27,16,2026-12-19,AS Roma,2702,Juventus,2687,upcoming,,,2026-12-19T19:45:00Z
+16285132,Serie A,2026/27,16,2026-12-19,AC Milan,2692,Como,2704,finished,1.0,1.0,2026-12-19T17:00:00Z
+16285134,Serie A,2026/27,16,2026-12-19,AS Roma,2702,Juventus,2687,finished,0.0,3.0,2026-12-19T19:45:00Z
 16285128,Serie A,2026/27,16,2026-12-20,Fiorentina,2693,Bologna,2685,upcoming,,,2026-12-20T11:30:00Z
 16285136,Serie A,2026/27,16,2026-12-20,Torino,2696,Cagliari,2719,upcoming,,,2026-12-20T14:00:00Z
 16285139,Serie A,2026/27,16,2026-12-20,Venezia,2688,Monza,2729,upcoming,,,2026-12-20T14:00:00Z
@@ -1568,7 +1568,7 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16434135,Bundesliga,2026/27,14,2026-12-19,Bayer 04 Leverkusen,2681,Eintracht Frankfurt,2674,finished,4.0,1.0,2026-12-19T14:30:00Z
 16434138,Bundesliga,2026/27,14,2026-12-19,FC Augsburg,2600,SC Paderborn 07,2561,finished,3.0,2.0,2026-12-19T14:30:00Z
 16434140,Bundesliga,2026/27,14,2026-12-19,SV 07 Elversberg,2598,Hamburger SV,2676,finished,1.0,1.0,2026-12-19T14:30:00Z
-16434134,Bundesliga,2026/27,14,2026-12-19,RB Leipzig,36360,Borussia Dortmund,2673,upcoming,,,2026-12-19T17:30:00Z
+16434134,Bundesliga,2026/27,14,2026-12-19,RB Leipzig,36360,Borussia Dortmund,2673,finished,2.0,0.0,2026-12-19T17:30:00Z
 16434137,Bundesliga,2026/27,14,2026-12-20,SC Freiburg,2538,VfB Stuttgart,2677,upcoming,,,2026-12-20T14:30:00Z
 16434143,Bundesliga,2026/27,14,2026-12-20,1. FC Union Berlin,2547,TSG Hoffenheim,2569,upcoming,,,2026-12-20T16:30:00Z
 16434141,Bundesliga,2026/27,14,2026-12-20,FC Schalke 04,2530,Borussia M'gladbach,2527,upcoming,,,2026-12-20T18:30:00Z
