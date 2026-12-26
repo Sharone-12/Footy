@@ -159,11 +159,11 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363731,Premier League,2026/27,16,2026-12-20,Sunderland,41,Crystal Palace,7,finished,2.0,2.0,2026-12-20T14:00:00Z
 16363721,Premier League,2026/27,16,2026-12-20,Arsenal,42,Manchester United,35,finished,3.0,2.0,2026-12-20T16:30:00Z
 16363726,Premier League,2026/27,16,2026-12-21,Chelsea,38,Aston Villa,40,finished,0.0,2.0,2026-12-21T20:00:00Z
-16363733,Premier League,2026/27,17,2026-12-26,Aston Villa,40,Leeds United,34,upcoming,,,2026-12-26T12:30:00Z
-16363736,Premier League,2026/27,17,2026-12-26,Everton,48,Sunderland,41,upcoming,,,2026-12-26T15:00:00Z
-16363737,Premier League,2026/27,17,2026-12-26,Fulham,43,Brighton & Hove Albion,30,upcoming,,,2026-12-26T15:00:00Z
-16363740,Premier League,2026/27,17,2026-12-26,Ipswich Town,32,Brentford,50,upcoming,,,2026-12-26T15:00:00Z
-16363743,Premier League,2026/27,17,2026-12-26,Tottenham Hotspur,33,Bournemouth,60,upcoming,,,2026-12-26T15:00:00Z
+16363733,Premier League,2026/27,17,2026-12-26,Aston Villa,40,Leeds United,34,finished,2.0,0.0,2026-12-26T12:30:00Z
+16363736,Premier League,2026/27,17,2026-12-26,Everton,48,Sunderland,41,finished,0.0,2.0,2026-12-26T15:00:00Z
+16363737,Premier League,2026/27,17,2026-12-26,Fulham,43,Brighton & Hove Albion,30,finished,0.0,4.0,2026-12-26T15:00:00Z
+16363740,Premier League,2026/27,17,2026-12-26,Ipswich Town,32,Brentford,50,finished,0.0,0.0,2026-12-26T15:00:00Z
+16363743,Premier League,2026/27,17,2026-12-26,Tottenham Hotspur,33,Bournemouth,60,finished,1.0,0.0,2026-12-26T15:00:00Z
 16363738,Premier League,2026/27,17,2026-12-26,Hull City,96,Liverpool FC,44,upcoming,,,2026-12-26T17:30:00Z
 16363742,Premier League,2026/27,17,2026-12-26,Newcastle United,39,Manchester City,17,upcoming,,,2026-12-26T20:00:00Z
 16363734,Premier League,2026/27,17,2026-12-27,Coventry City,11,Chelsea,38,upcoming,,,2026-12-27T14:00:00Z
