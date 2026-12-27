@@ -164,8 +164,8 @@ event_id,league,season,round,date,home,home_id,away,away_id,status,home_goals,aw
 16363737,Premier League,2026/27,17,2026-12-26,Fulham,43,Brighton & Hove Albion,30,finished,0.0,4.0,2026-12-26T15:00:00Z
 16363740,Premier League,2026/27,17,2026-12-26,Ipswich Town,32,Brentford,50,finished,0.0,0.0,2026-12-26T15:00:00Z
 16363743,Premier League,2026/27,17,2026-12-26,Tottenham Hotspur,33,Bournemouth,60,finished,1.0,0.0,2026-12-26T15:00:00Z
-16363738,Premier League,2026/27,17,2026-12-26,Hull City,96,Liverpool FC,44,upcoming,,,2026-12-26T17:30:00Z
-16363742,Premier League,2026/27,17,2026-12-26,Newcastle United,39,Manchester City,17,upcoming,,,2026-12-26T20:00:00Z
+16363738,Premier League,2026/27,17,2026-12-26,Hull City,96,Liverpool FC,44,finished,1.0,1.0,2026-12-26T17:30:00Z
+16363742,Premier League,2026/27,17,2026-12-26,Newcastle United,39,Manchester City,17,finished,1.0,2.0,2026-12-26T20:00:00Z
 16363734,Premier League,2026/27,17,2026-12-27,Coventry City,11,Chelsea,38,upcoming,,,2026-12-27T14:00:00Z
 16363741,Premier League,2026/27,17,2026-12-27,Manchester United,35,Nottingham Forest,14,upcoming,,,2026-12-27T16:30:00Z
 16363735,Premier League,2026/27,17,2026-12-27,Crystal Palace,7,Arsenal,42,upcoming,,,2026-12-27T19:00:00Z

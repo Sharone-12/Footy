@@ -8453,6 +8453,118 @@ event_id,stat,home,away
 16363743,Sprinting,2.2 km,2.6 km
 16363743,Number of sprints,112,130
 16363743,Top speed,32.6 km/h,33.2 km/h
+16363738,Ball possession,31%,69%
+16363738,Distance covered,114.2 km,110.9 km
+16363738,Expected goals,1.56,2.91
+16363738,Big chances,2,3
+16363738,Total shots,11,21
+16363738,Goalkeeper saves,6,2
+16363738,Number of sprints,121,122
+16363738,Corner kicks,2,8
+16363738,Fouls,8,10
+16363738,Passes,255,572
+16363738,Tackles,20,12
+16363738,Free kicks,10,8
+16363738,Yellow cards,3,1
+16363738,Average rating,7.07,7.26
+16363738,Total shots,11,21
+16363738,Shots on target,3,7
+16363738,Expected goals,1.56,2.91
+16363738,Expected goals on target,0.93,1.81
+16363738,Hit woodwork,1,1
+16363738,Shots off target,6,9
+16363738,Blocked shots,2,5
+16363738,Shots inside box,7,15
+16363738,Shots outside box,4,6
+16363738,Big chances scored,1,1
+16363738,Big chances missed,1,2
+16363738,Touches in penalty area,24,52
+16363738,Fouled in final third,2,3
+16363738,Offsides,5,0
+16363738,Accurate passes,170,470
+16363738,Throw-ins,23,28
+16363738,Final third entries,44,88
+16363738,Final third phase,61/89 (69%),162/208 (78%)
+16363738,Long balls,21/59 (36%),24/53 (45%)
+16363738,Crosses,3/16 (19%),14/31 (45%)
+16363738,Duels,48%,52%
+16363738,Dispossessed,5,5
+16363738,Ground duels,37/71 (52%),34/71 (48%)
+16363738,Aerial duels,12/31 (39%),19/31 (61%)
+16363738,Dribbles,8/15 (53%),14/29 (48%)
+16363738,Tackles won,50%,67%
+16363738,Total tackles,20,12
+16363738,Interceptions,9,8
+16363738,Recoveries,57,56
+16363738,Clearances,35,27
+16363738,Errors lead to a shot,2,0
+16363738,Total saves,6,2
+16363738,Goals prevented,0.81,-0.07
+16363738,Punches,0,1
+16363738,Goal kicks,10,8
+16363738,Distance covered,114.2 km,110.9 km
+16363738,High-speed running,7.1 km,6.2 km
+16363738,Sprinting,2.4 km,2.6 km
+16363738,Number of sprints,121,122
+16363738,Top speed,35.6 km/h,36.1 km/h
+16363742,Ball possession,50%,50%
+16363742,Distance covered,119.5 km,115.0 km
+16363742,Expected goals,0.97,2.16
+16363742,Big chances,3,3
+16363742,Total shots,12,12
+16363742,Goalkeeper saves,3,4
+16363742,Number of sprints,96,87
+16363742,Corner kicks,6,4
+16363742,Fouls,14,15
+16363742,Passes,441,448
+16363742,Tackles,20,14
+16363742,Free kicks,15,14
+16363742,Yellow cards,0,1
+16363742,Average rating,6.97,7.16
+16363742,Total shots,12,12
+16363742,Shots on target,5,6
+16363742,Expected goals,0.97,2.16
+16363742,Expected goals on target,1.12,1.26
+16363742,Hit woodwork,0,1
+16363742,Shots off target,5,2
+16363742,Blocked shots,2,4
+16363742,Shots inside box,10,11
+16363742,Shots outside box,2,1
+16363742,Big chances scored,0,1
+16363742,Big chances missed,3,2
+16363742,Through balls,0,1
+16363742,Touches in penalty area,24,33
+16363742,Fouled in final third,1,0
+16363742,Offsides,5,0
+16363742,Accurate passes,355,361
+16363742,Throw-ins,14,12
+16363742,Final third entries,42,58
+16363742,Final third phase,90/114 (79%),93/125 (74%)
+16363742,Long balls,7/32 (22%),30/60 (50%)
+16363742,Crosses,6/21 (29%),2/6 (33%)
+16363742,Duels,52%,48%
+16363742,Dispossessed,6,10
+16363742,Ground duels,41/81 (51%),40/81 (49%)
+16363742,Aerial duels,24/44 (55%),20/44 (45%)
+16363742,Dribbles,7/15 (47%),13/23 (57%)
+16363742,Tackles won,70%,50%
+16363742,Total tackles,20,14
+16363742,Interceptions,11,6
+16363742,Recoveries,51,48
+16363742,Clearances,15,15
+16363742,Errors lead to a shot,1,0
+16363742,Errors lead to a goal,1,1
+16363742,Total saves,3,4
+16363742,Goals prevented,-0.74,0.12
+16363742,Big saves,0,2
+16363742,High claims,0,2
+16363742,Punches,0,1
+16363742,Goal kicks,5,10
+16363742,Distance covered,119.5 km,115.0 km
+16363742,High-speed running,6.5 km,5.7 km
+16363742,Sprinting,1.8 km,1.8 km
+16363742,Number of sprints,96,87
+16363742,Top speed,33.8 km/h,33.2 km/h
 16421047,Ball possession,52%,48%
 16421047,Distance covered,101.1 km,94.8 km
 16421047,Expected goals,1.93,0.24
